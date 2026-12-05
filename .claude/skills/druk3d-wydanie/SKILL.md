@@ -14,11 +14,12 @@ description: Krok 5 procesu druk3d. Po zatwierdzonej ocenie składa wersję do d
 3. Utwórz `projekty/<projekt>/wydania/<wersja>/` i włóż do niego:
    - `stl/`: części bez próbek;
    - `probki/`: `test_*.stl`;
-   - `stol.3mf`: wszystkie części ułożone na jednym stole (sprawdzone na PrusaSlicer 2.7.2):
+   - `stol_czesci.3mf` i `stol_probki.3mf`: części ułożone na stole z `1_opis.md`, ze sprawdzeniem:
      ```
-     prusa-slicer --export-3mf --merge --bed-shape 0x0,320x0,320x330,0x330 -o stol.3mf stl/*.stl
+     python3 narzedzia/stol3mf.py --stol 350x320 -o stol_czesci.3mf stl/*.stl
      ```
-     `--merge` układa części i łączy je w jeden obiekt. W slicerze można je rozdzielić opcją „Rozdziel na obiekty”.
+     Narzędzie odczytuje gotowy 3MF i kończy się błędem, jeśli coś leży poza stołem albo na siebie nachodzi.
+     **Nie używaj** samego `prusa-slicer --export-3mf --merge`. 5.12.2026 położył wszystkie części poza stołem.
    - `podglad/`: złożenie, animacja, stół;
    - `INSTRUKCJA.md`: lista części (drukowane i kupne, z normą i ilością), kolejność składania z `3_polaczenia.md`, ustawienia druku (materiał, wypełnienie, bez podpór), czas i gramy z `4_ocena.md`;
    - `ZMIANY.md`: co nowego względem poprzedniej wersji.

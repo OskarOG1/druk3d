@@ -2,6 +2,8 @@
 
 Wersja testowa: jeden cylinder z napędem korbką. Najpierw drukujesz próbki, potem jeden zestaw.
 
+Stoły `.3mf` są ułożone pod stół **350 × 320 mm** (drukarka Bambu znajomego). Na innej drukarce zaimportuj pliki `.stl` do Bambu Studio i kliknij „Arrange”.
+
 ## 1. Druk próbek (`stol_probki.3mf` lub `probki/*.stl`)
 
 | Próbka | Co sprawdzić |
@@ -20,7 +22,7 @@ Wartości w modelu: tłok 0,3; obrót 0,3; wcisk 0,0; czop 0,3; sześciokąt 0,2
 - Materiał: PLA. Wypełnienie 15%, 3 obrysy, warstwa 0,2 mm.
 - **Bez podpór.** Części są już obrócone do druku, nie obracaj ich.
 - Blok cylindra drukuje się głowicą do stołu, a tłok denkiem do stołu.
-- Slicer z profilem ogólnym: 98,7 g, ok. 9 h (cały stół). Próbki: 40,8 g, ok. 4 h. Na Twojej drukarce czas będzie inny. Zapisz realny czas i wagę.
+- PrusaSlicer z profilem ogólnym: 98,8 g, ok. 9 h (cały stół). Próbki: 40,9 g, ok. 4 h. Bambu Studio pokaże czas dla Twojej drukarki. Zapisz realny czas i wagę.
 
 | Część | Szt. |
 |---|---|

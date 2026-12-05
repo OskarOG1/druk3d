@@ -7,4 +7,5 @@ Pierwsze wydanie: moduł tłokowy z jednym cylindrem.
 - Korbowód ma trzon 7 mm. Pierwsza wersja z trzonem stożkowym zahaczała o cylinder przy 60°.
 - Pod cylindrem jest faza zamiast półki, żeby blok drukował się bez nawisu.
 - 4 próbki pasowań, w tym otwory poziome pod sworzeń tłoka.
+- Poprawka przed drukiem: stoły 3MF ułożone od nowa pod 350 × 320 mm i sprawdzone. Pierwsza wersja leżała poza stołem.
 - Kroki procesu zatwierdził Og: opis, model, połączenia i ocena (zob. `status.md`).

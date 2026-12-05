@@ -6,7 +6,7 @@
 | model | zatwierdzony | Og | 2026-12-05 20:52 | Og: 'zatwierdza' |
 | polaczenia | zatwierdzony | Og | 2026-12-05 20:54 | Og: 'po prostu to rob' - luzy jako zalozenia do potwierdzenia probkami |
 | ocena | zatwierdzony | Og | 2026-12-05 20:55 | Og: 'przygotuj' (odpowiedz na pytanie o zatwierdzenie oceny) |
-| wydanie | zatwierdzony | Og | 2026-12-05 20:56 | Og: 'tak' |
+| wydanie | do zatwierdzenia |  | 2026-12-05 21:22 | 3MF przebudowane i sprawdzone (stol 350x320), opis: stol 350x320x325 |
 
 ## Historia
 
@@ -24,3 +24,5 @@
 - 2026-12-05 20:55 wydanie: w pracy. v0.1-test
 - 2026-12-05 20:56 wydanie: do zatwierdzenia. v0.1-test: 7 czesci, 4 probki, 2 stoly 3MF, instrukcja, ZIP
 - 2026-12-05 20:56 wydanie: zatwierdzony przez Og. Og: 'tak'
+- 2026-12-05 21:21 wydanie: w pracy. stol_czesci.3mf wychodzil poza stol (157.8 x 348.6 mm), stol_probki: nakladanie; przebudowa na stol 350x320
+- 2026-12-05 21:22 wydanie: do zatwierdzenia. 3MF przebudowane i sprawdzone (stol 350x320), opis: stol 350x320x325

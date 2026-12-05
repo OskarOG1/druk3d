@@ -10,7 +10,7 @@ Ruchomy model silnika do samodzielnego złożenia, czyli mechaniczne puzzle dla 
 - Napęd korbką ręczną, silniczek ewentualnie później. **[dane]**
 - Bez marek i nazw typu Toyota, VW, 2JZ. **[dane]**
 - Składanie bez kleju i bez lutownicy. **[dane]**
-- Każda część mieści się na stole 320 × 330 × 330 mm. **[dane]**
+- Każda część mieści się na stole 350 × 320 × 325 mm (drukarka Bambu znajomego). **[dane: Og 5.12.2026; wcześniej w opisie 320 × 330 × 330]**
 - Druk bez podpór albo z minimalnymi podporami. **[dane]**
 - Sworznie i kołki stalowe Ø4 mm, nie drukowane. **[dane: decyzja Oga 5.12.2026]**
 - Model w forma-3d (parametryczny skrypt). **[dane: decyzja Oga 5.12.2026]**
@@ -43,5 +43,5 @@ Zawory i rozrząd (v0.2), pełny R4, opakowanie i instrukcja sprzedażowa (v1.0)
 
 ## Otwarte pytania
 - Czy wysokość 136 mm jest akceptowalna (w opisie ok. 15 cm)?
-- Ile drukarek i jaki slicer ma znajomy (Hexasphere)?
+- Ile drukarek ma znajomy? Slicer: Bambu Studio (drukarki Bambu, stół 350 × 320 × 325).
 - Cena filamentu do kalkulacji: przyjęto 55 zł/kg (zakres 40–70 zł/kg ze źródła).
