@@ -4,8 +4,8 @@
 |---|---|---|---|---|
 | opis | zatwierdzony | Og | 2026-12-05 20:51 | Og: 'zatwierdzam, nie silnika tylko tloka' - v0.1 = modul tlokowy (1 cylinder), nie pelny silnik |
 | model | zatwierdzony | Og | 2026-12-05 20:52 | Og: 'zatwierdza' |
-| polaczenia | do zatwierdzenia |  | 2026-12-05 20:53 | 8 polaczen, 4 probki (dodana: otwory poziome), lista czesci kupnych |
-| ocena | nie rozpoczety |  |  |  |
+| polaczenia | zatwierdzony | Og | 2026-12-05 20:54 | Og: 'po prostu to rob' - luzy jako zalozenia do potwierdzenia probkami |
+| ocena | do zatwierdzenia |  | 2026-12-05 20:54 | brak podpor, brak kolizji, 99 g / 5,44 zl / 8 h 55 min (profil ogolny) |
 | wydanie | nie rozpoczety |  |  |  |
 
 ## Historia
@@ -17,3 +17,6 @@
 - 2026-12-05 20:52 model: zatwierdzony przez Og. Og: 'zatwierdza'
 - 2026-12-05 20:52 polaczenia: w pracy.
 - 2026-12-05 20:53 polaczenia: do zatwierdzenia. 8 polaczen, 4 probki (dodana: otwory poziome), lista czesci kupnych
+- 2026-12-05 20:54 polaczenia: zatwierdzony przez Og. Og: 'po prostu to rob' - luzy jako zalozenia do potwierdzenia probkami
+- 2026-12-05 20:54 ocena: w pracy.
+- 2026-12-05 20:54 ocena: do zatwierdzenia. brak podpor, brak kolizji, 99 g / 5,44 zl / 8 h 55 min (profil ogolny)
