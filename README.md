@@ -1,0 +1,41 @@
+# druk3d
+
+Proces dla produktów z druku 3D (Hexasphere). Ma 5 kroków, a każdy kończy się zatwierdzeniem przez człowieka.
+
+```
+1 opis  ->  2 model 3D  ->  3 połączenia  ->  4 ocena  ->  5 wydanie
+   ^ Og       ^ Og              ^ Og              ^ Og        ^ Og
+```
+
+| Krok | Skill | Wynik |
+|---|---|---|
+| 1 | `druk3d-opis` | `1_opis.md`: cel, wymiary [dane]/[założenie], kryteria |
+| 2 | `druk3d-model` | `model/generuj.py`, STL do druku, sprawdzenie ruchu, podglądy |
+| 3 | `druk3d-polaczenia` | kołki, gwinty, zatrzaski, luzy, próbki `test_*`, `3_polaczenia.md` |
+| 4 | `druk3d-ocena` | `4_ocena.md`: szczelność, stół, nawisy, kolizje, czas, gramy, koszt |
+| 5 | `druk3d-wydanie` | `wydania/vX.Y/`: STL, 3MF, instrukcja, ZIP, tag git |
+
+## Jak działają bramki
+- Stan każdego projektu jest w `projekty/<projekt>/status.md`. Pokazuje go `python3 narzedzia/status.py pokaz <projekt>`.
+- Krok nie wystartuje, jeśli poprzednie nie są zatwierdzone (`status.py sprawdz`).
+- Zatwierdzenie zapisuje się dopiero po Twoim „zatwierdzam” w rozmowie, z datą i podpisem. Historia zostaje w pliku i w git.
+- Zmiana albo odrzucenie wcześniejszego kroku cofa zatwierdzenia późniejszych.
+
+To jest umowa w instrukcjach dla Claude oraz zapis w git, nie zabezpieczenie techniczne. Każdy, kto ma dostęp do repo, może ręcznie zmienić plik. Historia git pokaże, kto to zrobił.
+
+## Start
+```
+bash narzedzia/przygotuj.sh                  # forma-3d 0.4.5 + sprawdzenie PrusaSlicera
+python3 narzedzia/status.py pokaz silnik
+```
+Potem w Claude Code napisz np. „kontynuuj silnik”. Claude sprawdzi status i użyje skilla dla następnego kroku.
+
+## Narzędzia
+- **forma-3d 0.4.5** (GPL-3, github.com/wrong-nebula/forma): modelowanie skryptem, eksport STL/STEP/GLB, podglądy. Licencja dotyczy programu, nie wygenerowanych modeli.
+- **PrusaSlicer**: czas druku, gramy, 3MF ze stołem. Profil ogólny, więc czasy na drukarkach Hexasphere będą inne.
+- `narzedzia/ocena.py`: kontrola STL i koszt/czas.
+
+## Projekty
+| Projekt | Stan |
+|---|---|
+| `silnik` | v0.1 (1 cylinder). Opis czeka na zatwierdzenie. Szkic modelu jest gotowy. |

@@ -1,0 +1,4 @@
+units("mm")
+_p = box(84, 22, 10, z0=0)
+test_czop_i_szesciokat = _p | cut(cyl(5.1, 14, segs=64, at=(-33, -3, 5))) | cut(text3d("0.2", height=4, depth=0.8) | move(-33, 7, 9.6)) | cut(cyl(5.15, 14, segs=64, at=(-20, -3, 5))) | cut(text3d("0.3", height=4, depth=0.8) | move(-20, 7, 9.6)) | cut(cyl(5.2, 14, segs=64, at=(-7, -3, 5))) | cut(text3d("0.4", height=4, depth=0.8) | move(-7, 7, 9.6)) | cut(cyl(4.6765, 14, segs=6, at=(7, -3, 5))) | cut(text3d("0.1", height=4, depth=0.8) | move(7, 7, 9.6)) | cut(cyl(4.7343, 14, segs=6, at=(20, -3, 5))) | cut(text3d("0.2", height=4, depth=0.8) | move(20, 7, 9.6)) | cut(cyl(4.792, 14, segs=6, at=(33, -3, 5))) | cut(text3d("0.3", height=4, depth=0.8) | move(33, 7, 9.6))
+trzpien = cyl(5, 15, segs=48, z0=0) | add(cyl(4.6188, 10.02, segs=6, z0=14.98)) | move(0, 30, 0)

@@ -1,0 +1,5 @@
+units("mm")
+pierscien = cyl(19, 12, segs=96, z0=0) | cut(cyl(15, 14, segs=96, z0=-1)) | cut(text3d("D30", height=4, depth=1.2) | rot(90, 0, 0) | move(0, -18.4, 6))
+tlok_2 = cyl(14.9, 10, segs=96, z0=0) | cut(text3d("0.2", height=8, depth=1.0) | move(0, 0, 9.5)) | move(40, 0, 0)
+tlok_3 = cyl(14.85, 10, segs=96, z0=0) | cut(text3d("0.3", height=8, depth=1.0) | move(0, 0, 9.5)) | move(80, 0, 0)
+tlok_4 = cyl(14.8, 10, segs=96, z0=0) | cut(text3d("0.4", height=8, depth=1.0) | move(0, 0, 9.5)) | move(120, 0, 0)
