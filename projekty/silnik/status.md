@@ -6,7 +6,7 @@
 | model | zatwierdzony | Og | 2026-12-05 20:52 | Og: 'zatwierdza' |
 | polaczenia | zatwierdzony | Og | 2026-12-05 20:54 | Og: 'po prostu to rob' - luzy jako zalozenia do potwierdzenia probkami |
 | ocena | zatwierdzony | Og | 2026-12-05 20:55 | Og: 'przygotuj' (odpowiedz na pytanie o zatwierdzenie oceny) |
-| wydanie | do zatwierdzenia |  | 2026-12-05 20:56 | v0.1-test: 7 czesci, 4 probki, 2 stoly 3MF, instrukcja, ZIP |
+| wydanie | zatwierdzony | Og | 2026-12-05 20:56 | Og: 'tak' |
 
 ## Historia
 
@@ -23,3 +23,4 @@
 - 2026-12-05 20:55 ocena: zatwierdzony przez Og. Og: 'przygotuj' (odpowiedz na pytanie o zatwierdzenie oceny)
 - 2026-12-05 20:55 wydanie: w pracy. v0.1-test
 - 2026-12-05 20:56 wydanie: do zatwierdzenia. v0.1-test: 7 czesci, 4 probki, 2 stoly 3MF, instrukcja, ZIP
+- 2026-12-05 20:56 wydanie: zatwierdzony przez Og. Og: 'tak'

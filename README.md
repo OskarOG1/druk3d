@@ -38,4 +38,4 @@ Potem w Claude Code napisz np. „kontynuuj silnik”. Claude sprawdzi status i 
 ## Projekty
 | Projekt | Stan |
 |---|---|
-| `silnik` | v0.1-test (moduł tłokowy, 1 cylinder): kroki 1–4 zatwierdzone, wydanie czeka na zatwierdzenie |
+| `silnik` | v0.1-test (moduł tłokowy, 1 cylinder) wydane 5.12.2026; czeka na wydruk próbek |
