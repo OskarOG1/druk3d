@@ -257,6 +257,16 @@ def coupons():
     s.append('test_sworznie = _p | ' + " | ".join(cuts))
     out['test_sworznie_4mm'] = "\n".join(s)
 
+    # otwory poziome: tak jak sworzen w tloku (tlok drukowany denkiem do stolu)
+    s = ['units("mm")', '_p = box(72, 12, 12, z0=0)']
+    cuts = []
+    for i, (d, lab) in enumerate(holes):
+        x = -28 + 14 * i
+        cuts.append(f'cut(cyl({f(d / 2)}, 20, segs=32, axis=y, at=({f(x)}, 0, 6)))')
+        cuts.append(f'cut(text3d("{lab}", height=4, depth=0.8) | move({f(x)}, 0, 11.6))')
+    s.append('test_sworznie_poziome = _p | ' + " | ".join(cuts))
+    out['test_sworznie_poziome_4mm'] = "\n".join(s)
+
     s = ['units("mm")', '_p = box(84, 22, 10, z0=0)']
     cuts = []
     for i, c in enumerate((0.2, 0.3, 0.4)):
