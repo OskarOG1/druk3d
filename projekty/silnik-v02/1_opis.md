@@ -24,7 +24,7 @@ Moduł 1 cylindra z kompletnym układem: koło zamachowe, głowica z 2 zaworami 
 | Powrót zaworu | drukowana sprężyna płaska lub gumka (do wyboru w kroku 2) | [założenie] |
 | Koło zębate wału | moduł 1,5, z1 = 16 (Ø podziałowa 24) | [założenie] |
 | Koło zębate rozrządu | moduł 1,5, z2 = 32 (Ø podziałowa 48), przełożenie 2:1 | [założenie: fizyka 4-suwu] |
-| Wałek rozrządu | Ø8 stal lub czop Ø10 drukowany, 2 krzywki (przesunięcie ok. 90° wałka = 180° wału) | [założenie] |
+| Wałek rozrządu | stal Ø8, 2 krzywki (przesunięcie ok. 90° wałka = 180° wału) | [dane: Og 5.12, "stalowe"] |
 | Krzywka | wzniosu 4 mm, kąt otwarcia ok. 110° wałka | [założenie] |
 | Dźwignie zaworów (2) | oś stalowa Ø4, przełożenie 1:1 | [założenie] |
 | Obudowa rozrządu / ścianka łożyskowa | podpiera wałek rozrządu, osłania koła | [założenie] |
@@ -47,4 +47,5 @@ Szczelność, sprężone powietrze, silniczek, R4 (v1.0), opakowanie.
 ## Otwarte pytania
 - Czy nowy projekt `silnik-v02` (v0.1 nietknięty) jest OK? (Og odpowiedziała „tak”, potwierdzam przy zatwierdzaniu.)
 - Czy wysokość całości rośnie? Głowica podnosi bryłę z 136 mm o ok. 30 mm, do ok. 166 mm. Akceptowalne?
-- Wałek rozrządu: stalowy Ø8 (kupny) czy drukowany Ø10 w łożyskach?
+- Wałek rozrządu: stalowy Ø8, rozstrzygnięte przez Oga.
+- Wysokość ok. 166 mm: Og odpowiedział "ok" (do potwierdzenia przy zatwierdzeniu).
