@@ -131,6 +131,27 @@ def part_post(name, xp, yc, zc, r, tag):
         f'  | {PLA1}'])
 
 
+def part_post_cone(name, xp, yc, zc, mx, th=10.0):
+    """podpora z kolyska o profilu stozka tlumika (+0,3 mm): blokuje tlumik w osi X. mx = x poczatku tlumika wzgledem srodka podpory."""
+    c1 = MUF_TAIL + MUF_CONE
+    c2 = c1 + MUF_BODY
+    c3 = c2 + MUF_CONE
+    o = 0.3
+    prof = [(0, -5), (MUF_TAIL + o, -5), (MUF_TAIL + o, MUF_TAIL), (MUF_R + o, c1), (MUF_R + o, c2), (MUF_TAIL + o, c3), (MUF_TAIL + o, c3 + 5), (0, c3 + 5)]
+    z_bot = zc - MUF_R - 8.0
+    zf = TABLE_Z
+    w = 2 * MUF_R + 10.0
+    return "\n".join([
+        f'{name} = box({f(th)}, 46, 4, at=({f(xp)}, {f(yc)}, {f(zf + 2)}))',
+        f'  | add(box({f(th)}, 12, {f(z_bot - zf - 3.9)}, at=({f(xp)}, {f(yc)}, {f((z_bot + zf + 3.9) / 2)})))',
+        f'  | add(box({f(th)}, {f(w)}, {f(zc - z_bot)}, at=({f(xp)}, {f(yc)}, {f((zc + z_bot) / 2)})))',
+        f'  | cut(revolve({prof}, segs=64) {MAPX} | move({f(xp + mx)}, {f(yc)}, {f(zc)}))',
+        f'  | {PLA1}'])
+
+
+CONE_Z = (MUF_TAIL + MUF_CONE / 2, MUF_TAIL + MUF_CONE + MUF_BODY + MUF_CONE / 2)   # srodki stozkow (lokalnie)
+
+
 def posts(side):
     s = sg(side)
     yc = s * C_Y
@@ -154,6 +175,9 @@ def scene():
         s.append(place_muffler(side, f"tlumik_{side}"))
         for n, xp, yc, zc, r in posts(side):
             s.append(part_post(n, xp, yc, zc, r, side))
+        for k, cz in enumerate(CONE_Z):
+            xp = muf_x0(side) + cz
+            s.append(part_post_cone(f"podpora_stozek_{side}{k + 1}", xp, sg(side) * C_Y, C_Z, -cz))
     return s
 
 
@@ -163,6 +187,7 @@ def print_parts():
          "kolektor_zbiorczy_P": part_collector("P") + flip,
          "tlumik": part_muffler("tlumik"),
          "podpora_rury": part_post("podpora_rury", 0.0, 0.0, C_Z, COL_R, "x") + '\n  | align_z0(0)',
+         "podpora_stozek": part_post_cone("podpora_stozek", 0.0, 0.0, C_Z, -CONE_Z[0]) + '\n  | align_z0(0)',
          "podpora_tlumika": part_post("podpora_tlumika", 0.0, 0.0, C_Z, MUF_R, "x") + '\n  | align_z0(0)'}
     return {k: 'units("mm")\n' + v for k, v in p.items()}
 

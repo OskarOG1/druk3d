@@ -15,7 +15,7 @@ import zespol as z
 F = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else str(g.ROOT / ".narzedzia/forma/package/bin/forma.mjs")
 KROK = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 180
 MARG = 3.0
-NOWE = ("kolek_tlumika_", "kolektor_zbiorczy_", "tlumik_", "podpora_rury_", "podpora_tlumika_")
+NOWE = ("kolek_tlumika_", "kolektor_zbiorczy_", "tlumik_", "podpora_rury_", "podpora_tlumika_", "podpora_stozek_")
 
 
 def scena(theta):
