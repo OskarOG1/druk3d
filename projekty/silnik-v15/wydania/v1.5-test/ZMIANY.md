@@ -1,0 +1,5 @@
+# v1.5-test: zmiany względem v1.4-test
+- Dodane: plyta_pompy, kolki_pompy (stal Ø4×16 ×2, kupne), kolo_pompy, waz_dolny.
+- Zmienione: pompa_wody Ø38 (było Ø46), oslona_wentylatora z wycięciem na wąż, blok_V_czolo (blok m3 z 2 otworami; zastępuje jeden blok_V), wałek rozrządu dłuższy (pręt Ø8×≈270), alternator przesunięty (x 144-199,5), podstawka alternatora przesunięta, pasek między kołem pompy a alternatorem.
+- Zamiast v1.4: pompa_wody, oslona_wentylatora, podstawka_alternatora, pasek, wspornik/strap usunięty (pompa nie ma wspornika od termostatu).
+- Koło napędowe na wałku rozrządu, nie na wale korbowym.

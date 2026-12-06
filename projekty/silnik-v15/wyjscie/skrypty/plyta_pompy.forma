@@ -1,0 +1,6 @@
+units("mm")
+plyta_pompy = box(9, 44, 26, at=(117.5, 0, 93)) | bevel(vertical, 5, segs=4)
+  | cut(cyl(4.6, 12, segs=48, axis=x, at=(117.5, 0, 95.8)))
+  | cut(cyl(2, 8.6, segs=32, axis=x, at=[(117.29, -10, 88), (117.29, 10, 88)]))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | rot(0, 90, 0) | align_z0(0)

@@ -1,0 +1,6 @@
+units("mm")
+waz_dolny = box(8, 36.5, 16, at=(128, 36.75, 95.8))
+  | add(box(16, 10, 97.8, at=(132, 50, 54.9)))
+  | add(box(103, 10, 12, at=(175.5, 50, 12)))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | align_z0(0)
