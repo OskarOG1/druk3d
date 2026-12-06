@@ -1,0 +1,11 @@
+Czesci nowe w scenie: 1, kroki co 90 st. (0-630), caly zespol: silnik + skrzynia (bieg 5) + wydech.
+Najmniejsze luzy (poza zamierzonymi stykami):
+  korbka                     / podstawa                    1.000 mm (przy 0 st)
+  blok_V_m3                  / korbka                      1.005 mm (przy 0 st)
+  korbka                     / pompa_wody                  2.300 mm (przy 180 st)
+  kolki_m3                   / korbka                      3.000 mm (przy 90 st)
+  korbka                     / pasek                       3.300 mm (przy 180 st)
+  kolo_pompy                 / korbka                      4.800 mm (przy 180 st)
+  korbka                     / miska                      11.500 mm (przy 0 st)
+  korbka                     / waz_dolny                  16.568 mm (przy 270 st)
+WYNIK: brak kolizji
