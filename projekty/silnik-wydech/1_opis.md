@@ -20,3 +20,8 @@ Osobny projekt, nie zmienia plików silnika ani skrzyni. Cel Og (6.12.2026): wą
 
 ## Poza zakresem
 Przepływ spalin, mocowanie kołnierzy do silnika (wymagałoby otworów w kolektorze wydechowym v1.3, którego nie zmieniam), rura wylotowa za tłumikiem do końca podstawy.
+
+
+## v1.1 (mocowania)
+- Zacisk V na zewnętrznej krawędzi kolektora wydechowego (każda rura 45° ma własny), luz 0,3 mm.
+- Czop tłumika zabezpieczony kołkiem poprzecznym 4×28 (2 szt., stal), otwory O4 w rurze zbiorczej i w czopie.
