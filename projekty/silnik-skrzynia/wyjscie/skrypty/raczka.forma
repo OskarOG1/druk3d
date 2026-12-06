@@ -1,0 +1,2 @@
+units("mm")
+raczka = cyl(8, 36, segs=48, z0=0) | cut(cyl(2.15, 40, segs=32)) | mat("pla_czerwony", color=(0.78, 0.16, 0.14), roughness=0.5)

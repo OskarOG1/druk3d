@@ -1,0 +1,2 @@
+units("mm")
+test_piasta = cyl(7.5056, 14, segs=6, z0=0) | cut(cyl(4, 20, segs=48)) | add(cyl(10, 3, segs=48, z0=0))

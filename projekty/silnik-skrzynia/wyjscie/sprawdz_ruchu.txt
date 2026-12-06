@@ -1,0 +1,23 @@
+18 konfiguracji (6 stanow x katy co 120 st), 40 czesci, 780 par.
+Najmniejsze luzy poza stykami (20 najmniejszych par):
+  szyna_1                / widelki_A               0.141 mm  (stan R, 0 st)
+  szyna_1                / widelki_B               0.141 mm  (stan R, 0 st)
+  szyna_2                / widelki_A               0.141 mm  (stan R, 0 st)
+  szyna_2                / widelki_B               0.141 mm  (stan R, 0 st)
+  szyna_3                / widelki_I               0.141 mm  (stan R, 0 st)
+  kolo_3_wal             / wal_glowny              0.141 mm  (stan R, 120 st)
+  kolo_2_wal             / wal_glowny              0.141 mm  (stan R, 240 st)
+  kolo_1_wal             / wal_glowny              0.141 mm  (stan R, 0 st)
+  kolo_posrednie         / waleczek_posredni       0.141 mm  (stan R, 240 st)
+  sciana_przod           / wal_wejsciowy           0.150 mm  (stan R, 0 st)
+  sciana_przod           / wal_posredni            0.150 mm  (stan R, 0 st)
+  przegroda              / wal_glowny              0.150 mm  (stan R, 0 st)
+  przegroda              / wal_posredni            0.150 mm  (stan R, 0 st)
+  sciana_tyl             / wal_glowny              0.150 mm  (stan R, 0 st)
+  sciana_tyl             / wal_posredni            0.150 mm  (stan R, 0 st)
+  kolo_3_posr            / kolo_3_wal              0.168 mm  (stan R, 240 st)
+  kolo_posr_0            / kolo_wejsciowe          0.169 mm  (stan R, 0 st)
+  kolo_posrednie         / tuleja_B                0.171 mm  (stan R, 240 st)
+  kolo_2_posr            / kolo_2_wal              0.172 mm  (stan R, 120 st)
+  kolo_1_posr            / kolo_1_wal              0.175 mm  (stan R, 0 st)
+WYNIK: brak kolizji
