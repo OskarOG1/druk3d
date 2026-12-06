@@ -100,3 +100,10 @@ WYNIK: brak kolizji
 
 ## Zestaw V8 z ilościami (bez próbek)
 107 części drukowanych (blok_V ×4). Razem ok. 824 g, ok. 75 h 39 min (jedna po drugiej, profil ogólny), filament ok. 45,3 zł. Sprawdzenie ruchu: `wyjscie/sprawdz_ruchu.txt` (brak kolizji). Stół w tej ocenie to stary profil 320×330, stoły 3MF w wydaniu są pod 350×320 i sprawdzone.
+
+## Nawisy bloku V: korekta i decyzja (6.12.2026)
+- `ocena.py` liczy ścianki skierowane w dół z normalną z < -cos45° (progiem 0,7071). Ścianki o dokładnie 45° (tuby banków pod 45°) wpadają tu przez błąd zaokrąglenia: z 3205 mm² (analiza float32 na STL) ok. 2412 mm² to ścianki 45,0°, czyli drukowalne.
+- Ścianki naprawdę stromsze niż 45° od pionu (próg z < -0,72): **ok. 724-793 mm²** na blok (przy progu 0,75: 724 mm²). Rozkład: ok. 508 mm² to ścianki 50-70° od pionu (nachylone 20-40° od poziomu), ok. 97 mm² to 70-85° od pionu, ok. 82 mm² to prawie płaskie sufity (0-5° od poziomu, np. wierzchy otworów, do mostkowania). Obszar: z 4-55 mm, y ±45 mm (dolne łuki tub, okno popychaczy, żebro).
+- Wartość `ocena.py` (1753 mm²) jest więc zawyżona o ścianki 45°; wartość miarodajna to ok. 724 mm² na blok (jeden blok na moduł, 4 sztuki).
+- Obrót bloku wokół X, Y, Z co 15° nie zmniejsza nawisów (min. ok. 2496 mm² wg progu 0,7071), więc orientacja druku zostaje.
+- **Decyzja:** podział bloku na skrzynię i bloki cylindrów nie jest potrzebny. Zysk to co najwyżej ok. 724 mm² nawisów, z czego większość 50-70° od pionu; sufity płaskie to ok. 82 mm² mostków. Czy PLA to wytrzyma bez podpór, to **[założenie]**, brak drukarki. Podział do rozważenia dopiero, gdy wydruk bloku wykaże defekty.
