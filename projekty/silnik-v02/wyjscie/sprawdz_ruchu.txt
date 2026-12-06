@@ -1,0 +1,28 @@
+Cykl 0-720 st co 10 st, 32 czesci, 496 par.
+Styki zamierzone (wcisk / oparcie), maks. przekrycie co 60 st:
+  blok_cylindra      / kolki                0.304 mm3 (przy 0 st)
+  blok_cylindra      / kolki_glowicy        0.152 mm3 (przy 0 st)
+  glowica            / kolki_glowicy        0.152 mm3 (przy 0 st)
+  kolki              / podstawa             0.304 mm3 (przy 0 st)
+  kolki_wspornika    / podstawa             0.209 mm3 (przy 0 st)
+  kolki_wspornika    / wspornik_rozrzadu    0.247 mm3 (przy 0 st)
+  kolo_rozrzadu      / walek_rozrzadu       0.302 mm3 (przy 0 st)
+  sworzen_korbowy    / wal_A                0.174 mm3 (przy 60 st)
+  sworzen_korbowy    / wal_B                0.174 mm3 (przy 60 st)
+Najmniejsze luzy poza stykami (15 najmniejszych par):
+  korbowod           / sworzen_korbowy     0.140 mm  (przy 20 st)
+  korbowod           / sworzen_tlokowy     0.140 mm  (przy 20 st)
+  dzwignia_1         / os_dzwigni          0.140 mm  (przy 10 st)
+  dzwignia_2         / os_dzwigni          0.140 mm  (przy 550 st)
+  podstawa           / wal_A               0.144 mm  (przy 10 st)
+  podstawa           / wal_B               0.144 mm  (przy 10 st)
+  blok_cylindra      / wal_A               0.144 mm  (przy 10 st)
+  blok_cylindra      / wal_B               0.144 mm  (przy 10 st)
+  blok_cylindra      / tlok                0.149 mm  (przy 0 st)
+  pretow_1           / wspornik_rozrzadu   0.149 mm  (przy 0 st)
+  pretow_2           / wspornik_rozrzadu   0.149 mm  (przy 0 st)
+  glowica            / trzonek_1           0.149 mm  (przy 0 st)
+  glowica            / trzonek_2           0.149 mm  (przy 0 st)
+  glowica            / os_dzwigni          0.149 mm  (przy 0 st)
+  podstawa           / sworzen_korbowy     0.500 mm  (przy 90 st)
+WYNIK: brak kolizji

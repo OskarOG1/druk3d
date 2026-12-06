@@ -1,0 +1,2 @@
+units("mm")
+zawor = cyl(5, 1.5, segs=64, z0=0) | cut(cyl(2, 6, segs=32)) | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
