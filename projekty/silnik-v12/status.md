@@ -6,7 +6,7 @@
 | model | gotowy |  | 2026-12-06 14:58 | sprzeglo+dzwon: brak kolizji 720 st |
 | polaczenia | gotowy |  | 2026-12-06 14:58 | sprzeglo+dzwon: brak kolizji 720 st |
 | ocena | gotowy |  | 2026-12-06 14:58 | sprzeglo+dzwon: brak kolizji 720 st |
-| wydanie | do zatwierdzenia |  | 2026-12-06 14:58 | v1.2-test: sprzeglo, dzwon, podest; 2 stoly 3MF |
+| wydanie | zatwierdzony | Og | 2026-12-06 16:13 |  |
 
 ## Historia
 
@@ -15,3 +15,4 @@
 - 2026-12-06 14:58 polaczenia: gotowy. sprzeglo+dzwon: brak kolizji 720 st
 - 2026-12-06 14:58 ocena: gotowy. sprzeglo+dzwon: brak kolizji 720 st
 - 2026-12-06 14:58 wydanie: do zatwierdzenia. v1.2-test: sprzeglo, dzwon, podest; 2 stoly 3MF
+- 2026-12-06 16:13 wydanie: zatwierdzony przez Og.
