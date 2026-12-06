@@ -6,7 +6,7 @@
 | model | gotowy |  | 2026-12-06 12:55 | 50 czesci, brak kolizji 0-720 st co 10 st |
 | polaczenia | gotowy |  | 2026-12-06 12:55 |  |
 | ocena | gotowy |  | 2026-12-06 13:01 | ok. 238 g / 21 h 35 min / 13,1 zl; ryzyko: nawisy bloku V |
-| wydanie | do zatwierdzenia |  | 2026-12-06 13:02 | v0.3-test: 14 czesci (29 szt.), 8 probek, 2 stoly 3MF, instrukcja, ZIP |
+| wydanie | zatwierdzony | Og | 2026-12-06 16:13 |  |
 
 ## Historia
 
@@ -19,3 +19,4 @@
 - 2026-12-06 13:01 ocena: gotowy. ok. 238 g / 21 h 35 min / 13,1 zl; ryzyko: nawisy bloku V
 - 2026-12-06 13:01 wydanie: w pracy. v0.3-test
 - 2026-12-06 13:02 wydanie: do zatwierdzenia. v0.3-test: 14 czesci (29 szt.), 8 probek, 2 stoly 3MF, instrukcja, ZIP
+- 2026-12-06 16:13 wydanie: zatwierdzony przez Og.

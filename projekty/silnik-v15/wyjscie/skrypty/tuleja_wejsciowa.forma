@@ -1,0 +1,6 @@
+units("mm")
+tuleja_wejsciowa = cyl(10, 47, segs=64, z0=0)
+  | cut(cyl(4.0, 13.01, segs=48, z0=-0.01))
+  | cut(cyl(4.5, 4.0, segs=48, z0=13))
+  | cut(cyl(4.7343, 29.01, segs=6, z0=18))
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)
