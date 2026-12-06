@@ -2,12 +2,12 @@
 
 Wersja testowa, bez wydruku (Og nie ma drukarki), wymiary to założenia. Stoły `.3mf` pod stół 350×320 mm, sprawdzone: wszystko na stole, bez nakładania.
 
-PLA, wypełnienie 15%, 3 obrysy, warstwa 0,2 mm: ok. 641 g, ok. 60,5 h, ok. 35 zł filamentu. Stoły: `stol_1` (14 dużych części), `stol_2` (28), `stol_3` (63 małe), `stol_probki`.
+PLA, wypełnienie 15%, 3 obrysy, warstwa 0,2 mm: ok. 824 g, ok. 75,6 h, ok. 45 zł filamentu. Stoły: `stol_1` (duże części), `stol_2`, `stol_3` (małe), `stol_probki`.
 
 | Część | Szt. |
 |---|---|
 | podstawa | 1 |
-| blok_V | 2 |
+| blok_V (jeden na moduł) | 4 |
 | wal_lewa_zamach (hex 23 mm) | 1 |
 | wal_prawa_lacz | 1 |
 | wal_lewa_lacz_d30 / wal_prawa_lacz_d30 | 2 / 2 |

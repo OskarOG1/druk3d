@@ -99,4 +99,4 @@ WYNIK: brak kolizji
 ```
 
 ## Zestaw V8 z ilościami (bez próbek)
-105 części drukowanych. Razem ok. 641 g, ok. 60 h 33 min (jedna po drugiej, profil ogólny), filament ok. 35,3 zł. Sprawdzenie ruchu: `wyjscie/sprawdz_ruchu.txt` (brak kolizji). Stół w tej ocenie to stary profil 320×330, stoły 3MF w wydaniu są pod 350×320 i sprawdzone.
+107 części drukowanych (blok_V ×4). Razem ok. 824 g, ok. 75 h 39 min (jedna po drugiej, profil ogólny), filament ok. 45,3 zł. Sprawdzenie ruchu: `wyjscie/sprawdz_ruchu.txt` (brak kolizji). Stół w tej ocenie to stary profil 320×330, stoły 3MF w wydaniu są pod 350×320 i sprawdzone.
