@@ -1,0 +1,8 @@
+units("mm")
+tlok = cyl(14.85, 24, segs=96, z0=0)
+  | cut(box(7, 40, 19.5, z0=-1))
+  | cut(cyl(2, 40, segs=32, axis=x, at=(0, 0, 12)))
+  | cut(pipe(15.85, 14.25, 1.0, z0=21))
+  | cut(pipe(15.85, 14.25, 1.0, z0=18.5))
+  | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
+  | rot(180, 0, 0) | align_z0(0)
