@@ -1,0 +1,4 @@
+units("mm")
+plyta_stojaka = box(100, 140, 8, at=(205, -10, -20)) | bevel(vertical, 6, segs=4)
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)
+  | align_z0(0)
