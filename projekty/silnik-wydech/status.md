@@ -6,7 +6,7 @@
 | model | gotowy |  | 2026-12-06 15:38 | v1.1: zaciski V, kolki 4x28 |
 | polaczenia | gotowy |  | 2026-12-06 15:39 |  |
 | ocena | gotowy |  | 2026-12-06 15:39 | 321 g / 23,7 h, brak kolizji |
-| wydanie | do zatwierdzenia |  | 2026-12-06 16:12 | v1.4-test: + opaski na cylindry bloku, 411 g / 32,1 h |
+| wydanie | zatwierdzony | Og | 2026-12-06 16:13 |  |
 
 ## Historia
 
@@ -26,3 +26,4 @@
 - 2026-12-06 15:41 wydanie: zatwierdzony przez Og.
 - 2026-12-06 16:05 wydanie: do zatwierdzenia. v1.3-test: kolektory na stopie rury, 380 g / 29,1 h, test z silnikiem v1.5
 - 2026-12-06 16:12 wydanie: do zatwierdzenia. v1.4-test: + opaski na cylindry bloku, 411 g / 32,1 h
+- 2026-12-06 16:13 wydanie: zatwierdzony przez Og.
