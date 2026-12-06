@@ -1,0 +1,6 @@
+units("mm")
+miska_olejowa = box(263.75, 87, 24, at=(-10.875, 0, 9.6)) | bevel(vertical, 9, segs=4)
+  | cut(box(257.75, 81, 24, at=(-10.875, 0, 12)) | bevel(vertical, 6.5, segs=4))
+  | cut(box(8, 68, 24, at=(119, 0, 18)))
+  | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
+  | align_z0(0)

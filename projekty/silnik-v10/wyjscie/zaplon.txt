@@ -1,0 +1,5 @@
+Kolejnosc zaplonu V8 90, wal krzyzowy (czopy PSI = 0/90/270/180 st, moduly 0..3 od koła zamachowego)
+Mapowanie: lewy rzad L = cyl. 1-4, prawy P = cyl. 5-8; modul i = czop i+1. [wyprowadzone analitycznie, kat korby: L GMP przy θ=-45, P przy +45]
+Przesuniecia cylindrow w cyklu 720: rowne co 90 st. Kolejnosc: 1-5-4-2-6-3-7-8 (zgodna z klasycznym V8 OHV).
+Zawory: CAM_SHIFT 180 st dla (L,m1), (L,m3), (P,m1) - okna otwarcia srodkuja sie na suwie ssania/wydechu kazdego cylindra.
+Status: wyprowadzenie analityczne + brak kolizji w sprawdz_ruchu.txt; okna zaworow nie sa osobno policzone symulacja [zalozenie].

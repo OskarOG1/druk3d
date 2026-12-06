@@ -1,0 +1,4 @@
+units("mm")
+piasta_B = cyl(7.5056, 29, segs=6, z0=0)
+  | cut(cyl(4, 33, segs=48, z0=-2))
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)

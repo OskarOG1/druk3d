@@ -1,0 +1,4 @@
+units("mm")
+kolo_posr_0 = gear(28, module=1.5, h=8, z0=0)
+  | cut(cyl(4, 40, segs=48))
+  | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)

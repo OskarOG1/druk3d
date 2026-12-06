@@ -1,0 +1,5 @@
+units("mm")
+gaznik = box(70, 70, 4, at=(0, 0, 158)) | bevel(vertical, 8, segs=4)
+  | add(cyl(23, 26.02, segs=64, z0=159.99))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | align_z0(0)

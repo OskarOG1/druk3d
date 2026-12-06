@@ -1,0 +1,18 @@
+Czesci nowe: 11, pary: 2299, kroki co 90 st.
+Najmniejsze luzy:
+  blok_V_m0              / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  blok_V_m0              / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  blok_V_m1              / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  blok_V_m1              / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  blok_V_m2              / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  blok_V_m2              / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  blok_V_m3              / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  blok_V_m3              / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  glowica_L_m0           / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  glowica_L_m1           / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  glowica_L_m2           / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  glowica_L_m3           / kolektor_wydechowy_L    0.300 mm (przy 0 st)
+  glowica_P_m0           / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  glowica_P_m1           / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+  glowica_P_m2           / kolektor_wydechowy_P    0.300 mm (przy 0 st)
+WYNIK: brak kolizji

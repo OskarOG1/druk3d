@@ -1,0 +1,6 @@
+units("mm")
+kolo_posrednie = cyl(8.5, 3.02, segs=64, z0=0)
+  | add(cyl(7, 5.62, segs=64, z0=2.99))
+  | add(gear(15, module=1.5, h=8, z0=8.6))
+  | cut(cyl(4.15, 40, segs=48))
+  | mat("pla_niebieski", color=(0.18, 0.40, 0.75), roughness=0.5)

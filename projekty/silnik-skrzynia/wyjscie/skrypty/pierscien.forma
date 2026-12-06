@@ -1,0 +1,2 @@
+units("mm")
+pierscien = cyl(8, 3, segs=64, z0=0) | cut(cyl(4, 10, segs=48)) | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)

@@ -1,6 +1,6 @@
 ---
 name: druk3d-wydanie
-description: Krok 5 procesu druk3d. Po zatwierdzonej ocenie składa wersję do druku: STL, 3MF z ułożonym stołem, listę części, instrukcję składania i podglądy w wydania/vX.Y. Prosi Oga o końcowe zatwierdzenie i oznacza wersję tagiem git. Użyj, gdy produkt ma iść do druku lub sprzedaży testowej.
+description: Krok 5 procesu druk3d. Po gotowej ocenie składa wersję do druku: STL, 3MF z ułożonym stołem, listę części, instrukcję składania i podglądy w wydania/vX.Y. Prosi Oga o końcowe zatwierdzenie i oznacza wersję tagiem git. Użyj, gdy produkt ma iść do druku lub sprzedaży testowej.
 ---
 
 # Krok 5: Wydanie
@@ -24,7 +24,7 @@ description: Krok 5 procesu druk3d. Po zatwierdzonej ocenie składa wersję do d
    - `INSTRUKCJA.md`: lista części (drukowane i kupne, z normą i ilością), kolejność składania z `3_polaczenia.md`, ustawienia druku (materiał, wypełnienie, bez podpór), czas i gramy z `4_ocena.md`;
    - `ZMIANY.md`: co nowego względem poprzedniej wersji.
 4. Spakuj do `<projekt>_<wersja>.zip` w tym samym katalogu.
-5. `status.py ustaw <projekt> wydanie "do zatwierdzenia"`, commit. Wyślij ZIP i podglądy człowiekowi. Zapytaj: „Zatwierdzasz wydanie <wersja>?”.
+5. `status.py ustaw <projekt> wydanie "do zatwierdzenia"`, commit. Wyślij ZIP i podglądy człowiekowi. To jest jedyna weryfikacja przez Oga, przed drukiem. Zapytaj: „Weryfikujesz wydanie <wersja> przed drukiem?”.
 6. Po wyraźnym „zatwierdzam” od Oga:
    - `status.py zatwierdz <projekt> wydanie --kto Og`;
    - commit;

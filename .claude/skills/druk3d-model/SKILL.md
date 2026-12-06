@@ -1,6 +1,6 @@
 ---
 name: druk3d-model
-description: Krok 2 procesu druk3d. Buduje parametryczny model 3D w forma-3d na podstawie zatwierdzonego 1_opis.md, z częściami ustawionymi do druku bez podpór, sprawdzeniem ruchu i podglądami, a potem prosi Oga o zatwierdzenie. Użyj po zatwierdzeniu opisu albo gdy trzeba zmienić geometrię.
+description: Krok 2 procesu druk3d. Buduje parametryczny model 3D w forma-3d na podstawie 1_opis.md, z częściami ustawionymi do druku bez podpór, sprawdzeniem ruchu i podglądami. Użyj po zakończeniu opisu albo gdy trzeba zmienić geometrię.
 ---
 
 # Krok 2: Model 3D
@@ -33,15 +33,14 @@ description: Krok 2 procesu druk3d. Buduje parametryczny model 3D w forma-3d na 
    - stół z częściami.
 
    Obejrzyj je (Read) przed pokazaniem.
-8. `status.py ustaw <projekt> model "do zatwierdzenia"`, commit.
+8. `status.py ustaw <projekt> model "gotowy"`, commit.
 9. Pokaż:
    - podglądy;
    - tabelę części (wymiary, objętość);
    - wynik sprawdzenia ruchu;
    - co odbiega od opisu i dlaczego.
 
-   Zapytaj: „Zatwierdzasz model?”.
-10. Po wyraźnym „zatwierdzam” od Oga: `status.py zatwierdz <projekt> model --kto Og`, a potem commit.
+   Nie czekaj na zatwierdzenie, idź do następnego kroku (zasada Oga z 6.12.2026).
 
 ## Pułapki forma-3d (sprawdzone)
 - Sumy brył ze wspólnymi lub pokrywającymi się ścianami (np. dwa walce R19) dają `NM>0`. Lepiej użyć jednego `loft` albo nakładki 0,02.

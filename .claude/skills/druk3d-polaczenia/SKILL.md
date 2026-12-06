@@ -1,6 +1,6 @@
 ---
 name: druk3d-polaczenia
-description: Krok 3 procesu druk3d. Projektuje połączenia w modelu (gwinty, kołki stalowe, zatrzaski, sześciokąty, pasowania) i próbki luzów do wydruku, opisuje je w 3_polaczenia.md, a potem prosi Oga o zatwierdzenie. Użyj po zatwierdzeniu modelu albo po wydruku próbek, gdy trzeba wpisać zmierzone luzy.
+description: Krok 3 procesu druk3d. Projektuje połączenia w modelu (gwinty, kołki stalowe, zatrzaski, sześciokąty, pasowania) i próbki luzów do wydruku, opisuje je w 3_polaczenia.md. Użyj po zakończeniu modelu albo po wydruku próbek, gdy trzeba wpisać zmierzone luzy.
 ---
 
 # Krok 3: Połączenia i pasowania
@@ -32,5 +32,4 @@ description: Krok 3 procesu druk3d. Projektuje połączenia w modelu (gwinty, ko
    Dodaj kolejność składania.
 7. Ponownie uruchom `generuj.py` i `sprawdz.py`. Wszystko musi mieć `WT=ok` i nie może być kolizji.
 8. Gdy człowiek wydrukuje próbki, wpisz zmierzone wyniki do `3_polaczenia.md` jako **[dane]**, z datą i drukarką, i zaktualizuj parametry.
-9. `status.py ustaw <projekt> polaczenia "do zatwierdzenia"`, commit. Pokaż obie tabele i próbki. Zapytaj: „Zatwierdzasz połączenia?”.
-10. Po wyraźnym „zatwierdzam” od Oga: `status.py zatwierdz <projekt> polaczenia --kto Og`, a potem commit.
+9. `status.py ustaw <projekt> polaczenia "gotowy"`, commit. Pokaż obie tabele i próbki. Nie czekaj na zatwierdzenie, idź do następnego kroku (zasada Oga z 6.12.2026).

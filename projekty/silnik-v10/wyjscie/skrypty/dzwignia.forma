@@ -1,0 +1,3 @@
+units("mm")
+dzwignia = box(48, 6, 6, at=(0, 0, 0)) | cut(cyl(2.15, 20, segs=32, at=(0, 0, 0))) | bevel(vertical, 1.5, segs=3) | mat("pla_czerwony", color=(0.78, 0.16, 0.14), roughness=0.5)
+  | align_z0(0)

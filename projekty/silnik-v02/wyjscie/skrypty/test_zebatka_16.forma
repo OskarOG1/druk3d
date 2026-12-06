@@ -1,0 +1,2 @@
+units("mm")
+zebatka_16 = gear(16, module=1.5, h=4, z0=0) | cut(cyl(2.15, 10, segs=32))

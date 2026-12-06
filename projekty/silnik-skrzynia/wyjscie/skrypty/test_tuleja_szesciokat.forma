@@ -1,0 +1,8 @@
+units("mm")
+test_tuleja_szesciokat = box(60, 22, 8, z0=0)
+  | cut(cyl(7.621, 20, segs=6, at=(-18, -2, 4)))
+  | cut(text3d("0.2", height=4, depth=0.8) | move(-18, 7.5, 7.4))
+  | cut(cyl(7.7365, 20, segs=6, at=(0, -2, 4)))
+  | cut(text3d("0.4", height=4, depth=0.8) | move(0, 7.5, 7.4))
+  | cut(cyl(7.852, 20, segs=6, at=(18, -2, 4)))
+  | cut(text3d("0.6", height=4, depth=0.8) | move(18, 7.5, 7.4))

@@ -1,0 +1,5 @@
+48 konfiguracji (6 biegow x katy co 90 st x sprzeglo zal./wyl.), 5 par czesci skrzyni z czesciami silnika/sprzegla w poblizu (<5.0 mm bbox).
+Najmniejsze luzy poza stykami zamierzonymi (15):
+  sk_wal_wejsciowy       / suwak_sprzegla          2.000 mm (bieg R, 0 st, eng=0)
+  sk_plyta_zmiany        / suwak_sprzegla         27.545 mm (bieg R, 0 st, eng=0)
+WYNIK: brak kolizji

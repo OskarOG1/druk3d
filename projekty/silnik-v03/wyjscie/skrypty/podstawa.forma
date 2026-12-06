@@ -1,0 +1,7 @@
+units("mm")
+_baza = box(74, 80, 6, at=(-13, 0, 3)) | bevel(vertical, 6, segs=4)
+_sciany = box(8, 40, 41, at=[(17.5, 0, 25.5), (-17.5, 0, 25.5)])
+podstawa = _baza | add(_sciany)
+  | cut(cyl(5.15, 60, segs=64, axis=x, at=(0, 0, 46)))
+  | cut(cyl(2, 9.5, segs=32, at=[(-17.5, -14, 42.25), (-17.5, 14, 42.25), (17.5, -14, 42.25), (17.5, 14, 42.25)]))
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)
