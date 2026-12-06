@@ -1,4 +1,4 @@
-"""Bramki procesu. Stan kazdego projektu jest w projekty/<projekt>/status.md.
+"""Stan procesu (od 6.12.2026 bez bramek zatwierdzen krokow 1-4; jedyna bramka: weryfikacja Oga przed drukiem = krok wydanie). Stan kazdego projektu jest w projekty/<projekt>/status.md.
 
   python3 narzedzia/status.py pokaz <projekt>
   python3 narzedzia/status.py sprawdz <projekt> <krok>      # czy mozna zaczac krok
@@ -6,7 +6,7 @@
   python3 narzedzia/status.py zatwierdz <projekt> <krok> --kto Og [--uwagi "..."]
   python3 narzedzia/status.py odrzuc <projekt> <krok> --kto Og --uwagi "co poprawic"
 
-Zatwierdzac wolno TYLKO po wyraznym "zatwierdzam" od czlowieka w rozmowie.
+Kroki 1-4: stan "gotowy" (bez zatwierdzania). Krok wydanie: "do zatwierdzenia" -> "zatwierdzony" TYLKO po wyraznym "zatwierdzam" Oga (weryfikacja przed drukiem).
 """
 import argparse
 import datetime as dt
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 KROKI = ["opis", "model", "polaczenia", "ocena", "wydanie"]
-STANY = ["nie rozpoczety", "w pracy", "do zatwierdzenia", "zatwierdzony", "odrzucony"]
+STANY = ["nie rozpoczety", "w pracy", "gotowy", "do zatwierdzenia", "zatwierdzony", "odrzucony"]
 NAGLOWEK = "| Krok | Stan | Kto | Data | Uwagi |\n|---|---|---|---|---|\n"
 
 
@@ -54,7 +54,7 @@ def zapisz(projekt, wiersze, historia=None):
 def cofnij(w, i, teraz, powod):
     """Zmiana wczesniejszego kroku uniewaznia zatwierdzenia pozniejszych."""
     for k in KROKI[i + 1:]:
-        if w[k][1] in ("zatwierdzony", "do zatwierdzenia"):
+        if k == "wydanie" and w[k][1] in ("zatwierdzony", "do zatwierdzenia"):
             w[k] = [k, "w pracy", "", teraz, powod]
 
 
@@ -79,13 +79,11 @@ def main():
     i = KROKI.index(a.krok)
 
     if a.akcja == "sprawdz":
-        brak = [k for k in KROKI[:i] if w[k][1] != "zatwierdzony"]
-        if brak:
-            sys.exit(f"STOP: krok '{a.krok}' wymaga zatwierdzenia: {', '.join(brak)}.")
+        # bez bramek miedzy krokami; tylko zatwierdzenie wydania wymaga Oga (wykonuje je zatwierdz)
         print(f"OK: mozna zaczac krok '{a.krok}'.")
         return
     if a.akcja == "ustaw":
-        if a.stan in ("zatwierdzony", "odrzucony"):
+        if a.stan in ("zatwierdzony", "odrzucony") or (a.stan == "do zatwierdzenia" and a.krok != "wydanie"):
             sys.exit("Do tego sluza akcje 'zatwierdz' / 'odrzuc'.")
         w[a.krok] = [a.krok, a.stan, "", teraz, a.uwagi]
         cofnij(w, i, teraz, f"cofniete: krok {a.krok} wrocil do stanu '{a.stan}'")

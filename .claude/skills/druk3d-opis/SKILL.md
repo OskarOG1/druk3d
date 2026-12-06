@@ -1,6 +1,6 @@
 ---
 name: druk3d-opis
-description: Krok 1 procesu druk3d. Zamienia pomysł na produkt z druku 3D w specyfikację (1_opis.md) z wymiarami, założeniami i kryteriami zaliczenia, a potem prosi Oga o zatwierdzenie. Użyj, gdy zaczyna się nowy produkt lub trzeba zmienić założenia istniejącego.
+description: Krok 1 procesu druk3d. Zamienia pomysł na produkt z druku 3D w specyfikację (1_opis.md) z wymiarami, założeniami i kryteriami zaliczenia. Użyj, gdy zaczyna się nowy produkt lub trzeba zmienić założenia istniejącego.
 ---
 
 # Krok 1: Opis
@@ -18,9 +18,8 @@ Pomysł albo dokument od człowieka, np. `projekty/<projekt>/zrodlo_*.md`.
    - czego nie wolno: klej, podpory, marki;
    - budżet kosztu i czasu.
 3. Napisz `1_opis.md` według wzoru poniżej. Każdy wymiar oznacz: **[dane]** (zmierzone lub podane przez człowieka) albo **[założenie]** (do sprawdzenia na wydruku).
-4. `python3 narzedzia/status.py ustaw <projekt> opis "do zatwierdzenia"`, commit.
-5. Pokaż streszczenie: cel, kluczowe wymiary, kryteria, otwarte pytania. Zapytaj: „Zatwierdzasz opis?”.
-6. Dopiero po wyraźnym „zatwierdzam” od Oga uruchom `status.py zatwierdz <projekt> opis --kto Og`, a potem commit.
+4. `python3 narzedzia/status.py ustaw <projekt> opis "gotowy"`, commit.
+5. Pokaż streszczenie: cel, kluczowe wymiary, kryteria, otwarte pytania. Nie czekaj na zatwierdzenie, idź do następnego kroku (zasada Oga z 6.12.2026).
 
 ## Wzór 1_opis.md
 ```
@@ -35,4 +34,4 @@ Pomysł albo dokument od człowieka, np. `projekty/<projekt>/zrodlo_*.md`.
 ```
 
 ## Nie rób
-Nie modeluj w tym kroku. Nie zatwierdzaj za człowieka.
+Nie modeluj w tym kroku.

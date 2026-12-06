@@ -1,6 +1,6 @@
 ---
 name: druk3d-ocena
-description: Krok 4 procesu druk3d. Ocenia gotowe części: szczelność brył, zmieszczenie na stole, nawisy, kolizje w ruchu, a także czas druku, gramy i koszt filamentu w PrusaSlicerze. Zapisuje 4_ocena.md z rekomendacją i prosi Oga o zatwierdzenie. Użyj po zatwierdzeniu połączeń.
+description: Krok 4 procesu druk3d. Ocenia gotowe części: szczelność brył, zmieszczenie na stole, nawisy, kolizje w ruchu, a także czas druku, gramy i koszt filamentu w PrusaSlicerze. Zapisuje 4_ocena.md z rekomendacją. Użyj po zakończeniu połączeń.
 ---
 
 # Krok 4: Ocena (technika, koszt i czas)
@@ -20,8 +20,7 @@ description: Krok 4 procesu druk3d. Ocenia gotowe części: szczelność brył, 
    - podaj koszt filamentu na zestaw i czas druku. Zaznacz, że to profil ogólny PrusaSlicera, a nie drukarki Hexasphere;
    - rekomendacja: gotowe do wydania albo co poprawić.
 5. Jeśli jest realny problem, nie zmieniaj modelu w tym kroku. Opisz go i zaproponuj powrót do kroku 2 lub 3. Decyduje człowiek.
-6. `status.py ustaw <projekt> ocena "do zatwierdzenia"`, commit. Pokaż tabelę, uwagi i wnioski. Zapytaj: „Zatwierdzasz ocenę?”.
-7. Po wyraźnym „zatwierdzam” od Oga: `status.py zatwierdz <projekt> ocena --kto Og`, a potem commit.
+6. `status.py ustaw <projekt> ocena "gotowy"`, commit. Pokaż tabelę, uwagi i wnioski. Nie czekaj na zatwierdzenie, idź do następnego kroku (zasada Oga z 6.12.2026).
 
 ## Co mierzy ocena.py
 - szczelność: każda krawędź w dokładnie 2 trójkątach;
