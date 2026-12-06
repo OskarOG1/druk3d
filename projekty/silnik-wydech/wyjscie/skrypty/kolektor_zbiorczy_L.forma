@@ -15,5 +15,4 @@ kolektor_zbiorczy_L = cyl(12, 200, segs=64, axis=x, at=(-3.25, -117.3782, 61.561
   | cut(cyl(5, 7.5, segs=32, z0=-0.5) | rot(135, 0, 0) | move(26.75, -96.165, 82.775))
   | cut(cyl(5, 7.5, segs=32, z0=-0.5) | rot(135, 0, 0) | move(86.75, -96.165, 82.775))
   | mat("wydech", color=(0.50, 0.50, 0.53), metallic=0.6, roughness=0.4)
-  | rot(180, 0, 0) | align_z0(0)
-  | cut(box(600, 600, 3.5, at=(0, 0, 1.75))) | align_z0(0)   # plaska stopa 17 mm: rura lezy bez nawisu
+  | cut(box(600, 600, 20, at=(0, 0, 43.0618))) | align_z0(0)   # plaska stopa: rura lezy bez nawisu

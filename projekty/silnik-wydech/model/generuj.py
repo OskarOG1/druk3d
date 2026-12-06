@@ -44,6 +44,11 @@ MUF_R, MUF_TAIL, MUF_CONE, MUF_BODY, MUF_L = 30.0, 12.0, 18.0, 64.0, 124.0
 SPIG_L = 12.0
 POST_T = 14.0
 PINR = 2.0
+BLK_Y = 82.73                     # zewnetrzna sciana bloku V (|y|)
+BAR_Z, BAR_H, BAR_W = 66.0, 8.0, 9.0   # zastrzal do bloku: poziomy, pod kolektorem wydechowym (jego dol z=77)
+FLANK_C = 13.5                    # skosna dolna sciana bloku V: z = |y| + 13,5
+PAD_T, PAD_S = 3.0, 12.0          # plytka klejona do sciany bloku (luz 0,3 mm na klej)
+BAR_STUBS = (1, 2)                # zastrzaly przy rurach 2 i 3: tam leza osie cylindrow bloku (sciana bloku plaska tylko na osi, +-6 mm)
 
 
 def sg(side):
@@ -182,7 +187,8 @@ def scene():
 
 
 def print_parts():
-    flip = '\n  | rot(180, 0, 0) | align_z0(0)\n  | cut(box(600, 600, 3.5, at=(0, 0, 1.75))) | align_z0(0)   # plaska stopa 17 mm: rura lezy bez nawisu'
+    # kolektor drukowany w pozycji montazowej: rura zbiorcza na plaskiej stopie (3,5 mm sciete od dolu), rury 45 st. w gore
+    flip = f'\n  | cut(box(600, 600, 20, at=(0, 0, {f(C_Z - COL_R - 10 + 3.5)}))) | align_z0(0)   # plaska stopa: rura lezy bez nawisu'
     p = {"kolektor_zbiorczy_L": part_collector("L") + flip,
          "kolektor_zbiorczy_P": part_collector("P") + flip,
          "tlumik": part_muffler("tlumik"),
