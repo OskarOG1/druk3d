@@ -35,7 +35,8 @@ DIR = 1 / math.sqrt(2)
 GAP = 0.3
 STUB_R, STUB_RI, STUB_L = 8.0, 5.0, 30.0         # rura 45 st.: O16/O10, do osi rury zbiorczej
 FL_R, FL_T = 12.0, 3.0
-COL_R, COL_RI = 12.0, 9.0                         # rura zbiorcza O24 / O18
+COL_R, COL_RI = 12.0, 9.0                         # rura zbiorcza O24 / gniazdo O18
+BORE_R = 7.5                                      # kanal O15 (lza)
 C_Y, C_Z = F_Y + STUB_L * DIR, F_Z - STUB_L * DIR  # os rury zbiorczej: (117,37, 61,56)
 SPIG_R = 8.8                                      # czop tlumika w rurze zbiorczej (luz 0,2 na promien)
 MUF_R, MUF_TAIL, MUF_CONE, MUF_BODY, MUF_L = 30.0, 12.0, 18.0, 64.0, 124.0
@@ -70,9 +71,10 @@ def part_collector(side):
     for x in stub_xs(side):
         out.append(f'  | add(cyl({f(STUB_R)}, {f(STUB_L)}, segs=48, z0={f(GAP)}) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
         out.append(f'  | add(cyl({f(FL_R)}, {f(FL_T)}, segs=64, z0={f(GAP)}) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
-    out.append(f'  | cut(cyl({f(COL_RI)}, {f(L - 4 + 1)}, segs=48, axis=x, at=({f((xlo - 1 + xhi - 4) / 2)}, {f(cy)}, {f(C_Z)})))')
+    # gniazdo okragle O18 na czop tlumika (14 mm), dalej pelna bryla (wizualnie; kanal wymagalby mostkowania stropu)
+    out.append(f'  | cut(cyl({f(COL_RI)}, 15.0, segs=48, axis=x, at=({f(xlo + 6.5)}, {f(cy)}, {f(C_Z)})))')
     for x in stub_xs(side):
-        out.append(f'  | cut(cyl({f(STUB_RI)}, {f(STUB_L + 1)}, segs=32, z0=-0.5) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
+        out.append(f'  | cut(cyl({f(STUB_RI)}, 7.5, segs=32, z0=-0.5) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
     out.append(f'  | {EXH}')
     return "\n".join(out)
 
@@ -124,7 +126,7 @@ def scene():
 
 
 def print_parts():
-    flip = '\n  | rot(180, 0, 0) | align_z0(0)'
+    flip = '\n  | rot(180, 0, 0) | align_z0(0)\n  | cut(box(600, 600, 3.5, at=(0, 0, 1.75))) | align_z0(0)   # plaska stopa 17 mm: rura lezy bez nawisu'
     p = {"kolektor_zbiorczy_L": part_collector("L") + flip,
          "kolektor_zbiorczy_P": part_collector("P") + flip,
          "tlumik": part_muffler("tlumik"),

@@ -15,7 +15,7 @@ Osobny projekt, nie zmienia plików silnika ani skrzyni. Cel Og (6.12.2026): wą
 
 ## Kryteria zaliczenia
 - [x] Brak kolizji z całym zespołem (silnik v1.3 + skrzynia 4. bieg, 264 części, 8 kątów korby w 720°).
-- [x] Części szczelne, bez dużych nawisów (do sprawdzenia w `4_ocena.md`), mieszczą się na stole 350 × 320.
+- [x] Części szczelne, bez dużych nawisów (patrz uwaga o nawisach w `wydania/v1.0-test/INSTRUKCJA.md`), mieszczą się na stole 350 × 320.
 - [ ] Wydruk próbek, sprawdzenie luzu czopa tłumika w rurze zbiorczej.
 
 ## Poza zakresem
