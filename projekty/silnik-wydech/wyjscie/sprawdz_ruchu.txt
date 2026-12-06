@@ -1,0 +1,15 @@
+8 katow, 10 czesci wydechu, 264 czesci w scenie, 12 par w poblizu (<3.0 mm bbox)
+Najmniejsze luzy:
+  kolektor_zbiorczy_L        / tlumik_L                    0.181 mm
+  kolektor_zbiorczy_P        / tlumik_P                    0.181 mm
+  kolektor_zbiorczy_L        / podpora_rury_L1             0.200 mm
+  kolektor_zbiorczy_L        / podpora_rury_L2             0.200 mm
+  kolektor_zbiorczy_P        / podpora_rury_P1             0.200 mm
+  kolektor_zbiorczy_P        / podpora_rury_P2             0.200 mm
+  podpora_tlumika_L          / tlumik_L                    0.200 mm
+  podpora_tlumika_P          / tlumik_P                    0.200 mm
+  kolektor_zbiorczy_L        / kolektor_wydechowy_L        0.295 mm
+  kolektor_zbiorczy_P        / kolektor_wydechowy_P        0.295 mm
+  tlumik_L                   / kolektor_wydechowy_L       12.295 mm
+  tlumik_P                   / kolektor_wydechowy_P       12.295 mm
+WYNIK: brak kolizji
