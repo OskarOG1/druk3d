@@ -1,0 +1,25 @@
+styk ('miska', 'podstawa') min 0.0
+styk ('pokrywa_zaworow_P', 'glowica_P_m1') min 0.0
+styk ('pokrywa_zaworow_L', 'glowica_L_m1') min 0.0
+styk ('pokrywa_zaworow_P', 'glowica_P_m2') min 0.0
+styk ('pokrywa_zaworow_P', 'glowica_P_m3') min 0.0
+styk ('pokrywa_zaworow_L', 'glowica_L_m3') min 0.0
+styk ('pokrywa_zaworow_L', 'glowica_L_m2') min 0.0
+styk ('pokrywa_rozrzadu', 'podstawa') min 0.0
+styk ('pokrywa_zaworow_L', 'glowica_L_m0') min 0.0
+styk ('pokrywa_zaworow_P', 'glowica_P_m0') min 0.0
+Czesci: 192, pary: 753, kroki co 60 st.
+Najmniejsze luzy:
+  pokrywa_rozrzadu     / kolo_zamachowe        0.250 mm (przy 0 st)
+  pokrywa_rozrzadu     / blok_V_m0             0.350 mm (przy 0 st)
+  pokrywa_zaworow_L    / dzwignia_L1_m0        2.963 mm (przy 60 st)
+  pokrywa_zaworow_L    / dzwignia_L2_m0        2.963 mm (przy 600 st)
+  pokrywa_zaworow_L    / dzwignia_L1_m1        2.963 mm (przy 300 st)
+  pokrywa_zaworow_L    / dzwignia_L2_m1        2.963 mm (przy 120 st)
+  pokrywa_zaworow_L    / dzwignia_L1_m2        2.963 mm (przy 480 st)
+  pokrywa_zaworow_L    / dzwignia_L2_m2        2.963 mm (przy 300 st)
+  pokrywa_zaworow_L    / dzwignia_L1_m3        2.963 mm (przy 240 st)
+  pokrywa_zaworow_L    / dzwignia_L2_m3        2.963 mm (przy 60 st)
+  pokrywa_zaworow_P    / dzwignia_P1_m0        2.963 mm (przy 120 st)
+  pokrywa_zaworow_P    / dzwignia_P2_m0        2.963 mm (przy 660 st)
+WYNIK: brak kolizji
