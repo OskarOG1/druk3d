@@ -26,15 +26,16 @@ def modul(n):
 
 
 STYKI = {("kolo_rozrzadu", "walek_rozrzadu"), ("kolo_zamachowe", "kolo_rozrzadu"),
-         ("kolo_zamachowe", "wal_lewa_zamach_m0"), ("korbka", f"wal_prawa_korbka_m{g.N - 1}")}
+         ("kolo_zamachowe", "wal_lewa_zamach_m0"), ("korbka", g.web_names(g.N - 1)[0][0] + f"_m{g.N - 1}")}
 for i in range(g.N):
     m = f"_m{i}"
     STYKI |= {("podstawa", "blok_V" + m), ("podstawa", "kolki" + m), ("blok_V" + m, "kolki" + m)}
-    for pw in ("wal_prawa_korbka", "wal_prawa_lacz", "wal_lewa_zamach", "wal_lewa_lacz"):
+    (rn, _, _), (ln, _, _) = g.web_names(i)
+    for pw in (rn, ln):
         STYKI.add((pw + m, "sworzen_korbowy" + m))
-    for w in ("wal_prawa_lacz", "wal_prawa_korbka"):
-        STYKI.add(("lacznik" + m, w + m))
-    STYKI.add(("lacznik" + m, f"wal_lewa_lacz_m{i + 1}"))
+    if i < g.N - 1:
+        STYKI.add(("lacznik" + m, rn + m))
+        STYKI.add(("lacznik" + m, g.web_names(i + 1)[1][0] + f"_m{i + 1}"))
     for s in ("L", "P"):
         STYKI |= {("tlok_" + s + m, "sworzen_tlokowy_" + s + m), ("blok_V" + m, "kolki_glowicy_" + s + m),
                   ("glowica_" + s + m, "kolki_glowicy_" + s + m), ("blok_V" + m, "glowica_" + s + m)}

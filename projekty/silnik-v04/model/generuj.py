@@ -21,8 +21,15 @@ m2, g1 = m3.m2, m3.g1
 f, pts = g1.f, g1.pts
 
 # ---------------- KONFIGURACJA ----------------
-N = 2
-PSI = [0.0, 180.0]          # V4: czopy co 180 st.
+import os
+_TYP = os.environ.get("SILNIK_TYP", "V4")
+if _TYP == "V8":
+    N, PSI = 4, [0.0, 90.0, 270.0, 180.0]    # wal krzyzowy; kolejnosc zaplonu patrz wyjscie/zaplon.txt
+    # przesuniecie krzywek o 360 st. walu (=180 st. krzywki), zeby zaplon byl rownomierny co 90 st.
+    CAM_SHIFT = {("L", 1): 180.0, ("L", 3): 180.0, ("P", 1): 180.0}
+else:
+    N, PSI = 2, [0.0, 180.0]                 # V4: czopy co 180 st.
+    CAM_SHIFT = {}
 PITCH = 60.0                # rozstaw modulow w X
 GAP = PITCH - 2 * (m3.X_WEB_OUT + m3.J_LEN)   # luka miedzy koncami czopow sasiednich modulow (15)
 HX_JOIN = 7.0               # dlugosc szesciokatow w tulei
@@ -41,20 +48,27 @@ def mod(script, i, xc, suffix=None):
     return script.replace(f"{name} =", f"{name}{sfx} =", 1) + f"\n  | move({f(xc)}, 0, 0)"
 
 
-def web(name, hexlen):
+def delta_hex(i):
+    """obrot szesciokata na policzkach modulu i, zeby sasiednie szesciokaty tulei byly wspolosiowe z faza (mod 60)."""
+    return PSI[i] % 60.0
+
+
+def web(name, hexlen, delta=0.0):
     """policzek wału z szesciokatem hexlen na koncu czopa (jak v0.1/v0.2, zmienna dlugosc)."""
     return "\n".join([
         f'{name} = extrude2d({pts(g1.WEB)}, 0, {f(g1.T_W)})',
         f'  | add(cyl({f(g1.J / 2)}, {f(m3.J_LEN + 0.02)}, segs=48, z0={f(g1.T_W - 0.02)}))',
-        f'  | add(cyl({f(g1.HEX / (2 * math.cos(math.pi / 6)))}, {f(hexlen + 0.02)}, segs=6, z0={f(g1.T_W + m3.J_LEN - 0.02)}))',
+        f'  | add(cyl({f(g1.HEX / (2 * math.cos(math.pi / 6)))}, {f(hexlen + 0.02)}, segs=6, z0={f(g1.T_W + m3.J_LEN - 0.02)}) | rot(0, 0, {f(delta)}))',
         f'  | cut(cyl({f(g1.hole_press)}, 40, segs=32, at=({f(g1.R)}, 0, 0)))',
         f'  | {g1.PLA2}'])
 
 
 def web_names(i):
     """(prawy, lewy) policzek modulu i i dlugosci szesciokatow."""
-    right = ("wal_prawa_korbka", 10.0) if i == N - 1 else ("wal_prawa_lacz", HX_JOIN)
-    left = ("wal_lewa_zamach", m3.HX_B) if i == 0 else ("wal_lewa_lacz", HX_JOIN)
+    d = delta_hex(i)
+    sfx = "" if d == 0 else f"_d{int(d)}"
+    right = ("wal_prawa_korbka", 10.0, d) if i == N - 1 else ("wal_prawa_lacz" + sfx, HX_JOIN, d)
+    left = ("wal_lewa_zamach", m3.HX_B, d) if i == 0 else ("wal_lewa_lacz" + sfx, HX_JOIN, d)
     return right, left
 
 
@@ -97,21 +111,21 @@ def assembly(theta):
         a = 180 - te
         right, left = web_names(i)
         s.append(block_script(i, xc))
-        s.append(web(right[0] + f"_m{i}", right[1]) + f'\n  | rot(0, 90, 0) | rot({f(a)}, 0, 0) | move({f(xc + m3.X_WEB_IN)}, 0, {f(AX_Z)})')
-        s.append(web(left[0] + f"_m{i}", left[1]) + f'\n  | rot(0, -90, 0) | rot({f(-te)}, 0, 0) | move({f(xc - m3.X_WEB_IN)}, 0, {f(AX_Z)})')
+        s.append(web(right[0] + f"_m{i}", right[1], right[2]) + f'\n  | rot(0, 90, 0) | rot({f(a)}, 0, 0) | move({f(xc + m3.X_WEB_IN)}, 0, {f(AX_Z)})')
+        s.append(web(left[0] + f"_m{i}", left[1], left[2]) + f'\n  | rot(0, -90, 0) | rot({f(-te)}, 0, 0) | move({f(xc - m3.X_WEB_IN)}, 0, {f(AX_Z)})')
         s.append(f'sworzen_korbowy_m{i} = cyl(2, {f(2 * m3.X_WEB_OUT)}, segs=32, axis=x, at=({f(xc)}, {f(py)}, {f(pz)})) | {STEEL}')
         s.append(f'kolki_m{i} = cyl(2, 16, segs=24, at=[' + ", ".join(
             f'({f(xc + sx * m3.X_WC)}, {f(sy * g1.DOWEL_Y)}, {f(AX_Z)})' for sx in (-1, 1) for sy in (-1, 1)) + f']) | {STEEL}')
         if i < N - 1:
             x_j = xc + m3.X_WEB_OUT + m3.J_LEN
             s.append(sleeve().replace("lacznik =", f"lacznik_m{i} =") +
-                     f'\n  | rot(0, 90, 0) | rot({f(180 - te)}, 0, 0) | move({f(x_j)}, 0, {f(AX_Z)})')
+                     f'\n  | rot(0, 90, 0) | rot({f(180 - theta)}, 0, 0) | move({f(x_j)}, 0, {f(AX_Z)})')
         for side, th in (("L", te + 45.0), ("P", 45.0 - te)):
             for sc in m3.bank_parts(side, th):
                 s.append(mod(sc, i, xc))
             xo = -m3.XOFF if side == "L" else m3.XOFF
             for k, (x, base) in enumerate(((m3.VX, m3.CAM_BASE_ANG[side][0]), (-m3.VX, m3.CAM_BASE_ANG[side][1])), start=1):
-                g = base + PSI[i] / 2.0 + theta / 2.0
+                g = base + PSI[i] / 2.0 + CAM_SHIFT.get((side, i), 0.0) + theta / 2.0
                 for sc in m3.valve_parts(side, theta, k, x, g):
                     s.append(mod(sc, i, xc))
                 s.append(mod(m2.part_cam(f"krzywka_{side}{k}") +
@@ -132,10 +146,10 @@ def print_parts():
     p = {
         'podstawa': 'units("mm")\n' + base_script(),
         'blok_V': 'units("mm")\n' + m3.part_block_v() + '\n  | align_z0(0)',
-        'wal_prawa_korbka': 'units("mm")\n' + web('wal_prawa_korbka', 10.0),
-        'wal_prawa_lacz': 'units("mm")\n' + web('wal_prawa_lacz', HX_JOIN),
-        'wal_lewa_zamach': 'units("mm")\n' + web('wal_lewa_zamach', m3.HX_B),
-        'wal_lewa_lacz': 'units("mm")\n' + web('wal_lewa_lacz', HX_JOIN),
+        'wal_prawa_korbka': 'units("mm")\n' + web('wal_prawa_korbka', 10.0, delta_hex(N - 1)),
+        'wal_lewa_zamach': 'units("mm")\n' + web('wal_lewa_zamach', m3.HX_B, delta_hex(0)),
+        **{f"{nm}": 'units("mm")\n' + web(nm, hl, dd)
+           for i in range(N) for (nm, hl, dd) in web_names(i) if nm not in ("wal_prawa_korbka", "wal_lewa_zamach")},
         'lacznik': 'units("mm")\n' + sleeve(),
         'korbowod': 'units("mm")\n' + g1.part_rod(),
         'tlok': 'units("mm")\n' + g1.part_piston_local() + '\n  | rot(180, 0, 0) | align_z0(0)',
@@ -151,9 +165,9 @@ def print_parts():
     return p
 
 
-if __name__ == "__main__":
+def main(out_dir=None):
     forma = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[2] / ".narzedzia/forma/package/bin/forma.mjs")
-    out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE.parent / "wyjscie"
+    out = Path(out_dir) if out_dir else (Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE.parent / "wyjscie")
     for d in ("stl", "skrypty", "podglad", "zlozenie"):
         (out / d).mkdir(parents=True, exist_ok=True)
     for name, sc in {**print_parts(), **m2.coupons()}.items():
@@ -162,4 +176,8 @@ if __name__ == "__main__":
         print(f"--- {name}\n{log.strip()}")
     sc = assembly(60)
     (out / "skrypty" / "zlozenie_60st.forma").write_text(sc)
-    print(g1.run(forma, sc, ["--scene", "--out", str(out / "zlozenie" / "silnik_v04.glb")], out))
+    print(g1.run(forma, sc, ["--scene", "--out", str(out / "zlozenie" / f"silnik_{_TYP.lower()}.glb")], out))
+
+
+if __name__ == "__main__":
+    main()

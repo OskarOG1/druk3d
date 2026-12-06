@@ -1,0 +1,5 @@
+units("mm")
+lacznik = cyl(7, 15, segs=48, z0=0)
+  | cut(cyl(4.7343, 7.5, segs=6, z0=-0.01))
+  | cut(cyl(4.7343, 7.5, segs=6, z0=7.5))
+  | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
