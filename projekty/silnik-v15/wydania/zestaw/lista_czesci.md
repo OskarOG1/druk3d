@@ -20,7 +20,7 @@ Stan 6.12.2026, PLA 15%, profil ogólny PrusaSlicera, **bez podpór**. Każda cz
 | kolo_pompy | 1 | v1.5 | 37.0×37.0×9.0 | 0 h 25 min | 4.9 | 5 |
 | kolo_rozrzadu | 1 | v1.0 | 69.0×69.0×7.5 | 1 h 7 min | 13.6 | 14 |
 | kolo_zamachowe | 1 | v1.2 | 70.0×70.0×18.0 | 1 h 42 min | 20.4 | 20 |
-| korbka | 1 | v1.0 | 37.5×18.0×39.5 | 0 h 41 min | 5.4 | 5 |
+| korbka | 1 | v1.6 | 37.5×18.0×54.5 | 0 h 53 min | 6.6 | 7 |
 | korbowod | 8 | v1.0 | 13.0×68.5×6.0 | 0 h 14 min | 2.6 | 21 |
 | krzywka | 16 | v1.0 | 20.0×16.0×5.0 | 0 h 6 min | 0.9 | 14 |
 | lacznik | 3 | v1.0 | 14.0×14.0×15.0 | 0 h 20 min | 1.9 | 6 |

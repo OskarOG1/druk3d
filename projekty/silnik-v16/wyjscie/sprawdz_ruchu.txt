@@ -1,0 +1,13 @@
+Korbka vs 225 czesci, kroki co 30 st. (pelny obrot)
+Najmniejsze luzy:
+  korbka / podstawa                  1.000 mm (przy 0 st)
+  korbka / blok_V_m3                 1.000 mm (przy 210 st)
+  korbka / pompa_wody                2.300 mm (przy 180 st)
+  korbka / kolki_m3                  3.000 mm (przy 60 st)
+  korbka / pasek                     3.300 mm (przy 180 st)
+  korbka / kolo_pompy                4.800 mm (przy 180 st)
+  korbka / plyta_pompy               5.500 mm (przy 180 st)
+  korbka / sworzen_korbowy_m3        9.500 mm (przy 0 st)
+  korbka / miska                    11.500 mm (przy 0 st)
+  korbka / kolki_pompy              13.879 mm (przy 180 st)
+WYNIK: brak kolizji
