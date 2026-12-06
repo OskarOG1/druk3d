@@ -6,7 +6,7 @@
 | model | gotowy |  | 2026-12-06 15:38 | v1.1: zaciski V, kolki 4x28 |
 | polaczenia | gotowy |  | 2026-12-06 15:39 |  |
 | ocena | gotowy |  | 2026-12-06 15:39 | 321 g / 23,7 h, brak kolizji |
-| wydanie | zatwierdzony | Og | 2026-12-06 15:41 |  |
+| wydanie | do zatwierdzenia |  | 2026-12-06 16:05 | v1.3-test: kolektory na stopie rury, 380 g / 29,1 h, test z silnikiem v1.5 |
 
 ## Historia
 
@@ -24,3 +24,4 @@
 - 2026-12-06 15:39 wydanie: do zatwierdzenia. v1.1-test: zaciski V + kolki, 321 g / 23,7 h
 - 2026-12-06 15:41 wydanie: do zatwierdzenia. v1.2-test: + blokada X, 384 g / 29,2 h, 8 katow bez kolizji
 - 2026-12-06 15:41 wydanie: zatwierdzony przez Og.
+- 2026-12-06 16:05 wydanie: do zatwierdzenia. v1.3-test: kolektory na stopie rury, 380 g / 29,1 h, test z silnikiem v1.5

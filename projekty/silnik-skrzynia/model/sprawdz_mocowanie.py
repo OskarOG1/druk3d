@@ -8,18 +8,18 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / "silnik-
 import zespol as z
 import mocowanie as m
 import generuj as wy
-m12 = wy.m13.m12
-m.patch(m12); m.patch(z.en)
+m12 = wy.m15.m12
+m.patch(m12); m.patch(z.en); m.patch(wy.m13.m12)
 z.TRANS = f'\n  | rot(0, 0, 180) | move({z.f(z.en.X_GB0)}, 0, {z.f(z.en.TABLE_Z)})'
 F = str(z.ROOT / ".narzedzia/forma/package/bin/forma.mjs")
 KROK = int(sys.argv[1]) if len(sys.argv) > 1 else 90
 NOWE = ("tuleja_wejsciowa", "plyta_dzwonu", "laczka_podstaw", "sk_podstawa", "sk_sciana_przod", "sk_wal_wejsciowy")
-STYKI = {tuple(sorted(p)) for p in [("tuleja_wejsciowa", "sk_wal_wejsciowy"), ("tuleja_wejsciowa", "sk_sciana_przod"),
+STYKI = {tuple(sorted(p)) for p in [("tuleja_wejsciowa", "sk_wal_wejsciowy"),
           ("plyta_dzwonu", "sk_podstawa"), ("laczka_podstaw", "sk_podstawa"), ("laczka_podstaw", "plyta_dzwonu"), ("plyta_dzwonu", "dzwon")]}
 MARG = 3.0
 
 def scena(th):
-    return wy.m13.assembly(th, 1) + "\n" + z.gearbox_scene(5, (th + z.en.PSI[0]) % 360) + "\n" + m.part_bridge(m12) + "\n" + "\n".join(wy.scene())
+    return wy.m15.assembly(th, 1) + "\n" + z.gearbox_scene(5, (th + z.en.PSI[0]) % 360) + "\n" + m.part_bridge(m12) + "\n" + "\n".join(wy.scene())
 
 def forma(sc):
     return subprocess.run(["node", F, "eval", "--strict"], input=sc, text=True, capture_output=True).stdout

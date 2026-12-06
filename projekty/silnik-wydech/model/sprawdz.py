@@ -1,4 +1,4 @@
-"""Kolizje ukladu wydechowego z calym zespolem (silnik v1.3 + skrzynia 4 bieg + podest/dzwon): czesci wydechu kontra wszystkie inne,
+"""Kolizje ukladu wydechowego z calym zespolem (silnik v1.5 + skrzynia 4 bieg + podest/dzwon): czesci wydechu kontra wszystkie inne,
 pary dobrane po bbox (margines 3 mm). Katy korby co KROK st. (0-720), sprzeglo zalaczone. Uzycie: python3 sprawdz.py [forma.mjs] [krok]
 """
 import re
@@ -19,7 +19,7 @@ NOWE = ("kolek_tlumika_", "kolektor_zbiorczy_", "tlumik_", "podpora_rury_", "pod
 
 
 def scena(theta):
-    return g.m13.assembly(theta, 1) + "\n" + z.gearbox_scene(5, (theta + z.en.PSI[0]) % 360) + "\n" + "\n".join(g.scene())
+    return g.m15.assembly(theta, 1) + "\n" + z.gearbox_scene(5, (theta + z.en.PSI[0]) % 360) + "\n" + "\n".join(g.scene())
 
 
 def forma(sc):

@@ -17,3 +17,6 @@ W `silnik-v12/model/generuj.py`: `TUL_L = 47.0`, a w `part_sleeve` dodać kiesze
 ## Ryzyka [założenia]
 - Zakładka łączki 5 mm na klej to mało; w razie potrzeby wydrukować dłuższą i podciąć podstawę.
 - Silnik v1.5 (x > 110) nie zachodzi na skrzynię (x < −229), więc nie sprawdzałem go ponownie.
+
+## Aktualizacja: luz tulei
+Tył tulei ma 0,3 mm luzu do ściany skrzyni (skrzynia stoi dalej o 0,3 mm: X_GB0 = −251,55). Test z silnikiem v1.5 i wydechem: 8 kątów, 282 części, brak kolizji; luz tuleja–ściana 0,300 mm.

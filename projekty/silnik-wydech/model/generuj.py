@@ -21,6 +21,7 @@ def _load(name, path):
 
 
 m13 = _load("gen_v13", ROOT / "projekty" / "silnik-v13" / "model" / "generuj.py")
+m15 = _load("gen_v15", ROOT / "projekty" / "silnik-v15" / "model" / "generuj.py")   # silnik v1.5 (do testu kolizji)
 f, g1, XC, XOFF = m13.f, m13.g1, m13.XC, m13.XOFF
 PLA1, PLA2, PLA3 = g1.PLA1, g1.PLA2, g1.PLA3
 pts = g1.pts
