@@ -6,7 +6,7 @@
 | model | zatwierdzony | Og | 2026-12-06 00:18 | Og: 'tak' (6.12 00:18) |
 | polaczenia | gotowy |  | 2026-12-06 00:22 | Og 6.12 00:21: bez zatwierdzen krokow, weryfikacja przed drukiem |
 | ocena | gotowy |  | 2026-12-06 00:33 | bez podpor, brak kolizji, ok. 195 g / 19 h 26 min / 10,7 zl (profil ogolny) |
-| wydanie | do zatwierdzenia |  | 2026-12-06 00:33 | v0.2-test: 15 czesci (19 szt.), 8 probek, 2 stoly 3MF, instrukcja, ZIP |
+| wydanie | zatwierdzony | Og | 2026-12-06 00:48 | Og: 'ok' (6.12 00:47) na pytanie o weryfikacje przed drukiem |
 
 ## Historia
 
@@ -23,3 +23,4 @@
 - 2026-12-06 00:33 ocena: gotowy. bez podpor, brak kolizji, ok. 195 g / 19 h 26 min / 10,7 zl (profil ogolny)
 - 2026-12-06 00:33 wydanie: w pracy. v0.2-test
 - 2026-12-06 00:33 wydanie: do zatwierdzenia. v0.2-test: 15 czesci (19 szt.), 8 probek, 2 stoly 3MF, instrukcja, ZIP
+- 2026-12-06 00:48 wydanie: zatwierdzony przez Og. Og: 'ok' (6.12 00:47) na pytanie o weryfikacje przed drukiem
