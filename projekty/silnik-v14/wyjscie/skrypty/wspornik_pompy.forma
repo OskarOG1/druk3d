@@ -1,0 +1,5 @@
+units("mm")
+wspornik_pompy = box(21.7, 20, 3.0, at=(127.15, 0, 142.8))
+
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | align_z0(0)
