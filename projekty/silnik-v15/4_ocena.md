@@ -5,21 +5,25 @@ Czas i gramy pochodza z PrusaSlicera z ogolnym profilem drukarki. Na drukarkach 
 
 | Czesc | Szczelna | Miesci sie | Wymiary mm | Objetosc cm³ | Nawisy >45° mm² | Czas | Gramy | Koszt zł |
 |---|---|---|---|---|---|---|---|---|
-| blok_V_czolo | tak | tak | 52.5×165.5×82.7 | 150.2 | 1794 | 7 h 37 min | 91.6 | 5.04 |
+| blok_V_czolo | tak | tak | 52.5×165.5×82.7 | 150.2 | 834 | 7 h 37 min | 91.6 | 5.04 |
 | kolo_pompy | tak | tak | 37.0×37.0×9.0 | 9.2 | 0 | 0 h 25 min | 4.9 | 0.27 |
 | oslona_wentylatora | tak | tak | 100.0×100.0×14.0 | 17.3 | 0 | 1 h 15 min | 17.9 | 0.98 |
+| pasek | tak | tak | 99.0×40.0×6.0 | 3.5 | 0 | 0 h 16 min | 4.3 | 0.24 |
 | plyta_pompy | tak | tak | 26.0×44.0×9.0 | 9.1 | 164 | 0 h 31 min | 5.4 | 0.29 |
+| podstawka_alternatora | tak | tak | 40.0×30.0×82.8 | 99.4 | 0 | 2 h 4 min | 35.3 | 1.94 |
 | pompa_wody | tak | tak | 38.0×38.0×10.5 | 11.2 | 0 | 0 h 29 min | 5.8 | 0.32 |
+| tuleja_wejsciowa | tak | tak | 20.0×20.0×47.0 | 12.1 | 63 | 0 h 55 min | 8.6 | 0.47 |
 | waz_dolny | tak | tak | 103.0×36.5×97.8 | 29.5 | 212 | 1 h 20 min | 17.4 | 0.96 |
 
-**Razem czesci (bez probek):** 226.4 cm³ bryly, 143 g, 11 h 37 min druku (jedna po drugiej), filament 7.86 zł.
+**Razem czesci (bez probek):** 341.4 cm³ bryly, 191 g, 14 h 53 min druku (jedna po drugiej), filament 10.51 zł.
 
 Koszt to sam filament. Nie obejmuje stali, opakowania, pradu ani nieudanych wydrukow.
 
 ## Uwagi
 
-- blok_V_czolo: 1794 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- blok_V_czolo: 834 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
 - plyta_pompy: 164 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- tuleja_wejsciowa: 63 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
 - waz_dolny: 212 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
 
 ## Ruch i kolizje (model/sprawdz.py)

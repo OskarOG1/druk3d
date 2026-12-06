@@ -28,6 +28,25 @@ m14.SAD_ZT = Z_CAM - 29.0
 m14.SAD_X = (150.0, 190.0)
 m14.part_strap = lambda: ""
 
+# ---- tuleja wejsciowa wg skrzyni v0.2 (zapas wcisniecia 4 mm): L=47, kieszen O9x4 za gniazdem wciskowym ----
+m12.TUL_L = 47.0
+m12.X_TUL0 = m12.X_TUL1 - m12.TUL_L
+m12.X_GB0 = m12.X_TUL0 - 8.0
+m12.X_GB_END = m12.X_GB0 - (-14.0)
+
+
+def part_sleeve_v2():
+    L, P, H = m12.TUL_L, m12.TUL_PRESS, m12.TUL_HEX
+    return "\n".join([
+        f'tuleja_wejsciowa = cyl(10, {f(L)}, segs=64, z0=0)',
+        f'  | cut(cyl(4.0, {f(P + 0.01)}, segs=48, z0=-0.01))',
+        f'  | cut(cyl(4.5, 4.0, segs=48, z0={f(P)}))',
+        f'  | cut(cyl({f(m12.HEXR(8.2))}, {f(H + 0.01)}, segs=6, z0={f(L - H)}))',
+        f'  | {m12.g1.PLA1}'])
+
+
+m12.part_sleeve = part_sleeve_v2
+
 PL_X, PL_Y, PL_Z = (113.0, 122.0), 22.0, (80.0, 106.0)
 DOW_Y, DOW_Z = 10.0, 88.0
 WALL_FACE = 90.0 + m3.X_WO           # 111,5
@@ -104,7 +123,10 @@ def print_parts():
     p = {
         "plyta_pompy": 'units("mm")\n' + part_plate().replace("plyta_pompy = box", "plyta_pompy = box") + '\n  | rot(0, 90, 0) | align_z0(0)',
         "waz_dolny": 'units("mm")\n' + part_lower_hose() + '\n  | align_z0(0)',
+        "pasek": 'units("mm")\n' + m13.part_belt().replace(f"\n  {MAPX} | move({f(m13.BELT_X[0])}, 0, 0)", ""),
+        "podstawka_alternatora": 'units("mm")\n' + m14.part_saddle() + '\n  | align_z0(0)',
         "oslona_wentylatora": 'units("mm")\n' + part_shroud_notch(),
+        "tuleja_wejsciowa": 'units("mm")\n' + part_sleeve_v2(),
         "blok_V_czolo": 'units("mm")\n' + m3.part_block_v() + f'\n  | cut(cyl({f(g1.hole_press)}, 6.52, segs=32, axis=x, at=[({f(m3.X_WO - 3.25 + 0.01)}, {f(-DOW_Y)}, {f(DOW_Z)}), ({f(m3.X_WO - 3.25 + 0.01)}, {f(DOW_Y)}, {f(DOW_Z)})]))\n  | align_z0(0)',
     }
     for nm, r, l in (("pompa_wody", m13.PUMP_R, m13.PUMP_X[1] - m13.PUMP_X[0]), ("kolo_pompy", m13.PUL_R[0], m13.PUL_X[1] - m13.PUL_X[0])):
