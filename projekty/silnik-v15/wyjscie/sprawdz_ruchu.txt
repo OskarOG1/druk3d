@@ -1,0 +1,18 @@
+Czesci nowe: 11, pary: 2420, kroki co 90 st.
+Najmniejsze luzy:
+  obudowa_termostatu     / waz_gorny               0.500 mm (przy 0 st)
+  plyta_pompy            / walek_rozrzadu          0.599 mm (przy 0 st)
+  oslona_wentylatora     / waz_dolny               1.000 mm (przy 0 st)
+  blok_V_m0              / walek_rozrzadu          1.144 mm (przy 0 st)
+  blok_V_m1              / walek_rozrzadu          1.144 mm (przy 0 st)
+  blok_V_m2              / walek_rozrzadu          1.144 mm (przy 0 st)
+  kolki_pompy            / pompa_wody              1.250 mm (przy 0 st)
+  kolo_pompy             / waz_dolny               1.500 mm (przy 0 st)
+  pasek                  / pompa_wody              2.000 mm (przy 0 st)
+  plyta_pompy            / waz_dolny               2.069 mm (przy 0 st)
+  korbka                 / pompa_wody              2.300 mm (przy 180 st)
+  kolki_pompy            / krzywka_P1_m3           2.500 mm (przy 270 st)
+  alternator             / pasek                   3.000 mm (przy 0 st)
+  pasek                  / waz_dolny               3.000 mm (przy 0 st)
+  korbka                 / pasek                   3.300 mm (przy 180 st)
+WYNIK: brak kolizji

@@ -1,0 +1,4 @@
+units("mm")
+kolo_pompy = cyl(18.5, 9, segs=96, z0=0)
+  | cut(cyl(4, 11, segs=48, z0=-1))
+  | mat("osprzet", color=(0.55, 0.55, 0.58), roughness=0.5)
