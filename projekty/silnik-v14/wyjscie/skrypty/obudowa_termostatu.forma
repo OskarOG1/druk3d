@@ -1,0 +1,3 @@
+units("mm")
+obudowa_termostatu = cyl(15, 20.8, segs=64, z0=0)
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)

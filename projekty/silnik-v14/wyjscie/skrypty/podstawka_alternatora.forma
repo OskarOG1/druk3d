@@ -1,0 +1,4 @@
+units("mm")
+podstawka_alternatora = box(35, 30, 87, at=(177.5, -60, 27.5))
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)
+  | align_z0(0)

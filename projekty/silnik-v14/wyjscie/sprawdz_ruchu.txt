@@ -1,0 +1,18 @@
+Czesci nowe: 9, pary: 1971, kroki co 90 st.
+Najmniejsze luzy:
+  pompa_wody             / wspornik_pompy          0.300 mm (przy 0 st)
+  kolektor_ssacy         / obudowa_termostatu      0.500 mm (przy 0 st)
+  obudowa_termostatu     / pompa_wody              0.500 mm (przy 0 st)
+  obudowa_termostatu     / waz_gorny               0.500 mm (przy 0 st)
+  waz_gorny              / wspornik_pompy          0.700 mm (przy 0 st)
+  chlodnica              / kolek_wentylatora       2.000 mm (przy 0 st)
+  oslona_wentylatora     / plyta_stojaka           3.000 mm (przy 0 st)
+  kolo_pompy             / wspornik_pompy          3.448 mm (przy 0 st)
+  aparat_zaplonowy       / obudowa_termostatu      3.500 mm (przy 0 st)
+  pasek                  / wspornik_pompy          3.501 mm (przy 0 st)
+  pompa_wody             / waz_gorny               4.000 mm (przy 0 st)
+  chlodnica              / wentylator              4.500 mm (przy 0 st)
+  pasek                  / waz_gorny               5.505 mm (przy 0 st)
+  kolo_pompy             / waz_gorny               7.000 mm (przy 0 st)
+  plyta_stojaka          / wentylator             11.295 mm (przy 0 st)
+WYNIK: brak kolizji
