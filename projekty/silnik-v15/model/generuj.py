@@ -31,7 +31,7 @@ m14.part_strap = lambda: ""
 # ---- tuleja wejsciowa wg skrzyni v0.2 (zapas wcisniecia 4 mm): L=47, kieszen O9x4 za gniazdem wciskowym ----
 m12.TUL_L = 47.0
 m12.X_TUL0 = m12.X_TUL1 - m12.TUL_L
-m12.X_GB0 = m12.X_TUL0 - 8.0
+m12.X_GB0 = m12.X_TUL0 - 8.3   # luz 0,3 mm do sciany (skrzynia dde2fcf)
 m12.X_GB_END = m12.X_GB0 - (-14.0)
 
 
