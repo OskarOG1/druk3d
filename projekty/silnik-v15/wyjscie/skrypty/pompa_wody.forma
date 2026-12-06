@@ -1,0 +1,4 @@
+units("mm")
+pompa_wody = cyl(19, 10.5, segs=96, z0=0)
+  | cut(cyl(4.6, 12.5, segs=48, z0=-1))
+  | mat("osprzet", color=(0.55, 0.55, 0.58), roughness=0.5)
