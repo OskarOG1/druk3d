@@ -1,0 +1,7 @@
+Czesci nowe w scenie: 4, kroki co 90 st. (0-630), caly zespol: silnik + skrzynia (bieg 5) + wydech.
+Najmniejsze luzy (poza zamierzonymi stykami):
+  lapa_L_1                   / podstawa                    3.500 mm (przy 0 st)
+  lapa_L_2                   / podstawa                    3.500 mm (przy 0 st)
+  lapa_P_1                   / podstawa                    3.500 mm (przy 0 st)
+  lapa_P_2                   / podstawa                    3.500 mm (przy 0 st)
+WYNIK: brak kolizji
