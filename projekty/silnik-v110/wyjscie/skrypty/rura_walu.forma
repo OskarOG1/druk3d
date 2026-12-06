@@ -1,0 +1,3 @@
+units("mm")
+rura_walu = pipe(7, 5, 150, segs=64, z0=0)
+  | mat("wal_napedowy", color=(0.25, 0.26, 0.3), metallic=0.5, roughness=0.5)

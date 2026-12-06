@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FORMA = ROOT / ".narzedzia" / "forma" / "package" / "bin" / "forma.mjs"
 NAWIS_COS = math.cos(math.radians(45))   # sciana opadajaca bardziej niz 45 st od pionu
+# sciany dokladnie 45 st. (n_z = -cos45) nie sa nawisem: tolerancja 0.005 na zaokraglenia STL
 
 
 def czytaj_stl(p):
@@ -50,7 +51,7 @@ def analiza(p):
         dl = math.sqrt(sum(c * c for c in n))
         if dl == 0:
             continue
-        if n[2] / dl < -NAWIS_COS and (t[2] + t[5] + t[8]) / 3 > zmin + 0.05:
+        if n[2] / dl < -(NAWIS_COS + 0.005) and (t[2] + t[5] + t[8]) / 3 > zmin + 0.05:
             nawis += dl / 2
     zle = sum(1 for c in krawedzie.values() if c != 2)
     return dict(trojkaty=len(tri), szczelny=zle == 0, zle_krawedzie=zle, vol=vol / 1000,

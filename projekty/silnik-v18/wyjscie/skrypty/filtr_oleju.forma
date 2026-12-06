@@ -1,0 +1,7 @@
+units("mm")
+filtr_oleju = cyl(9, 3.02, segs=48, z0=0)
+  | add(cyl(13, 26, segs=64, z0=3))
+  | add(cyl(13.8, 2.5, segs=64, z0=5))
+  | add(cone(13, 9, 4.0) | align_z0(28.98))
+  | add(cyl(3.5, 2.0, segs=6, z0=32.97))
+  | mat("filtr_oleju", color=(0.12, 0.25, 0.65), roughness=0.4)
