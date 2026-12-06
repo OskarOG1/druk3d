@@ -1,0 +1,17 @@
+# Status: silnik-v18
+
+| Krok | Stan | Kto | Data | Uwagi |
+|---|---|---|---|---|
+| opis | gotowy |  | 2026-12-06 16:42 | brak kolizji 720 st |
+| model | gotowy |  | 2026-12-06 16:42 | brak kolizji 720 st |
+| polaczenia | gotowy |  | 2026-12-06 16:42 | brak kolizji 720 st |
+| ocena | gotowy |  | 2026-12-06 16:42 | brak kolizji 720 st |
+| wydanie | do zatwierdzenia |  | 2026-12-06 16:42 | v1.8-test |
+
+## Historia
+
+- 2026-12-06 16:42 opis: gotowy. brak kolizji 720 st
+- 2026-12-06 16:42 model: gotowy. brak kolizji 720 st
+- 2026-12-06 16:42 polaczenia: gotowy. brak kolizji 720 st
+- 2026-12-06 16:42 ocena: gotowy. brak kolizji 720 st
+- 2026-12-06 16:42 wydanie: do zatwierdzenia. v1.8-test

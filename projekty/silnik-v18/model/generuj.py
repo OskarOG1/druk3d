@@ -84,7 +84,7 @@ def assembly(theta, eng=1):
 
 NOWE = ["filtr_oleju", "pompa_paliwa", "odpowietrzenie_*", "waz_odpowietrzenia_*"]
 STYKI = m16.STYKI + [("filtr_oleju", "miska"), ("pompa_paliwa", "miska"), ("odpowietrzenie_*", "pokrywa_zaworow_*"),
-                      ("waz_odpowietrzenia_*", "odpowietrzenie_*")]
+                      ("waz_odpowietrzenia_*", "odpowietrzenie_*"), ("waz_odpowietrzenia_*", "filtr_powietrza")]
 
 
 def print_parts():

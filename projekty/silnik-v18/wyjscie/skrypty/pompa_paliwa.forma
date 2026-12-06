@@ -1,0 +1,8 @@
+units("mm")
+pompa_paliwa = cyl(8, 3.02, segs=48, z0=0)
+  | add(cyl(10, 11, segs=48, z0=3))
+  | add(cyl(11.5, 2.5, segs=48, z0=13.98))
+  | add(cyl(8.5, 8, segs=48, z0=16.46))
+  | add(cyl(2.5, 10, segs=24, axis=x, at=[(-6, 0, 22), (6, 0, 22)]))
+  | add(box(3, 14, 3, at=(0, 7, 8)))
+  | mat("pompa_paliwa", color=(0.45, 0.47, 0.5), metallic=0.4, roughness=0.5)

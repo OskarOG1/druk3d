@@ -1,0 +1,5 @@
+units("mm")
+odpowietrzenie = cyl(7, 13.5, segs=48, z0=0)
+  | add(cyl(8, 2.0, segs=48, z0=11.5))
+  | add(cyl(3.0, 2.0, segs=24, z0=13.48))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
