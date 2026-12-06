@@ -148,7 +148,6 @@ def part_flywheel():
         f'kolo_zamachowe = cyl({f(FLY_R)}, {f(FLY_T)}, segs=96, z0=0)',
         f'  | add(gear({Z1}, module={f(M)}, h={f(GH + 0.02)}, z0={f(FLY_T - 0.02)}))',
         f'  | cut(cyl({f(RH)}, 40, segs=6))',
-        f'  | cut(pipe({f(FLY_R - 3)}, {f(FLY_R - 7)}, 3, z0=-0.01))',   # rowek odciazajacy (tylko wizualny, 3 mm)
         f'  | {PLA3}'])
 
 
@@ -330,7 +329,7 @@ def print_parts():
         'korbka': 'units("mm")\n' + g1.part_arm(),
         'kolo_zamachowe': 'units("mm")\n' + part_flywheel(),
         'kolo_rozrzadu': 'units("mm")\n' + part_cam_gear(),
-        'krzywka': 'units("mm")\n' + part_cam(),
+        'krzywka': 'units("mm")\n' + part_cam() + '\n  | align_z0(0)',
         'glowica': 'units("mm")\n' + part_head(),
         'dzwignia': 'units("mm")\n' + part_rocker() + '\n  | rot(0, 0, 0) | align_z0(0)',
         'wspornik_rozrzadu': 'units("mm")\n' + part_frame().replace(f"{f(AX_Z)})))", f"{f(AX_Z)})))") + '\n  | align_z0(0)',

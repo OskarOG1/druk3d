@@ -51,7 +51,6 @@ kolki = cyl(2, 16, segs=24, at=[(-14.5, -14, 46), (-14.5, 14, 46), (14.5, -14, 4
 kolo_zamachowe = cyl(30, 10, segs=96, z0=0)
   | add(gear(16, module=1.5, h=8.02, z0=9.98))
   | cut(cyl(4.7343, 40, segs=6))
-  | cut(pipe(27, 23, 3, z0=-0.01))
   | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
   | rot(0, 0, -30) | rot(0, 90, 0) | rot(90, 0, 0) | move(-38.5, 0, 46)
 kolo_rozrzadu = gear(32, module=1.5, h=7.5, z0=0)
