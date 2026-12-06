@@ -1,0 +1,4 @@
+units("mm")
+plyta_dzwonu = box(89.25, 90, 8, at=(-188.625, 0, -20)) | bevel(vertical, 5, segs=4)
+  | mat("pla_grafit", color=(0.22, 0.24, 0.27), roughness=0.6)
+  | align_z0(0)

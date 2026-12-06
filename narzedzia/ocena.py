@@ -92,6 +92,8 @@ def main():
     ap.add_argument("--stol", default="320x330x330", help="X x Y x Z w mm")
     ap.add_argument("--cena", type=float, default=55.0, help="zl za kg filamentu")
     ap.add_argument("--wypelnienie", type=int, default=15)
+    ap.add_argument("--ruch-z-pliku", action="store_true",
+                    help="zamiast uruchamiac sprawdz.py (dlugo) wczytaj wyjscie/sprawdz_ruchu.txt")
     a = ap.parse_args()
     stol = tuple(float(v) for v in a.stol.split("x"))
     proj = ROOT / "projekty" / a.projekt
@@ -128,7 +130,12 @@ def main():
 
     kolizje = ""
     spr = proj / "model" / "sprawdz.py"
-    if spr.exists() and FORMA.exists():
+    gotowy = proj / "wyjscie" / "sprawdz_ruchu.txt"
+    if a.ruch_z_pliku and gotowy.exists():
+        kolizje = gotowy.read_text(encoding="utf-8").strip()
+        if "KOLIZJA" in kolizje:
+            uwagi.append("Sprawdzenie ruchu (z pliku) zglosilo kolizje (ponizej).")
+    elif spr.exists() and FORMA.exists():
         r = subprocess.run(["python3", str(spr), str(FORMA)], capture_output=True, text=True, cwd=spr.parent)
         kolizje = (r.stdout + r.stderr).strip()
         if "KOLIZJA" in kolizje or r.returncode != 0:
