@@ -12,8 +12,8 @@ Baza: `projekty/silnik-v02` (cylinder + głowica + rozrząd OHV). Cel Og (6.12.2
 - Każdy bank = bank z v0.2 obrócony o ±45° wokół osi wału. **[założenie]**
 
 ## Fizyka (obliczenia z modelu v0.2)
-- Oś wałka na dwusiecznej V, wysokość nad wałem h. Popychacz jest równoległy do osi cylindra i przesunięty o 36,3 mm do środka V. Przechodzi przez oś wałka, gdy h·sin45° = 36,3, czyli **h = 51,3 mm**. [dane: geometria v0.2]
-- Rozstaw osi koła wału i koła rozrządu 51,3 mm = m·(z1+z2)/2 + 0,3 luzu, przy przełożeniu 1:2: **z1 = 22, z2 = 44, moduł 1,5** (51,0 + 0,3). [dane: obliczenie]
+- Oś wałka na dwusiecznej V, na wysokości h nad wałem. Popychacz jest równoległy do osi cylindra i przechodzi przez oś wałka, gdy jego odsunięcie od osi cylindra równa się h·sin45°. [dane: geometria]
+- Rozstaw osi koła wału i koła rozrządu przy przełożeniu 1:2: z1 = 22, z2 = 44, moduł 1,5, czyli 49,5 mm + 0,3 luzu = **h = 49,8 mm**. Odsunięcie popychacza 35,2 mm, ramiona dźwigni po 17,6 mm. Oś wałka leży 35,2 mm nad osią wału wzdłuż osi cylindra, więc popychacz ma 72,2 mm. [dane: obliczenie; pierwsza wersja opisu podawała błędnie 51,3 mm]
 - V 90° z jednym czopem: pierwotna siła bezwładności ma stałą wartość i obraca się z wałem, więc równoważy ją przeciwciężar na wale bez sił poprzecznych. Interwał zapłonu 270°/450°. [dane: teoria silników tłokowych, do weryfikacji w symulacji masowej]
 - Kolejność zapłonu docelowego V8 (do v1.0): 1-5-4-2-6-3-7-8, wał krzyżowy (czopy co 90°). [założenie, do potwierdzenia przy v1.0]
 
@@ -26,10 +26,10 @@ Baza: `projekty/silnik-v02` (cylinder + głowica + rozrząd OHV). Cel Og (6.12.2
 | Korbowody ×2, tłoki ×2 | jak v0.2 | [założenie] |
 | Głowice ×2 | v0.2 obrócone ±45° | [założenie] |
 | Wałek rozrządu | stal Ø8, 4 krzywki, na dwusiecznej V | [założenie] |
-| Koło wału z=22, koło rozrządu z=44 | moduł 1,5, 1:2 | [dane: obliczenie] |
+| Koło wału z=22, koło rozrządu z=44 | moduł 1,5, 1:2, oś 49,8 mm | [dane: obliczenie] |
 | Popychacze ×4, dźwignie ×4, zawory ×4 | jak v0.2 | [założenie] |
 | Prowadnice popychaczy (gniazda w V) | wspornik w V | [założenie] |
-| Koło zamachowe | jak v0.2, większe (Ø70) | [założenie] |
+| Koło zamachowe | Ø70 | [założenie] |
 
 ## Kryteria zaliczenia
 - [ ] Brak kolizji w cyklu 720° (oba banki), `sprawdz.py`.

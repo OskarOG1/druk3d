@@ -1,0 +1,29 @@
+Czesci: 50, pary: 1225, po filtrze (<40 mm): 551
+Cykl 0-720 st co 10 st.
+Styki zamierzone (wcisk / oparcie), maks. przekrycie co 60 st:
+  blok_V               / kolki                  0.304 mm3 (przy 0 st)
+  blok_V               / kolki_glowicy_L        0.152 mm3 (przy 0 st)
+  blok_V               / kolki_glowicy_P        0.152 mm3 (przy 0 st)
+  glowica_L            / kolki_glowicy_L        0.152 mm3 (przy 0 st)
+  glowica_P            / kolki_glowicy_P        0.152 mm3 (przy 0 st)
+  kolki                / podstawa               0.304 mm3 (przy 0 st)
+  kolo_rozrzadu        / walek_rozrzadu         0.399 mm3 (przy 0 st)
+  sworzen_korbowy      / wal_A                  0.174 mm3 (przy 60 st)
+  sworzen_korbowy      / wal_B                  0.174 mm3 (przy 60 st)
+Najmniejsze luzy poza stykami (15 najmniejszych par):
+  dzwignia_L1          / os_dzwigni_L          0.140 mm  (przy 120 st)
+  dzwignia_L2          / os_dzwigni_L          0.140 mm  (przy 510 st)
+  dzwignia_P1          / os_dzwigni_P          0.140 mm  (przy 60 st)
+  dzwignia_P2          / os_dzwigni_P          0.140 mm  (przy 30 st)
+  korbowod_L           / sworzen_korbowy       0.140 mm  (przy 110 st)
+  korbowod_L           / sworzen_tlokowy_L     0.140 mm  (przy 110 st)
+  korbowod_P           / sworzen_korbowy       0.140 mm  (przy 20 st)
+  korbowod_P           / sworzen_tlokowy_P     0.140 mm  (przy 20 st)
+  blok_V               / wal_A                 0.144 mm  (przy 10 st)
+  blok_V               / wal_B                 0.144 mm  (przy 10 st)
+  podstawa             / wal_A                 0.144 mm  (przy 10 st)
+  podstawa             / wal_B                 0.144 mm  (przy 10 st)
+  blok_V               / tlok_L                0.149 mm  (przy 300 st)
+  blok_V               / pretow_L1             0.149 mm  (przy 0 st)
+  blok_V               / pretow_L2             0.149 mm  (przy 0 st)
+WYNIK: brak kolizji

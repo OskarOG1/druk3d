@@ -1,0 +1,5 @@
+units("mm")
+kolo_zamachowe = cyl(35, 10, segs=96, z0=0)
+  | add(gear(22, module=1.5, h=8.02, z0=9.98))
+  | cut(cyl(4.7343, 40, segs=6))
+  | mat("pla_srebrny", color=(0.80, 0.80, 0.78), roughness=0.45)
