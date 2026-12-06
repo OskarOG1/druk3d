@@ -1,0 +1,8 @@
+units("mm")
+kolektor_wydechowy = box(200, 16, 16, at=(-3.25, -34, 140)) | bevel(vertical, 4, segs=4)
+  | add(box(12, 3.0, 8, at=(-90, -24.8, 140)))
+  | add(box(12, 3.0, 8, at=(-30, -24.8, 140)))
+  | add(box(12, 3.0, 8, at=(30, -24.8, 140)))
+  | add(box(12, 3.0, 8, at=(90, -24.8, 140)))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | align_z0(0)

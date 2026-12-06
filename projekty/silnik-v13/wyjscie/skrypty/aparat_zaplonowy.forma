@@ -1,0 +1,5 @@
+units("mm")
+aparat_zaplonowy = cyl(17, 24, segs=64, z0=156)
+  | add(cyl(20, 14, segs=64, z0=179.99))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | align_z0(0)

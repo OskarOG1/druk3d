@@ -1,0 +1,5 @@
+units("mm")
+filtr_powietrza = cyl(50, 30, segs=96, z0=186)
+  | cut(cyl(20, 25, segs=64, z0=185.99))
+  | mat("osprzet", color=(0.55, 0.55, 0.58), roughness=0.5)
+  | rot(180, 0, 0) | align_z0(0)
