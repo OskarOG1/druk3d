@@ -1,0 +1,18 @@
+Czesci nowe: 12, pary: 390, kroki co 90 st., stany sprzegla: zalaczone i wylaczone (suwak -12 mm)
+Najmniejsze luzy poza stykami:
+  kolki_tarczy         / suwak_sprzegla        0.400 mm (przy 0 st, eng=1)
+  suwak_sprzegla       / tarcza_silnika        0.400 mm (przy 0 st, eng=1)
+  tarcza_silnika       / wal_lewa_zamach_m0    0.750 mm (przy 0 st, eng=1)
+  plyta_dzwonu         / podest_silnika        1.250 mm (przy 0 st, eng=1)
+  dzwon                / widelki_sprzegla      1.700 mm (przy 0 st, eng=1)
+  kolki_tarczy         / pokrywa_rozrzadu      2.250 mm (przy 0 st, eng=1)
+  kolki_tarczy         / kolo_rozrzadu         2.506 mm (przy 0 st, eng=1)
+  slupek_widelek_1     / widelki_sprzegla      3.200 mm (przy 0 st, eng=1)
+  slupek_widelek_2     / widelki_sprzegla      3.200 mm (przy 0 st, eng=1)
+  dzwon                / miska                 3.250 mm (przy 0 st, eng=1)
+  dzwon                / podest_silnika        3.250 mm (przy 0 st, eng=1)
+  kolki_slupkow        / widelki_sprzegla      4.769 mm (przy 0 st, eng=1)
+  dzwon                / suwak_sprzegla        5.997 mm (przy 0 st, eng=1)
+  dzwon                / tarcza_silnika        6.597 mm (przy 0 st, eng=1)
+  dzwon                / podstawa              6.750 mm (przy 0 st, eng=1)
+WYNIK: brak kolizji
