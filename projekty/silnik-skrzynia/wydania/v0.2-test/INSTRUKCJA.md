@@ -4,7 +4,7 @@ Dwie nowe części (PLA, wypełnienie 15%): `tuleja_wejsciowa_v2` (1 szt., Ø20�
 
 ## Co się zmienia
 - **Zapas wciśnięcia:** tuleja ma 13 mm gniazda z wciskiem Ø8 plus kieszeń Ø9 × 4 mm bez wcisku. Pręt wystający ze ściany skrzyni może być o ok. 4 mm dłuższy lub krótszy, a tuleja nadal siada na ścianie. Poprzednio zapas wynosił 0 mm.
-- **Przesunięcie skrzyni:** tuleja jest dłuższa o 4 mm (47), więc skrzynia z podstawą stoi 4 mm dalej w −X (X_GB0 −247,25 → −251,25), a plyta_dzwonu wydłuża się o 4 mm (jej początek wyznacza X_GB_END).
+- **Przesunięcie skrzyni:** tuleja jest dłuższa o 4 mm (47), więc skrzynia z podstawą stoi 4 mm dalej w −X (X_GB0 w kodzie silnika v1.2–v1.5: −247,25; po zapasie 4 mm i luzie 0,3 mm: −251,55), a plyta_dzwonu wydłuża się o 4 mm (jej początek wyznacza X_GB_END).
 - **Łączka podstaw:** płytka 3 mm na styku podstawy skrzyni i plyty dzwonu (zakładka 5 mm na każdą stronę, klejona), spina je w jedną podstawę. Zakładka ma tylko 5 mm, bo podstawa skrzyni wystaje 6 mm przed ścianę.
 - **Wyjście wału:** istnieje już `tarcza_wyjsciowa` Ø44 (wcisk na wale głównym, 2 otwory Ø6 na r = 15). Nowego wyjścia nie dodawałem.
 
