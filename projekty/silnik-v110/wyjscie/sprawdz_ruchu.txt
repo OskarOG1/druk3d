@@ -1,0 +1,7 @@
+Czesci nowe w scenie: 7, kroki co 90 st. (0-630), caly zespol: silnik + skrzynia (bieg 5) + wydech.
+Najmniejsze luzy (poza zamierzonymi stykami):
+  kolek_walu_1               / sk_sciana_tyl               1.100 mm (przy 0 st)
+  kolek_walu_2               / sk_sciana_tyl               1.100 mm (przy 0 st)
+  rura_walu                  / sk_tarcza_wyjsciowa         3.500 mm (przy 0 st)
+  rura_walu                  / sk_wal_glowny               3.639 mm (przy 0 st)
+WYNIK: brak kolizji

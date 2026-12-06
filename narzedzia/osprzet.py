@@ -57,7 +57,7 @@ def scena(mod, th, eng=1, bieg=5, dodatki=()):
     z, wy = _zewn()
     sc = mod.assembly(th, eng) + "\n" + z.gearbox_scene(bieg, (th + z.en.PSI[0]) % 360) + "\n" + "\n".join(wy.scene())
     for d in dodatki:
-        sc += "\n" + (d(th) if callable(d) else d)
+        sc += "\n" + (d(sc) if callable(d) else d)   # callable dostaje caly skrypt sceny (np. by powtorzyc ruch czesci skrzyni)
     return sc
 
 
@@ -101,8 +101,10 @@ def kat(mod, th, eng, bieg, lim, dodatki=()):
     return th, len(nowe), w
 
 
-def test(projekt, krok=90, bieg=5, eng=1, lim=3.0, dodatki=()):
+def test(projekt, krok=90, bieg=5, eng=1, lim=3.0, dodatki=None):
     mod = modul(projekt)
+    if dodatki is None:
+        dodatki = getattr(mod, "DODATKI", ())
     with ThreadPoolExecutor(4) as ex:
         wyn = list(ex.map(lambda th: kat(mod, th, eng, bieg, lim, dodatki), range(0, 720, krok)))
     zle, naj = 0, {}
