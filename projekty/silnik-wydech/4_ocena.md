@@ -28,7 +28,7 @@ Koszt to sam filament. Nie obejmuje stali, opakowania, pradu ani nieudanych wydr
 ## Ruch i kolizje (model/sprawdz.py)
 
 ```
-4 katow, 16 czesci wydechu, 270 czesci w scenie, 30 par w poblizu (<3.0 mm bbox)
+8 katow, 16 czesci wydechu, 270 czesci w scenie, 30 par w poblizu (<3.0 mm bbox)
 Najmniejsze luzy:
   kolek_tlumika_L            / kolektor_zbiorczy_L         0.100 mm
   kolek_tlumika_L            / tlumik_L                    0.100 mm
