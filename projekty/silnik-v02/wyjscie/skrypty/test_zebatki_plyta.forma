@@ -1,0 +1,4 @@
+units("mm")
+_pl = cyl(56, 3, segs=96, z0=0)
+_k = cyl(1.9, 8, segs=24, z0=2.9)
+plyta_zebatek = _pl | add(cyl(1.9, 8.1, segs=24, at=(36.1, 0, 6.95))) | add(cyl(1.9, 8.1, segs=24, at=(-18.15, 31.4367, 6.95))) | add(cyl(1.9, 8.1, segs=24, at=(-18.25, -31.6099, 6.95))) | add(cyl(1.9, 8.1, segs=24, at=(0, 0, 6.95)))

@@ -340,12 +340,41 @@ def print_parts():
     return p
 
 
+def coupons():
+    """Probki nowych pasowan v0.2 (v0.1 ma test_tlok, test_sworznie_*, test_czop_i_szesciokat)."""
+    out = {}
+    # walek Ø8: wcisk (krzywki, kolo z=32) i obrot (lozyska wspornika)
+    s = ['units("mm")', '_p = box(84, 22, 10, z0=0)']
+    cuts = []
+    for i, d in enumerate((0.0, 0.1, 0.2)):
+        x = -33 + 13 * i
+        cuts.append(f'cut(cyl({f((J - 2 + d) / 2)}, 14, segs=64, at=({f(x)}, -3, 5)))')
+        cuts.append(f'cut(text3d("{d:.1f}", height=4, depth=0.8) | move({f(x)}, 7, 9.6))')
+    for i, c in enumerate((0.2, 0.3, 0.4)):
+        x = 7 + 13 * i
+        cuts.append(f'cut(cyl({f((J - 2 + c) / 2)}, 14, segs=64, at=({f(x)}, -3, 5)))')
+        cuts.append(f'cut(text3d("{c:.1f}", height=4, depth=0.8) | move({f(x)}, 7, 9.6))')
+    s.append('test_walek_8mm = _p | ' + " | ".join(cuts))
+    out['test_walek_8mm'] = "\n".join(s)
+    # zebatki 16/32: trzy kolki dla z=32 w odleglosciach 36,1 / 36,3 / 36,5 (luz miedzyzebny 0,1 / 0,3 / 0,5)
+    cds = (M * (Z1 + Z2) / 2 + 0.1, M * (Z1 + Z2) / 2 + 0.3, M * (Z1 + Z2) / 2 + 0.5)
+    s = ['units("mm")', '_pl = cyl(56, 3, segs=96, z0=0)', '_k = cyl(1.9, 8, segs=24, z0=2.9)']
+    peg = ['cyl(1.9, 8, segs=24, z0=2.9)']
+    s.append('plyta_zebatek = _pl | add(' + ") | add(".join(
+        f'cyl(1.9, 8.1, segs=24, at=({f(c * math.cos(math.radians(a)))}, {f(c * math.sin(math.radians(a)))}, 6.95))'
+        for c, a in zip(cds, (0, 120, 240))) + f") | add(cyl(1.9, 8.1, segs=24, at=(0, 0, 6.95)))")
+    out['test_zebatki_plyta'] = "\n".join(s)
+    out['test_zebatka_16'] = ('units("mm")\n' + f'zebatka_16 = gear({Z1}, module={f(M)}, h=4, z0=0) | cut(cyl(2.15, 10, segs=32))')
+    out['test_zebatka_32'] = ('units("mm")\n' + f'zebatka_32 = gear({Z2}, module={f(M)}, h=4, z0=0) | cut(cyl(2.15, 10, segs=32))')
+    return out
+
+
 if __name__ == "__main__":
     forma = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[2] / ".narzedzia/forma/package/bin/forma.mjs")
     out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE.parent / "wyjscie"
     for d in ("stl", "skrypty", "podglad", "zlozenie"):
         (out / d).mkdir(parents=True, exist_ok=True)
-    for name, sc in print_parts().items():
+    for name, sc in {**print_parts(), **coupons()}.items():
         (out / "skrypty" / f"{name}.forma").write_text(sc)
         log = g1.run(forma, sc, ["--scene", "--out", str(out / "stl" / f"{name}.stl")], out)
         print(f"--- {name}\n{log.strip()}")
