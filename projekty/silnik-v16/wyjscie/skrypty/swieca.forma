@@ -1,3 +1,0 @@
-units("mm")
-swieca = cyl(3.5, 6, segs=48, z0=0) | add(cyl(2.5, 4.02, segs=48, z0=6)) | add(cyl(3.8, 14.02, segs=48, z0=10)) | cut(cyl(1.65, 8, segs=24, z0=17))
-  | mat("swieca_ceramika", color=(0.92, 0.92, 0.88), roughness=0.4)
