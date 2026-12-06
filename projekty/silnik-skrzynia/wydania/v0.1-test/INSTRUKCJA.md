@@ -18,7 +18,7 @@ Wyniki wpisz do `3_polaczenia.md`.
 ## 2. Zestaw (`stol_obudowa.3mf`, `stol_mechanizm.3mf` lub `stl/*.stl`)
 
 - PLA, wypełnienie 15%, 3 obrysy, warstwa 0,2 mm. Części są obrócone do druku, nie obracaj ich.
-- Razem ok. 300 g i ok. 27 h (PrusaSlicer, profil ogólny, jedna część po drugiej): zapisz realny czas i wagę.
+- Razem ok. 308 g i ok. 27 h 46 min (PrusaSlicer, profil ogólny, jedna część po drugiej): zapisz realny czas i wagę.
 - **Bez podpór oprócz miejsc ryzyka:** `tuleja_B` (pierścień zębów wstecznego 24 z wisi ok. 6 mm nad szyjką, ~870 mm² nawisu), `tuleja_A` (okolica rowka, ~500 mm²), `kolo_posrednie`. Jeśli wydruk się zwiesi, włącz podpory tylko pod tymi trzema częściami.
 - `plyta_zmiany` ma dźwignię z gałką stojącą na płycie (druk na płasko, dźwignia do góry).
 
@@ -44,6 +44,6 @@ Lista kupnych i kolejność składania: `../../3_polaczenia.md`. Podglądy: `pod
 ## 4. Znane ryzyka (z symulacji i rozważań, bez wydruku)
 
 - Koła i piasty trzyma tylko wcisk na pręcie Ø8 (bez kołka poprzecznego). Przy zacinaniu zębów czołowych mogą się obracać na pręcie.
-- Rowki krzywkowe płyty: przejście koła pośredniego (14,5 mm skoku) idzie pod ok. 55° do osi, możliwy opór. Pierwsza korekta: mniejsze `IDL_TRAVEL` albo dłuższy skok płyty (`PITCH_U`).
+- Rowki krzywkowe płyty: przejście koła pośredniego (14,5 mm skoku) idzie pod ok. 46° do osi, możliwy opór. Pierwsza korekta: mniejsze `IDL_TRAVEL` albo dłuższy skok płyty (`PITCH_U`, teraz 18 mm).
 - Płyta leży na ścianach i trzymają ją 2 kołki 4×16. Odwrócenie skrzyni ją zdejmie.
 - Luz osiowy wałów ok. 0–2 mm (pierścienie), zęby czołowe mają 1,5 mm luzu w neutrze.

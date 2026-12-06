@@ -19,7 +19,7 @@ Czas i gramy pochodza z PrusaSlicera z ogolnym profilem drukarki. Na drukarkach 
 | piasta_A | tak | tak | 15.0×13.0×28.0 | 2.7 | 0 | 0 h 38 min | 3.5 | 0.19 |
 | piasta_B | tak | tak | 15.0×13.0×29.0 | 2.8 | 0 | 0 h 39 min | 3.6 | 0.20 |
 | pierscien | tak | tak | 16.0×16.0×3.0 | 0.5 | 0 | 0 h 5 min | 0.6 | 0.03 |
-| plyta_zmiany | tak | tak | 159.0×131.0×48.0 | 99.3 | 0 | 4 h 52 min | 57.1 | 3.14 |
+| plyta_zmiany | tak | tak | 159.0×151.0×48.0 | 112.8 | 0 | 5 h 29 min | 64.9 | 3.57 |
 | podstawa | tak | tak | 155.0×100.0×8.0 | 122.4 | 350 | 4 h 13 min | 52.5 | 2.89 |
 | przegroda | tak | tak | 94.0×88.0×8.0 | 64.3 | 88 | 2 h 24 min | 29.4 | 1.62 |
 | raczka | tak | tak | 16.0×16.0×36.0 | 6.9 | 14 | 0 h 24 min | 4.3 | 0.24 |
@@ -37,7 +37,7 @@ Czas i gramy pochodza z PrusaSlicera z ogolnym profilem drukarki. Na drukarkach 
 | widelki_B | tak | tak | 31.0×35.6×12.0 | 3.7 | 19 | 0 h 20 min | 3.2 | 0.18 |
 | widelki_I | tak | tak | 62.5×27.8×17.8 | 3.3 | 19 | 0 h 21 min | 3.2 | 0.18 |
 
-**Razem czesci (bez probek):** 548.9 cm³ bryly, 300 g, 27 h 9 min druku (jedna po drugiej), filament 16.50 zł.
+**Razem czesci (bez probek):** 562.4 cm³ bryly, 308 g, 27 h 46 min druku (jedna po drugiej), filament 16.93 zł.
 
 Koszt to sam filament. Nie obejmuje stali, opakowania, pradu ani nieudanych wydrukow.
 

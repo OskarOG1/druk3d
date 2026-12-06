@@ -53,7 +53,7 @@ SHIFT = GAP_N + 4.0      # skok tulei: 5,5 (wchodzi 4 z 5 mm zabka)
 IDL_TRAVEL = 14.5        # skok kola posredniego
 BOSS_L = 3.0
 # plyta zmiany biegow
-PITCH_U = 14.0           # skok plyty miedzy biegami
+PITCH_U = 18.0           # skok plyty miedzy biegami
 STATES = ["R", "N", "1", "2", "3", "4"]
 PLATE_Z0 = AZ + 32.0
 PLATE_T = 5.0
