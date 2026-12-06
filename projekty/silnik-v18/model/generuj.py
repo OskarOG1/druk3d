@@ -1,15 +1,15 @@
-"""Silnik v1.7 (V8 90): filtr oleju (L), pompa paliwa (P), odpowietrzenia pokryw zaworow (2, z wezami do obudowy filtra powietrza).
-Baza: silnik-v16. Atrapy, nieruchome, bez elektryki. Wymiary to zalozenia (skala ok. 0,3 prawdziwego V8).
+"""Silnik v1.8 (V8 90): filtr oleju (L), pompa paliwa (P), odpowietrzenia pokryw zaworow (2, z wezami do obudowy filtra powietrza).
+Baza: silnik-v17. Atrapy, nieruchome, bez elektryki. Wymiary to zalozenia (skala ok. 0,3 prawdziwego V8).
 Filtr i pompa stoja na bocznych scianach miski (y=+-43,5), osie poziome (wzdluz y), klejone. Odpowietrzenia stoja na gorze pokryw zaworow
 (uklad banku, z_l=179,5), waz poziomy w osi y_l do bocznej sciany filtra powietrza.
-Uzycie: python3 narzedzia/osprzet.py stl silnik-v17 ; python3 narzedzia/osprzet.py test silnik-v17
+Uzycie: python3 narzedzia/osprzet.py stl silnik-v18 ; python3 narzedzia/osprzet.py test silnik-v18
 """
 import importlib.util
 import math
 from pathlib import Path
 
 _MY = Path(__file__).resolve().parent
-_s = importlib.util.spec_from_file_location("generuj_v16", _MY.parents[1] / "silnik-v16" / "model" / "generuj.py")
+_s = importlib.util.spec_from_file_location("generuj_v17", _MY.parents[1] / "silnik-v17" / "model" / "generuj.py")
 m16 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m16)
 m15, m13, m3, f = m16.m15, m16.m13, m16.m3, m16.f

@@ -1,4 +1,4 @@
-# Ocena: silnik-v16
+# Ocena: silnik-v17
 
 Stol 350x320x325 mm, PLA 1,24 g/cm³, wypelnienie 15%, 3 obrysy, warstwa 0,2 mm, filament 55 zł/kg.
 Czas i gramy pochodza z PrusaSlicera z ogolnym profilem drukarki. Na drukarkach Hexasphere czas bedzie inny, a gramy podobne.
@@ -6,10 +6,10 @@ Czas i gramy pochodza z PrusaSlicera z ogolnym profilem drukarki. Na drukarkach 
 | Czesc | Szczelna | Miesci sie | Wymiary mm | Objetosc cm³ | Nawisy >45° mm² | Czas | Gramy | Koszt zł |
 |---|---|---|---|---|---|---|---|---|
 | aparat_zaplonowy | tak | tak | 40.0×40.0×46.5 | 40.9 | 348 | 1 h 22 min | 16.7 | 0.92 |
-| przewod_1 | tak | tak | 156.0×121.0×26.2 | 2.1 | 580 | 0 h 19 min | 2.7 | 0.15 |
-| przewod_2 | tak | tak | 103.0×121.0×26.2 | 1.7 | 414 | 0 h 16 min | 2.3 | 0.13 |
-| przewod_3 | tak | tak | 53.0×121.0×26.2 | 1.4 | 343 | 0 h 14 min | 1.8 | 0.10 |
-| przewod_4 | tak | tak | 6.0×121.0×26.2 | 1.1 | 379 | 0 h 13 min | 1.4 | 0.08 |
+| przewod_1 | tak | tak | 156.0×121.0×26.2 | 2.1 | 425 | 0 h 19 min | 2.7 | 0.15 |
+| przewod_2 | tak | tak | 103.0×121.0×26.2 | 1.7 | 343 | 0 h 16 min | 2.3 | 0.13 |
+| przewod_3 | tak | tak | 53.0×121.0×26.2 | 1.4 | 265 | 0 h 14 min | 1.8 | 0.10 |
+| przewod_4 | tak | tak | 6.0×121.0×26.2 | 1.1 | 192 | 0 h 13 min | 1.4 | 0.08 |
 | swieca | tak | tak | 7.6×7.6×24.0 | 0.9 | 26 | 0 h 13 min | 1.1 | 0.06 |
 
 **Razem czesci (bez probek):** 48.1 cm³ bryly, 26 g, 2 h 37 min druku (jedna po drugiej), filament 1.44 zł.
@@ -19,10 +19,10 @@ Koszt to sam filament. Nie obejmuje stali, opakowania, pradu ani nieudanych wydr
 ## Uwagi
 
 - aparat_zaplonowy: 348 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
-- przewod_1: 580 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
-- przewod_2: 414 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
-- przewod_3: 343 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
-- przewod_4: 379 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- przewod_1: 425 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- przewod_2: 343 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- przewod_3: 265 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
+- przewod_4: 192 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
 - swieca: 26 mm2 nawisow > 45 st. Sprawdz w slicerze, czy to tylko male otwory/mostki.
 
 ## Ruch i kolizje (model/sprawdz.py)

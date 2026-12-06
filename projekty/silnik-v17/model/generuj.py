@@ -1,8 +1,8 @@
-"""Silnik v1.6 (V8 90): swiece zaplonowe (8) i przewody do aparatu (8), aparat z 8 wiezyczkami.
-Baza: silnik-v15. Wszystko nieruchome (atrapa, bez elektryki). Wymiary to zalozenia.
+"""Silnik v1.7 (V8 90): swiece zaplonowe (8) i przewody do aparatu (8), aparat z 8 wiezyczkami.
+Baza: silnik-v16 (korbka z trzpieniem 40 mm). Wszystko nieruchome (atrapa, bez elektryki). Wymiary to zalozenia.
 Swiece stoja na polce glowicy (bok zewnetrzny, obok pokrywy zaworow), os swiecy = os cylindra (uklad banku, jak glowica).
 Przewod: plaski (w plaszczyznie z_l=Z_W ukladu banku), dwa czopy pionowe (wzdluz osi banku) do gniazd w osłonce swiecy i w wiezyczce aparatu.
-Uzycie: python3 narzedzia/osprzet.py stl silnik-v16 ; python3 narzedzia/osprzet.py test silnik-v16
+Uzycie: python3 narzedzia/osprzet.py stl silnik-v17 ; python3 narzedzia/osprzet.py test silnik-v17
 """
 import importlib.util
 import math
@@ -10,9 +10,10 @@ import re
 from pathlib import Path
 
 _MY = Path(__file__).resolve().parent
-_s = importlib.util.spec_from_file_location("generuj_v15", _MY.parents[1] / "silnik-v15" / "model" / "generuj.py")
-m15 = importlib.util.module_from_spec(_s)
-_s.loader.exec_module(m15)
+_s = importlib.util.spec_from_file_location("generuj_v16", _MY.parents[1] / "silnik-v16" / "model" / "generuj.py")
+base = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(base)
+m15 = base.m15
 m14, m13, m3, g1, f, pts = m15.m14, m15.m13, m15.m3, m15.g1, m15.f, m15.pts
 XC, XOFF, AX_Z = m13.XC, m13.XOFF, m13.AX_Z
 DARK, GREY = m13.DARK, m13.GREY
@@ -98,7 +99,7 @@ def part_distributor_v16():
 
 
 def assembly(theta, eng=1):
-    sc = m15.assembly(theta, eng)
+    sc = base.assembly(theta, eng)
     blocks = re.split(r"(?m)^(?=[A-Za-z_]\w* = )", sc)
     for i, b in enumerate(blocks):
         if b.startswith("aparat_zaplonowy = "):

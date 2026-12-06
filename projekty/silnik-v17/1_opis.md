@@ -1,6 +1,6 @@
-# Silnik v1.6 (V8 90°): świece i przewody do aparatu
+# Silnik v1.7 (V8 90°): świece i przewody do aparatu
 
-Baza: `../silnik-v15`. Zabawka z napędem korbką: **bez elektryki**, wszystko to atrapa. Wymiary **[założenia]**, nic nie wydrukowano.
+Baza: `../silnik-v16`. Zabawka z napędem korbką: **bez elektryki**, wszystko to atrapa. Wymiary **[założenia]**, nic nie wydrukowano.
 
 | Część | Szt. | Opis |
 |---|---|---|

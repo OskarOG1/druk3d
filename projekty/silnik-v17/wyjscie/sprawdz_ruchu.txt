@@ -1,0 +1,18 @@
+Czesci nowe w scenie: 17, kroki co 90 st. (0-630), caly zespol: silnik + skrzynia (bieg 5) + wydech.
+Najmniejsze luzy (poza zamierzonymi stykami):
+  przewod_L_1                / przewod_L_2                 1.000 mm (przy 0 st)
+  przewod_L_2                / przewod_L_3                 1.000 mm (przy 0 st)
+  przewod_P_1                / przewod_P_2                 1.000 mm (przy 0 st)
+  przewod_P_2                / przewod_P_3                 1.000 mm (przy 0 st)
+  pokrywa_zaworow_L          / swieca_L_m0                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_L          / swieca_L_m1                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_L          / swieca_L_m2                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_L          / swieca_L_m3                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_P          / swieca_P_m0                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_P          / swieca_P_m1                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_P          / swieca_P_m2                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_P          / swieca_P_m3                 1.700 mm (przy 0 st)
+  pokrywa_zaworow_L          / przewod_L_1                 3.000 mm (przy 0 st)
+  pokrywa_zaworow_L          / przewod_L_2                 3.000 mm (przy 0 st)
+  pokrywa_zaworow_L          / przewod_L_3                 3.000 mm (przy 0 st)
+WYNIK: brak kolizji
