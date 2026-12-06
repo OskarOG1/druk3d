@@ -23,6 +23,7 @@ def _load(name, path):
 m13 = _load("gen_v13", ROOT / "projekty" / "silnik-v13" / "model" / "generuj.py")
 f, g1, XC, XOFF = m13.f, m13.g1, m13.XC, m13.XOFF
 PLA1, PLA2, PLA3 = g1.PLA1, g1.PLA2, g1.PLA3
+pts = g1.pts
 MAPX = m13.MAPX
 TABLE_Z = m13.m12.TABLE_Z
 EXH = 'mat("wydech", color=(0.50, 0.50, 0.53), metallic=0.6, roughness=0.4)'
@@ -42,6 +43,7 @@ SPIG_R = 8.8                                      # czop tlumika w rurze zbiorcz
 MUF_R, MUF_TAIL, MUF_CONE, MUF_BODY, MUF_L = 30.0, 12.0, 18.0, 64.0, 124.0
 SPIG_L = 12.0
 POST_T = 14.0
+PINR = 2.0
 
 
 def sg(side):
@@ -61,6 +63,26 @@ def muf_x0(side):
     return col_x(side)[0] + SPIG_L - MUF_L - 0.3   # 0,3 mm luzu przy kolnierzu rury zbiorczej
 
 
+def vclip(side, x):
+    """Kolnierz V: wsuwa sie na zewnetrzna krawedz (90 st.) kolektora wydechowego, obejmuje obie zewnetrzne sciany (luz 0,3 mm), grubosc 2,5 mm."""
+    s = sg(side)
+    t, La, cl = 2.5, 9.0, GAP
+    O = (s * (M_Y + M_HD), M_Z)                                   # zewnetrzna krawedz romba
+    u = (s * 1.0, 0.0)
+    d1 = (-s * DIR, -DIR)                                          # wzdluz dolnej zewnetrznej sciany od krawedzi
+    d2 = (-s * DIR, DIR)                                           # wzdluz gornej zewnetrznej sciany
+    n1 = (s * DIR, -DIR)
+    n2 = (s * DIR, DIR)
+    P0 = (O[0] + u[0] * cl / DIR, O[1])
+    P1 = (P0[0] + La * d1[0], P0[1] + La * d1[1])
+    P2 = (P0[0] + La * d2[0], P0[1] + La * d2[1])
+    Q0 = (P0[0] + u[0] * t / DIR, P0[1])
+    Q1 = (P1[0] + t * n1[0], P1[1] + t * n1[1])
+    Q2 = (P2[0] + t * n2[0], P2[1] + t * n2[1])
+    poly = [P1, P0, P2, Q2, Q0, Q1]
+    return f'extrude2d({pts([(round(p[0], 4), round(p[1], 4)) for p in poly])}, -7, 7) {MAPX} | move({f(x)}, 0, 0)'
+
+
 def part_collector(side):
     s = sg(side)
     xlo, xhi = col_x(side)
@@ -70,9 +92,10 @@ def part_collector(side):
     out = [f'kolektor_zbiorczy_{side} = cyl({f(COL_R)}, {f(L)}, segs=64, axis=x, at=({f((xlo + xhi) / 2)}, {f(cy)}, {f(C_Z)}))']
     for x in stub_xs(side):
         out.append(f'  | add(cyl({f(STUB_R)}, {f(STUB_L)}, segs=48, z0={f(GAP)}) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
-        out.append(f'  | add(cyl({f(FL_R)}, {f(FL_T)}, segs=64, z0={f(GAP)}) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
+        out.append(f'  | add({vclip(side, x)})')
     # gniazdo okragle O18 na czop tlumika (14 mm), dalej pelna bryla (wizualnie; kanal wymagalby mostkowania stropu)
     out.append(f'  | cut(cyl({f(COL_RI)}, 15.0, segs=48, axis=x, at=({f(xlo + 6.5)}, {f(cy)}, {f(C_Z)})))')
+    out.append(f'  | cut(cyl({f(PINR)}, 30, segs=32, at=({f(xlo + 6.5)}, {f(cy)}, {f(C_Z)})))   # kolek 4x28 przez czop tlumika')
     for x in stub_xs(side):
         out.append(f'  | cut(cyl({f(STUB_RI)}, 7.5, segs=32, z0=-0.5) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
     out.append(f'  | {EXH}')
@@ -85,7 +108,9 @@ def part_muffler(name="tlumik"):
     c3 = c2 + MUF_CONE
     prof = [(MUF_TAIL, 0), (MUF_TAIL, MUF_TAIL), (MUF_R, c1), (MUF_R, c2), (MUF_TAIL, c3), (SPIG_R, c3), (SPIG_R, MUF_L)]
     # rura przelotowa przez tlumik (wizualnie: otwor wylotowy)
-    return "\n".join([f'{name} = revolve({prof}, segs=64)', f'  | cut(cyl(5, 14, segs=32, z0=-1))', f'  | {EXH2}'])
+    zp = MUF_L - 5.2
+    return "\n".join([f'{name} = revolve({prof}, segs=64)', f'  | cut(cyl(5, 14, segs=32, z0=-1))',
+                      f'  | cut(cyl({f(PINR)}, 30, segs=32, axis=y, at=(0, 0, {f(zp)})))', f'  | {EXH2}'])
 
 
 def place_muffler(side, name):
@@ -115,10 +140,17 @@ def posts(side):
             ("podpora_tlumika_" + side, x0 + MUF_TAIL + MUF_CONE + MUF_BODY / 2, yc, C_Z, MUF_R)]
 
 
+def pin(side):
+    xlo = col_x(side)[0]
+    return (f'kolek_tlumika_{side} = cyl(1.9, 28, segs=32, at=({f(xlo + 6.5)}, {f(sg(side) * C_Y)}, {f(C_Z)}))\n'
+            f'  | mat("stal", color=(0.7, 0.7, 0.72), metallic=0.9, roughness=0.3)')
+
+
 def scene():
     s = []
     for side in ("L", "P"):
         s.append(part_collector(side))
+        s.append(pin(side))
         s.append(place_muffler(side, f"tlumik_{side}"))
         for n, xp, yc, zc, r in posts(side):
             s.append(part_post(n, xp, yc, zc, r, side))

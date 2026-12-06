@@ -3,10 +3,10 @@
 | Krok | Stan | Kto | Data | Uwagi |
 |---|---|---|---|---|
 | opis | gotowy |  | 2026-12-06 15:27 |  |
-| model | gotowy |  | 2026-12-06 15:27 | 5 czesci, brak kolizji z zespolem |
-| polaczenia | gotowy |  | 2026-12-06 15:27 |  |
-| ocena | gotowy |  | 2026-12-06 15:32 | pelny zestaw ok. 322 g / 23,3 h, brak kolizji |
-| wydanie | do zatwierdzenia |  | 2026-12-06 15:32 | v1.0-test: 5 czesci (10 szt.), stol 3MF |
+| model | gotowy |  | 2026-12-06 15:38 | v1.1: zaciski V, kolki 4x28 |
+| polaczenia | gotowy |  | 2026-12-06 15:39 |  |
+| ocena | gotowy |  | 2026-12-06 15:39 | 321 g / 23,7 h, brak kolizji |
+| wydanie | do zatwierdzenia |  | 2026-12-06 15:39 | v1.1-test: zaciski V + kolki, 321 g / 23,7 h |
 
 ## Historia
 
@@ -17,3 +17,8 @@
 - 2026-12-06 15:27 wydanie: do zatwierdzenia. v1.0-test: 5 czesci (10 szt.), stol 3MF
 - 2026-12-06 15:32 ocena: gotowy. pelny zestaw ok. 322 g / 23,3 h, brak kolizji
 - 2026-12-06 15:32 wydanie: do zatwierdzenia. v1.0-test: 5 czesci (10 szt.), stol 3MF
+- 2026-12-06 15:38 model: gotowy. v1.1: zaciski V, kolki 4x28
+- 2026-12-06 15:38 wydanie: do zatwierdzenia. v1.1-test: zaciski V + kolki, 321 g / 23,7 h
+- 2026-12-06 15:39 polaczenia: gotowy.
+- 2026-12-06 15:39 ocena: gotowy. 321 g / 23,7 h, brak kolizji
+- 2026-12-06 15:39 wydanie: do zatwierdzenia. v1.1-test: zaciski V + kolki, 321 g / 23,7 h
