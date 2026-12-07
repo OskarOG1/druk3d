@@ -1,0 +1,34 @@
+{
+  "wersja": "0.1",
+  "projekt": "wzorzec-korbka",
+  "stol_mm": [350.0, 320.0, 325.0],
+  "jednostki": "mm",
+  "interfejs_silnika": {
+    "ax_z_mm": 46.0,
+    "hex_mm": 8.0,
+    "clr_hex_mm": 0.2,
+    "hex_len_mm": 10.0,
+    "czop_j_mm": 10.0,
+    "clr_j_mm": 0.3,
+    "pin_mm": 4.0,
+    "pin_len_mm": 60.0,
+    "press_mm": 0.0,
+    "clr_pin_mm": 0.3
+  },
+  "wymiary_korbki": {
+    "piasta_grubosc_mm": 15.0,
+    "ramie_arm_mm": 45.0,
+    "raczka_dlugosc_mm": 45.0,
+    "raczka_srednica_mm": 10.0,
+    "dlugosc_calkowita_osiowa_mm": 60.0,
+    "promien_zaokraglenia_nasady_mm": 3.0
+  },
+  "obciazenia_robocze": {
+    "sila_raczki_N": 40.0,
+    "ramie_zginania_raczki_mm": 45.0,
+    "moment_raczki_Nmm": 1800.0,
+    "temperatura_C": 25.0
+  },
+  "material_rekomendowany": "PETG",
+  "orientacja_korbki": "poziomo"
+}

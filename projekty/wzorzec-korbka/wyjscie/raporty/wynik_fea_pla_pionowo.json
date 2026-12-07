@@ -1,0 +1,22 @@
+{
+  "wersja": "1.0",
+  "plik_wejsciowy": "c:\\Dev\\druk3d\\projekty\\wzorzec-korbka\\wyjscie\\step\\korbka.step",
+  "material": "PLA",
+  "os_druku": "X",
+  "solver": "scikit-fem",
+  "ccx_dostepny": false,
+  "komunikat": "Brak CalculiX (ccx) na PATH — uzyto wbudowanego solvera scikit-fem.",
+  "siatka": {
+    "wezly": 2254,
+    "elementy": 7761,
+    "rozmiar_mm": 2.5
+  },
+  "max_von_mises_MPa": 22.1429,
+  "p99_von_mises_MPa": 16.3352,
+  "max_sigma_zz_MPa": 26.6875,
+  "max_ugiecie_mm": 1.06156,
+  "SF_XY": 2.484,
+  "SF_Z": 0.824,
+  "zaliczony": false,
+  "mapa_png": null
+}

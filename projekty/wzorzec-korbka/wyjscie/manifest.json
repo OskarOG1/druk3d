@@ -1,0 +1,151 @@
+{
+  "wersja": "1.0",
+  "projekt": "wzorzec-korbka",
+  "backend": "build123d",
+  "tryb": "produkcyjny",
+  "jednostki": "mm",
+  "stol_mm": [
+    350.0,
+    320.0,
+    325.0
+  ],
+  "czesci": [
+    {
+      "nazwa": "podpora_lozyskowa",
+      "modul": "podpora_lozyskowa",
+      "material": "PETG",
+      "orientacja_druku": "plasko",
+      "ilosc": 1,
+      "probka": false,
+      "kupna": false,
+      "stl": "wyjscie/stl/podpora_lozyskowa.stl",
+      "step": "wyjscie/step/podpora_lozyskowa.step",
+      "glb": "wyjscie/glb/podpora_lozyskowa.glb",
+      "pozycja_zlozenia": [
+        27.0,
+        0.0,
+        0.0
+      ],
+      "rotacja_zlozenia_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wektor_rozstrzelenia": [
+        0.0,
+        0.0,
+        -30.0
+      ]
+    },
+    {
+      "nazwa": "lacznik_walu",
+      "modul": "lacznik_walu",
+      "material": "PETG",
+      "orientacja_druku": "pionowo",
+      "ilosc": 1,
+      "probka": false,
+      "kupna": false,
+      "stl": "wyjscie/stl/lacznik_walu.stl",
+      "step": "wyjscie/step/lacznik_walu.step",
+      "glb": "wyjscie/glb/lacznik_walu.glb",
+      "pozycja_zlozenia": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "rotacja_zlozenia_deg": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "wektor_rozstrzelenia": [
+        -25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "nazwa": "korbka",
+      "modul": "korbka",
+      "material": "PETG",
+      "orientacja_druku": "poziomo",
+      "ilosc": 1,
+      "probka": false,
+      "kupna": false,
+      "stl": "wyjscie/stl/korbka.stl",
+      "step": "wyjscie/step/korbka.step",
+      "glb": "wyjscie/glb/korbka.glb",
+      "pozycja_zlozenia": [
+        38.5,
+        0.0,
+        39.0
+      ],
+      "rotacja_zlozenia_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wektor_rozstrzelenia": [
+        30.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "nazwa": "kolek_stalowy",
+      "modul": "kolek_stalowy",
+      "material": "STAL_KOLKI",
+      "orientacja_druku": "poziomo",
+      "ilosc": 1,
+      "probka": false,
+      "kupna": true,
+      "stl": "wyjscie/stl/kolek_stalowy.stl",
+      "step": "wyjscie/step/kolek_stalowy.step",
+      "glb": "wyjscie/glb/kolek_stalowy.glb",
+      "pozycja_zlozenia": [
+        38.5,
+        44.955533585978046,
+        42.0
+      ],
+      "rotacja_zlozenia_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wektor_rozstrzelenia": [
+        75.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "nazwa": "test_szesciokat_i_kolek",
+      "modul": "korbka",
+      "material": "PETG",
+      "orientacja_druku": "plasko",
+      "ilosc": 1,
+      "probka": true,
+      "kupna": false,
+      "stl": "wyjscie/probki/test_szesciokat_i_kolek.stl",
+      "step": "wyjscie/step/test_szesciokat_i_kolek.step",
+      "glb": "wyjscie/glb/test_szesciokat_i_kolek.glb",
+      "pozycja_zlozenia": [
+        30.0,
+        -50.0,
+        0.0
+      ],
+      "rotacja_zlozenia_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wektor_rozstrzelenia": [
+        0.0,
+        -35.0,
+        0.0
+      ]
+    }
+  ],
+  "zlozenie_glb": "wyjscie/zlozenie/wzorzec-korbka.glb",
+  "zlozenie_step": "wyjscie/step/zlozenie.step"
+}

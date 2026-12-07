@@ -1,0 +1,22 @@
+{
+  "wersja": "1.0",
+  "plik_wejsciowy": "c:\\Dev\\druk3d\\projekty\\wzorzec-korbka\\wyjscie\\step\\korbka.step",
+  "material": "PETG",
+  "os_druku": "Z",
+  "solver": "scikit-fem",
+  "ccx_dostepny": false,
+  "komunikat": "Brak CalculiX (ccx) na PATH — uzyto wbudowanego solvera scikit-fem.",
+  "siatka": {
+    "wezly": 2254,
+    "elementy": 7761,
+    "rozmiar_mm": 2.5
+  },
+  "max_von_mises_MPa": 21.9214,
+  "p99_von_mises_MPa": 16.1005,
+  "max_sigma_zz_MPa": 10.3214,
+  "max_ugiecie_mm": 1.60897,
+  "SF_XY": 2.19,
+  "SF_Z": 2.907,
+  "zaliczony": true,
+  "mapa_png": "c:\\Dev\\druk3d\\projekty\\wzorzec-korbka\\wyjscie\\raporty\\fea_korbka.png"
+}

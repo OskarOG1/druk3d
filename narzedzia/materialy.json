@@ -1,0 +1,191 @@
+{
+  "PLA": {
+    "nazwa": "PLA",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.24,
+    "cena_zl_kg": 55.0,
+    "E_xy_MPa": 3200.0,
+    "E_z_MPa": 2400.0,
+    "nu": 0.36,
+    "sigma_xy_MPa": 55.0,
+    "sigma_z_MPa": 22.0,
+    "tau_z_MPa": 15.0,
+    "wydluzenie_zer_pct": 3.0,
+    "kruchy": true,
+    "pelzanie_1_5": 4,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.35,
+      "tworzywo_stal": 0.28
+    },
+    "hdt_C": 52.0,
+    "korekta_luzu_mm": 0.0
+  },
+  "PLA+": {
+    "nazwa": "PLA+",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.24,
+    "cena_zl_kg": 65.0,
+    "E_xy_MPa": 3000.0,
+    "E_z_MPa": 2350.0,
+    "nu": 0.36,
+    "sigma_xy_MPa": 58.0,
+    "sigma_z_MPa": 28.0,
+    "tau_z_MPa": 19.0,
+    "wydluzenie_zer_pct": 6.0,
+    "kruchy": true,
+    "pelzanie_1_5": 4,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.34,
+      "tworzywo_stal": 0.27
+    },
+    "hdt_C": 55.0,
+    "korekta_luzu_mm": 0.0
+  },
+  "PETG": {
+    "nazwa": "PETG",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.27,
+    "cena_zl_kg": 65.0,
+    "E_xy_MPa": 2100.0,
+    "E_z_MPa": 1700.0,
+    "nu": 0.38,
+    "sigma_xy_MPa": 48.0,
+    "sigma_z_MPa": 30.0,
+    "tau_z_MPa": 21.0,
+    "wydluzenie_zer_pct": 15.0,
+    "kruchy": false,
+    "pelzanie_1_5": 2,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.30,
+      "tworzywo_stal": 0.25
+    },
+    "hdt_C": 70.0,
+    "korekta_luzu_mm": 0.05
+  },
+  "PETG-CF": {
+    "nazwa": "PETG-CF",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.30,
+    "cena_zl_kg": 120.0,
+    "E_xy_MPa": 4200.0,
+    "E_z_MPa": 2000.0,
+    "nu": 0.35,
+    "sigma_xy_MPa": 56.0,
+    "sigma_z_MPa": 26.0,
+    "tau_z_MPa": 18.0,
+    "wydluzenie_zer_pct": 4.0,
+    "kruchy": true,
+    "pelzanie_1_5": 2,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.28,
+      "tworzywo_stal": 0.24
+    },
+    "hdt_C": 78.0,
+    "korekta_luzu_mm": 0.02
+  },
+  "ASA": {
+    "nazwa": "ASA",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.07,
+    "cena_zl_kg": 90.0,
+    "E_xy_MPa": 2050.0,
+    "E_z_MPa": 1650.0,
+    "nu": 0.37,
+    "sigma_xy_MPa": 46.0,
+    "sigma_z_MPa": 28.0,
+    "tau_z_MPa": 20.0,
+    "wydluzenie_zer_pct": 10.0,
+    "kruchy": false,
+    "pelzanie_1_5": 2,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.29,
+      "tworzywo_stal": 0.24
+    },
+    "hdt_C": 95.0,
+    "korekta_luzu_mm": 0.05
+  },
+  "PA12": {
+    "nazwa": "PA12",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.02,
+    "cena_zl_kg": 180.0,
+    "E_xy_MPa": 1750.0,
+    "E_z_MPa": 1450.0,
+    "nu": 0.40,
+    "sigma_xy_MPa": 52.0,
+    "sigma_z_MPa": 36.0,
+    "tau_z_MPa": 25.0,
+    "wydluzenie_zer_pct": 25.0,
+    "kruchy": false,
+    "pelzanie_1_5": 2,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.22,
+      "tworzywo_stal": 0.18
+    },
+    "hdt_C": 115.0,
+    "korekta_luzu_mm": 0.08
+  },
+  "PA12-CF": {
+    "nazwa": "PA12-CF",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.15,
+    "cena_zl_kg": 260.0,
+    "E_xy_MPa": 5500.0,
+    "E_z_MPa": 2600.0,
+    "nu": 0.35,
+    "sigma_xy_MPa": 72.0,
+    "sigma_z_MPa": 34.0,
+    "tau_z_MPa": 24.0,
+    "wydluzenie_zer_pct": 5.0,
+    "kruchy": true,
+    "pelzanie_1_5": 1,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.23,
+      "tworzywo_stal": 0.19
+    },
+    "hdt_C": 150.0,
+    "korekta_luzu_mm": 0.03
+  },
+  "TPU-95A": {
+    "nazwa": "TPU-95A",
+    "typ": "polimer_fdm",
+    "gestosc_g_cm3": 1.21,
+    "cena_zl_kg": 130.0,
+    "E_xy_MPa": 45.0,
+    "E_z_MPa": 38.0,
+    "nu": 0.48,
+    "sigma_xy_MPa": 26.0,
+    "sigma_z_MPa": 18.0,
+    "tau_z_MPa": 12.0,
+    "wydluzenie_zer_pct": 400.0,
+    "kruchy": false,
+    "pelzanie_1_5": 4,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.65,
+      "tworzywo_stal": 0.55
+    },
+    "hdt_C": 55.0,
+    "korekta_luzu_mm": 0.10
+  },
+  "STAL_KOLKI": {
+    "nazwa": "Stal na kolki (ISO 8734)",
+    "typ": "metal",
+    "gestosc_g_cm3": 7.85,
+    "cena_zl_kg": 40.0,
+    "E_xy_MPa": 210000.0,
+    "E_z_MPa": 210000.0,
+    "nu": 0.30,
+    "sigma_xy_MPa": 500.0,
+    "sigma_z_MPa": 500.0,
+    "tau_z_MPa": 290.0,
+    "wydluzenie_zer_pct": 12.0,
+    "kruchy": false,
+    "pelzanie_1_5": 1,
+    "tarcie": {
+      "tworzywo_tworzywo": 0.25,
+      "tworzywo_stal": 0.15
+    },
+    "hdt_C": 500.0,
+    "korekta_luzu_mm": 0.0
+  }
+}
