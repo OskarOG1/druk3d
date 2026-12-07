@@ -1,0 +1,178 @@
+{
+  "projekt": "wzorzec-korbka",
+  "warianty": [
+    {
+      "nazwa": "PLA pionowo (Z)",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "Z",
+      "sigma_MPa": 18.816347224327444,
+      "sigma_dop_MPa": 22.0,
+      "E_MPa": 2400.0,
+      "SF": 1.1691961111111113,
+      "ugiecie_mm": 1.0584195313684188,
+      "ostrzezenia": [
+        "pulapka_osi_Z: zginanie wzdluz osi druku Z wykorzystuje obnizona wytrzymalosc miedzywarstwowa (22.0 MPa)."
+      ]
+    },
+    {
+      "nazwa": "PLA poziomo (XY)",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "XY",
+      "sigma_MPa": 18.816347224327444,
+      "sigma_dop_MPa": 55.0,
+      "E_MPa": 3200.0,
+      "SF": 2.922990277777778,
+      "ugiecie_mm": 0.7938146485263141,
+      "ostrzezenia": []
+    },
+    {
+      "nazwa": "PETG poziomo (XY)",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sigma_MPa": 18.816347224327444,
+      "sigma_dop_MPa": 48.0,
+      "E_MPa": 2100.0,
+      "SF": 2.5509733333333338,
+      "ugiecie_mm": 1.2096223215639073,
+      "ostrzezenia": []
+    },
+    {
+      "nazwa": "PETG poziomo + kolek O4",
+      "typ": "zginanie_kompozyt",
+      "orientacja": "XY",
+      "EI_eq_Nmm2": 3643383.540184423,
+      "sigma_zew_MPa": 5.18748569606902,
+      "sigma_wew_MPa": 207.49942784276078,
+      "SF_zew": 9.253037562373137,
+      "SF_wew": 2.409645198534671,
+      "SF": 2.409645198534671,
+      "ugiecie_mm": 0.3334812233187227,
+      "ostrzezenia": []
+    },
+    {
+      "nazwa": "Lacznik walu skrecanie (Z)",
+      "typ": "skrecanie",
+      "orientacja": "Z",
+      "tau_MPa": 9.167324722093172,
+      "tau_dop_MPa": 21.0,
+      "G_MPa": 615.9420289855072,
+      "kat_deg": 3.411028903918085,
+      "SF": 2.2907446432425576,
+      "ostrzezenia": [
+        "skrecanie_Z: scinanie miedzywarstwowe ograniczone przez tau_z_MPa."
+      ]
+    }
+  ],
+  "rekomendacja": {
+    "material_rekomendowany": "PA12",
+    "orientacja_rekomendowana": "XY",
+    "min_obrysy": 4,
+    "min_wypelnienie_pct": 40,
+    "wymaga_wkladki_stalowej": true,
+    "wymaga_fea": true,
+    "kandydaci": [
+      {
+        "material": "PLA",
+        "SF_XY": 2.922990277777778,
+        "SF_Z": 1.1691961111111113,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 2.922990277777778,
+        "ok_termicznie": true,
+        "uwagi": [
+          "Material kruchy przy wcisku (ryzyko pekniecia).",
+          "SF_Z=1.17 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "PLA+",
+        "SF_XY": 3.0824261111111113,
+        "SF_Z": 1.488067777777778,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 3.0824261111111113,
+        "ok_termicznie": true,
+        "uwagi": [
+          "Material kruchy przy wcisku (ryzyko pekniecia).",
+          "SF_Z=1.49 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "PETG",
+        "SF_XY": 2.5509733333333338,
+        "SF_Z": 1.5943583333333335,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 2.5509733333333338,
+        "ok_termicznie": true,
+        "uwagi": [
+          "SF_Z=1.59 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "PETG-CF",
+        "SF_XY": 2.976135555555556,
+        "SF_Z": 1.3817772222222224,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 2.976135555555556,
+        "ok_termicznie": true,
+        "uwagi": [
+          "Material kruchy przy wcisku (ryzyko pekniecia).",
+          "SF_Z=1.38 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "ASA",
+        "SF_XY": 2.444682777777778,
+        "SF_Z": 1.488067777777778,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 2.444682777777778,
+        "ok_termicznie": true,
+        "uwagi": [
+          "SF_Z=1.49 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "PA12",
+        "SF_XY": 2.763554444444445,
+        "SF_Z": 1.9132300000000002,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 2.763554444444445,
+        "ok_termicznie": true,
+        "uwagi": [
+          "SF_Z=1.91 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      },
+      {
+        "material": "PA12-CF",
+        "SF_XY": 3.8264600000000004,
+        "SF_Z": 1.8069394444444447,
+        "najlepsza_orientacja": "XY",
+        "najlepszy_SF": 3.8264600000000004,
+        "ok_termicznie": true,
+        "uwagi": [
+          "Material kruchy przy wcisku (ryzyko pekniecia).",
+          "SF_Z=1.81 < 2.0 (slabe warstwy w osi Z)."
+        ]
+      }
+    ]
+  },
+  "bilans": {
+    "material": "PETG",
+    "moment_calkowity_Nmm": 1860.0,
+    "szczegoly": [
+      {
+        "typ": "opory",
+        "moment_Nmm": 1800.0
+      },
+      {
+        "typ": "tarcie",
+        "moment_Nmm": 60.0
+      }
+    ],
+    "temperatura_C": 25.0,
+    "hdt_C": 70.0,
+    "ok_termicznie": true,
+    "ryzyko_pelzania": "niskie"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "wersja": "2.0",
+  "projekt": "wzorzec-korbka",
+  "globalne": {
+    "stol_mm": [350.0, 320.0, 325.0],
+    "uklad_wspolrzednych": {
+      "os_walu": "X",
+      "os_pionowa": "Z",
+      "wal_z_mm": 46.0,
+      "stol_z_mm": 0.0
+    },
+    "tolerancje_bazowe_mm": {
+      "fdm_xy": 0.2,
+      "fdm_z": 0.15,
+      "wcisk_kolka": 0.0,
+      "luz_obrotowy": 0.3,
+      "luz_szesciokat": 0.2
+    }
+  },
+  "moduly": [
+    {"nazwa": "silnik_wyjscie", "wersja": "v0.1"},
+    {"nazwa": "lacznik_walu", "wersja": "v0.1"},
+    {"nazwa": "podpora_lozyskowa", "wersja": "v0.1"},
+    {"nazwa": "korbka", "wersja": "v0.1"},
+    {"nazwa": "kolek_stalowy", "wersja": "v0.1"}
+  ],
+  "porty": [
+    {
+      "id": "silnik_hex_out",
+      "para_z": "lacznik_hex_in",
+      "typ": "wal_szesciokat",
+      "rola": "dawca",
+      "modul": "silnik_wyjscie",
+      "pozycja": [0.0, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 8.0,
+      "pasowanie": "szesciokat",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "lacznik_hex_in",
+      "para_z": "silnik_hex_out",
+      "typ": "wal_szesciokat",
+      "rola": "biorca",
+      "modul": "lacznik_walu",
+      "pozycja": [0.0, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 8.0,
+      "pasowanie": "szesciokat",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "lacznik_czop_out",
+      "para_z": "podpora_lozysko_in",
+      "typ": "styk_osiowy",
+      "rola": "dawca",
+      "modul": "lacznik_walu",
+      "pozycja": [27.0, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 10.0,
+      "pasowanie": "obrot",
+      "luz_nominalny": 0.3,
+      "luz_osiowy": 2.0
+    },
+    {
+      "id": "podpora_lozysko_in",
+      "para_z": "lacznik_czop_out",
+      "typ": "styk_osiowy",
+      "rola": "biorca",
+      "modul": "podpora_lozyskowa",
+      "pozycja": [27.0, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 10.0,
+      "pasowanie": "obrot",
+      "luz_nominalny": 0.3,
+      "luz_osiowy": 2.0
+    },
+    {
+      "id": "lacznik_korbka_hex_out",
+      "para_z": "korbka_hex_in",
+      "typ": "wal_szesciokat",
+      "rola": "dawca",
+      "modul": "lacznik_walu",
+      "pozycja": [38.5, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 8.0,
+      "pasowanie": "szesciokat",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "korbka_hex_in",
+      "para_z": "lacznik_korbka_hex_out",
+      "typ": "wal_szesciokat",
+      "rola": "biorca",
+      "modul": "korbka",
+      "pozycja": [38.5, 0.0, 46.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 8.0,
+      "pasowanie": "szesciokat",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "korbka_retencja_out",
+      "para_z": "lacznik_retencja_in",
+      "typ": "kolki_ustalajace",
+      "rola": "dawca",
+      "modul": "korbka",
+      "pozycja": [43.5, 0.0, 46.0],
+      "os": [0.0, 1.0, 0.0],
+      "srednica": 3.0,
+      "pasowanie": "luz",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "lacznik_retencja_in",
+      "para_z": "korbka_retencja_out",
+      "typ": "kolki_ustalajace",
+      "rola": "biorca",
+      "modul": "lacznik_walu",
+      "pozycja": [43.5, 0.0, 46.0],
+      "os": [0.0, 1.0, 0.0],
+      "srednica": 3.0,
+      "pasowanie": "luz",
+      "luz_nominalny": 0.2,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "korbka_kolek_gniazdo",
+      "para_z": "kolek_stalowy_pin",
+      "typ": "kolki_ustalajace",
+      "rola": "biorca",
+      "modul": "korbka",
+      "pozycja": [38.5, 44.955, 44.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 4.0,
+      "pasowanie": "wcisk",
+      "luz_nominalny": 0.0,
+      "luz_osiowy": 0.5
+    },
+    {
+      "id": "kolek_stalowy_pin",
+      "para_z": "korbka_kolek_gniazdo",
+      "typ": "kolki_ustalajace",
+      "rola": "dawca",
+      "modul": "kolek_stalowy",
+      "pozycja": [38.5, 44.955, 44.0],
+      "os": [1.0, 0.0, 0.0],
+      "srednica": 4.0,
+      "pasowanie": "wcisk",
+      "luz_nominalny": 0.0,
+      "luz_osiowy": 0.5
+    }
+  ]
+}

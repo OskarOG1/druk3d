@@ -1,3 +1,6 @@
 .narzedzia/
+.narzedzia/tmp/
 __pycache__/
 *.gcode
+.pytest_cache/
+*.egg-info/

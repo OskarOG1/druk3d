@@ -1,0 +1,110 @@
+{
+  "wersja": "1.0",
+  "projekt": "wzorzec-korbka",
+  "warianty": [
+    {
+      "nazwa": "PLA pionowo (Z)",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "Z",
+      "sila_N": 40.0,
+      "L_mm": 45.0,
+      "moment_Nmm": 1800.0,
+      "d_zew_mm": 10.0,
+      "d_wew_mm": 4.0,
+      "W_mm3": 95.6615,
+      "I_mm4": 478.3075
+    },
+    {
+      "nazwa": "PLA poziomo (XY)",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "L_mm": 45.0,
+      "moment_Nmm": 1800.0,
+      "d_zew_mm": 10.0,
+      "d_wew_mm": 4.0,
+      "W_mm3": 95.6615,
+      "I_mm4": 478.3075
+    },
+    {
+      "nazwa": "PETG poziomo (XY)",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "L_mm": 45.0,
+      "moment_Nmm": 1800.0,
+      "d_zew_mm": 10.0,
+      "d_wew_mm": 4.0,
+      "W_mm3": 95.6615,
+      "I_mm4": 478.3075
+    },
+    {
+      "nazwa": "PETG poziomo + kolek O4",
+      "typ": "zginanie_kompozyt",
+      "mat_zew": "PETG",
+      "mat_wew": "STAL_KOLKI",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "L_mm": 45.0,
+      "moment_Nmm": 1800.0,
+      "d_zew_mm": 10.0,
+      "d_wew_mm": 4.0
+    },
+    {
+      "nazwa": "Lacznik walu skrecanie (Z)",
+      "typ": "skrecanie",
+      "material": "PETG",
+      "orientacja": "Z",
+      "moment_Nmm": 1800.0,
+      "L_mm": 20.0,
+      "d_mm": 10.0,
+      "d_wew_mm": 0.0
+    }
+  ],
+  "zadanie": {
+    "moment_Nmm": 1800.0,
+    "sila_N": 40.0,
+    "W_mm3": 95.6615,
+    "I_mm4": 478.3075,
+    "L_mm": 45.0,
+    "d_mm": 10.0,
+    "wcisk": 0.1,
+    "temp_C": 25.0,
+    "stale_obciazenie": false,
+    "orientacje": ["Z", "XY"],
+    "krytyczny_geometrycznie": true
+  },
+  "bilans_momentu": {
+    "material": "PETG",
+    "temperatura_C": 25.0,
+    "stale_obciazenie": false,
+    "skladniki": [
+      {"typ": "opory", "sila_N": 40.0, "promien_mm": 45.0},
+      {"typ": "tarcie", "sila_N": 40.0, "promien_mm": 5.0, "mu": 0.30}
+    ]
+  },
+  "kinematyka": {
+    "ramie_mm": 45.0,
+    "sila_N": 40.0,
+    "moment_nominalny_Nmm": 1800.0,
+    "moment_tarcia_lozyska_Nmm": 60.0
+  },
+  "fea": {
+    "korbka": {
+      "geometria": "wyjscie/step/korbka.step",
+      "material": "PETG",
+      "os_druku": "Z",
+      "rozmiar_siatki_mm": 2.5,
+      "warunki_brzegowe": {
+        "utwierdzenie": [-0.5, -10.5, -0.5, 15.5, 10.5, 17.0],
+        "obciazenie": {
+          "sila_N": [0.0, 0.0, -40.0],
+          "obszar": {"os": "X", "min": 50.0, "max": 60.5}
+        }
+      }
+    }
+  }
+}

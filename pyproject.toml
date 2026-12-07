@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "druk3d"
+version = "2.0.0"
+description = "System projektowania i weryfikacji inzynierskiej czesci 3D (druk3d v2)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "Pillow",
+    "trimesh",
+    "build123d",
+    "gmsh",
+    "scikit-fem",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: szybkie testy jednostkowe (< 2 s)",
+    "geom: testy geometrii STL/STEP (szczelnosc, wymiary, stol, nawisy)",
+    "integration: testy integracji zlozen, kontraktow, 3MF i wizualizacji",
+    "fea: testy 3D FEA (gmsh + scikit-fem)",
+]
