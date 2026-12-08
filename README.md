@@ -1,10 +1,10 @@
 # druk3d
 
-Proces dla produktów z druku 3D (Hexasphere). Ma 5 kroków, a każdy kończy się zatwierdzeniem przez człowieka.
+Proces dla produktów z druku 3D (Hexasphere). Proces v2 ma 7 etapów (opis, architektura, materiał i fizyka, model, połączenia, weryfikacja, ocena i wydanie), zasady w `AGENTS.md`. Starsze projekty używają 5 kroków v1 (poniżej). Od 6.12.2026 jedyną bramką jest weryfikacja przez Og przed drukiem (wydanie); kroki pośrednie nie mają zatwierdzeń.
 
 ```
 1 opis  ->  2 model 3D  ->  3 połączenia  ->  4 ocena  ->  5 wydanie
-   ^ Og       ^ Og              ^ Og              ^ Og        ^ Og
+                                                              ^ Og
 ```
 
 | Krok | Skill | Wynik |
@@ -15,9 +15,9 @@ Proces dla produktów z druku 3D (Hexasphere). Ma 5 kroków, a każdy kończy si
 | 4 | `druk3d-ocena` | `4_ocena.md`: szczelność, stół, nawisy, kolizje, czas, gramy, koszt |
 | 5 | `druk3d-wydanie` | `wydania/vX.Y/`: STL, 3MF, instrukcja, ZIP, tag git |
 
-## Jak działają bramki
+## Jak działają bramki (v1; v2 analogicznie, bramka `ocena_wydanie`)
 - Stan każdego projektu jest w `projekty/<projekt>/status.md`. Pokazuje go `python3 narzedzia/status.py pokaz <projekt>`.
-- Krok nie wystartuje, jeśli poprzednie nie są zatwierdzone (`status.py sprawdz`).
+- Kroki 1-4 kończą się stanem `gotowy`, bez zatwierdzeń. Zatwierdza tylko wydanie.
 - Zatwierdzenie zapisuje się dopiero po Twoim „zatwierdzam” w rozmowie, z datą i podpisem. Historia zostaje w pliku i w git.
 - Zmiana albo odrzucenie wcześniejszego kroku cofa zatwierdzenia późniejszych.
 
@@ -36,6 +36,10 @@ Potem w Claude Code napisz np. „kontynuuj silnik”. Claude sprawdzi status i 
 - `narzedzia/ocena.py`: kontrola STL i koszt/czas.
 
 ## Projekty
-| Projekt | Stan |
+| Projekt | Stan (8.12.2026) |
 |---|---|
-| `silnik` | v0.1-test (moduł tłokowy, 1 cylinder) wydane 5.12.2026; czeka na wydruk próbek |
+| `silnik` | v0.1-test (1 cylinder) zatwierdzone |
+| `silnik-v02`..`silnik-v16`, `silnik-skrzynia`, `silnik-wydech` | wydania zatwierdzone przez Og (silnik v0.2-v1.6, skrzynia v0.2, wydech v1.4) |
+| `silnik-v17`..`silnik-v113` | wydania v1.7-v1.13 zatwierdzone przez Og 8.12 |
+| `wzorzec-korbka` | v2, zatwierdzone 8.12 |
+| zespół V8 + skrzynia + wydech | `LISTA_CZESCI.md`: 98 poz. / 214 szt., ok. 2,79 kg, luzy do kalibracji (brak wydruków) |
