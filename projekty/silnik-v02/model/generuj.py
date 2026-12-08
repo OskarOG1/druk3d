@@ -11,6 +11,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_REPO_ROOT = HERE.parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from narzedzia.kontrakt import zaladuj_luzy  # noqa: E402
+
+_LUZY = zaladuj_luzy()
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location("generuj_v01", HERE.parents[1] / "silnik" / "model" / "generuj.py")
 g1 = importlib.util.module_from_spec(_spec)
@@ -62,7 +68,7 @@ X_FLY0 = -(X_WO + 1.0 + 1.0)   # -20.5 : poczatek zebnika od strony bloku (porow
 GH = 8.0              # grubosc kol zebatych
 M = 1.5               # modul
 Z1, Z2 = 16, 32
-BACKLASH = 0.3        # [zalozenie] luz miedzyzebny (przesuniecie osi)
+BACKLASH = _LUZY["BACKLASH"]  # [zalozenie] luz miedzyzebny (przesuniecie osi)
 YC = M * (Z1 + Z2) / 2 + BACKLASH   # 36,3 : os wałka rozrzadu (y)
 FLY_R, FLY_T = 30.0, 10.0           # kolo zamachowe
 C1 = 30.0             # faza zebnika wzgledem szesciokata (z geometrii, patrz docstring)

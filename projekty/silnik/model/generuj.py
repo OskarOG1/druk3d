@@ -9,19 +9,26 @@ import subprocess
 import sys
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from narzedzia.kontrakt import zaladuj_luzy  # noqa: E402
+
+_LUZY = zaladuj_luzy()
+
 # ---------------- PARAMETRY ----------------
-AX_Z = 46.0        # wysokosc osi walu nad stolem
-R = 15.0           # promien wykorbienia (skok 30)
-L = 57.0           # dlugosc korbowodu (osie), 1,9 x skok
-BORE = 30.0        # srednica cylindra
-CLR_P = 0.3        # luz srednicowy tloka w cylindrze (test 0,2/0,3/0,4)
-PIN = 4.0          # stalowe kolki 4 mm (ISO 8734 / DIN 6325)
-CLR_PIN = 0.3      # luz otworu, w ktorym kolek sie obraca (test 0,2/0,3/0,4)
-PRESS = 0.0        # naddatek otworu na wcisk kolka (test -0,1/0,0)
-J = 10.0           # srednica czopa glownego walu
-CLR_J = 0.3        # luz czopa w lozysku
-HEX = 8.0          # szesciokat na koncu walu (rozstaw)
-CLR_HEX = 0.2      # luz szesciokata w korbce
+AX_Z = 46.0                  # wysokosc osi walu nad stolem
+R = 15.0                     # promien wykorbienia (skok 30)
+L = 57.0                     # dlugosc korbowodu (osie), 1,9 x skok
+BORE = 30.0                  # srednica cylindra
+CLR_P = _LUZY["CLR_P"]       # luz srednicowy tloka w cylindrze (test 0,2/0,3/0,4)
+PIN = 4.0                    # stalowe kolki 4 mm (ISO 8734 / DIN 6325)
+CLR_PIN = _LUZY["CLR_PIN"]   # luz otworu, w ktorym kolek sie obraca (test 0,2/0,3/0,4)
+PRESS = _LUZY["PRESS"]       # naddatek otworu na wcisk kolka (test -0,1/0,0)
+J = 10.0                     # srednica czopa glownego walu
+CLR_J = _LUZY["CLR_J"]       # luz czopa w lozysku
+HEX = 8.0                    # szesciokat na koncu walu (rozstaw)
+CLR_HEX = _LUZY["CLR_HEX"]   # luz szesciokata w korbce
 T_W = 6.5          # grubosc ramienia walu
 T_R = 6.0          # grubosc korbowodu
 GAP = 0.5          # luz osiowy

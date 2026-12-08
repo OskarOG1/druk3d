@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import unicodedata
 from pathlib import Path
@@ -17,6 +18,66 @@ ROOT = Path(__file__).resolve().parent.parent
 DOZWOLONE_TYPY_PORTOW = {"wal_szesciokat", "kolki_ustalajace", "flansza", "styk_osiowy"}
 DOZWOLONE_PASOWANIA = {"wcisk", "luz", "obrot", "szesciokat"}
 DOZWOLONE_ROLE = {"dawca", "biorca"}
+
+DOMYSLNE_LUZY: dict[str, float] = {
+    "CLR_P": 0.3,
+    "CLR_PIN": 0.3,
+    "PRESS": 0.0,
+    "CLR_J": 0.3,
+    "CLR_HEX": 0.2,
+    "CLR_HEX_SKRZYNIA": 0.4,
+    "BACKLASH": 0.3,
+}
+
+
+def zaladuj_luzy(sciezka: str | Path | None = None) -> dict[str, float]:
+    """Laczy generatory z jednym zrodlem parametrow luzow (interfejsy.json).
+
+    Kolejnosc wyboru pliku:
+      1. jawny argument `sciezka`,
+      2. zmienna srodowiskowa `DRUK3D_INTERFEJSY`,
+      3. `ROOT / "interfejsy.json"`.
+
+    Gdy pliku lub wpisu brakuje, zwraca bezpieczne wartosci domyslne.
+    """
+    wynik = dict(DOMYSLNE_LUZY)
+    if sciezka is not None:
+        p = Path(sciezka)
+    else:
+        env_path = os.environ.get("DRUK3D_INTERFEJSY", "").strip()
+        p = Path(env_path) if env_path else (ROOT / "interfejsy.json")
+
+    if not p.is_file():
+        return wynik
+
+    try:
+        dane = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return wynik
+
+    if not isinstance(dane, dict):
+        return wynik
+
+    pl = dane.get("globalne", {}).get("parametry_luzow", {})
+    if not isinstance(pl, dict):
+        return wynik
+
+    for nazwa in ("CLR_P", "CLR_PIN", "PRESS", "CLR_J", "CLR_HEX", "BACKLASH"):
+        wpis = pl.get(nazwa)
+        if isinstance(wpis, dict) and "wartosc_robocza_mm" in wpis:
+            try:
+                wynik[nazwa] = float(wpis["wartosc_robocza_mm"])
+            except (TypeError, ValueError):
+                pass
+
+    clr_hex = pl.get("CLR_HEX")
+    if isinstance(clr_hex, dict) and "wariant_skrzynia_af13_mm" in clr_hex:
+        try:
+            wynik["CLR_HEX_SKRZYNIA"] = float(clr_hex["wariant_skrzynia_af13_mm"])
+        except (TypeError, ValueError):
+            pass
+
+    return wynik
 
 
 def _norm_naglowek(txt: str) -> str:

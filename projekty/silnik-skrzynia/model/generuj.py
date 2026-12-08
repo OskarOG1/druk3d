@@ -14,6 +14,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_REPO_ROOT = HERE.parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from narzedzia.kontrakt import zaladuj_luzy  # noqa: E402
+
+_LUZY = zaladuj_luzy()
 _spec = importlib.util.spec_from_file_location("generuj_v01", HERE.parents[1] / "silnik" / "model" / "generuj.py")
 g1 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(g1)
@@ -25,14 +31,14 @@ PLA5 = 'mat("pla_niebieski", color=(0.18, 0.40, 0.75), roughness=0.5)'
 # ---------------- PARAMETRY ----------------
 M = 1.5                  # modul wszystkich kol
 GW = 8.0                 # szerokosc kol
-BL = 0.3                 # [zalozenie] luz miedzyzebny: przesuniecie osi (jak v0.2)
-ROD = 8.0                # stalowe walki O8
-PRESS = 0.0              # otwor na wcisk
-CLR_J = 0.3              # luz obrotu na walku (otwor 8,3)
-CLR_PIN = 0.3
-PINR = 2.0               # kolki stalowe O4
-HEXAF = 13.0             # sześciokat piast (rozstaw)
-CLR_HEX = 0.4            # luz tulei na piascie
+BL = _LUZY["BACKLASH"]            # [zalozenie] luz miedzyzebny: przesuniecie osi (jak v0.2)
+ROD = 8.0                         # stalowe walki O8
+PRESS = _LUZY["PRESS"]            # otwor na wcisk
+CLR_J = _LUZY["CLR_J"]            # luz obrotu na walku (otwor 8,3)
+CLR_PIN = _LUZY["CLR_PIN"]
+PINR = 2.0                        # kolki stalowe O4
+HEXAF = 13.0                      # sześciokat piast (rozstaw)
+CLR_HEX = _LUZY["CLR_HEX_SKRZYNIA"]  # luz tulei na piascie
 RH = HEXAF / (2 * math.cos(math.pi / 6))
 RHB = (HEXAF + CLR_HEX) / (2 * math.cos(math.pi / 6))
 AZ = 70.0                # os walu glownego nad stolem
