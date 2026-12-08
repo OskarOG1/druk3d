@@ -8,6 +8,7 @@ Laczka podstaw: plytka 3 mm na gornej plaszczyznie podstawy skrzyni i plyty dzwo
 import math
 
 ZAPAS = 4.0
+GAP_TUL = 0.3        # luz miedzy tylem tulei a sciana skrzyni
 BR_T = 3.0           # grubosc laczki
 BR_OV = 5.0           # zakladka na kazda podstawe (mm); podstawa skrzyni wystaje 6 mm przed sciane
 
@@ -19,7 +20,7 @@ def patch(m12):
     f, g1 = m12.f, m12.g1
     m12.TUL_L = 43.0 + ZAPAS
     m12.X_TUL0 = m12.X_TUL1 - m12.TUL_L
-    m12.X_GB0 = m12.X_TUL0 - 8.0
+    m12.X_GB0 = m12.X_TUL0 - 8.0 - GAP_TUL
     m12.X_GB_END = m12.X_GB0 + 14.0
 
     def part_sleeve():

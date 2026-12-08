@@ -21,6 +21,7 @@ def _load(name, path):
 
 
 m13 = _load("gen_v13", ROOT / "projekty" / "silnik-v13" / "model" / "generuj.py")
+m15 = _load("gen_v15", ROOT / "projekty" / "silnik-v15" / "model" / "generuj.py")   # silnik v1.5 (do testu kolizji)
 f, g1, XC, XOFF = m13.f, m13.g1, m13.XC, m13.XOFF
 PLA1, PLA2, PLA3 = g1.PLA1, g1.PLA2, g1.PLA3
 pts = g1.pts
@@ -44,6 +45,12 @@ MUF_R, MUF_TAIL, MUF_CONE, MUF_BODY, MUF_L = 30.0, 12.0, 18.0, 64.0, 124.0
 SPIG_L = 12.0
 POST_T = 14.0
 PINR = 2.0
+BLK_Y = 82.73                     # zewnetrzna sciana bloku V (|y|)
+BAR_Z, BAR_H, BAR_W = 66.0, 8.0, 9.0   # zastrzal do bloku: poziomy, pod kolektorem wydechowym (jego dol z=77)
+FLANK_C = 13.5                    # skosna dolna sciana bloku V: z = |y| + 13,5
+BLK_R, RING_T, RING_W, RING_T0 = 23.0, 3.0, 12.0, 40.0   # opaska: promien cylindra bloku, grubosc, szerokosc, polozenie wzdluz osi (os cylindra: z = |y| + 46)
+PAD_T, PAD_S = 3.0, 12.0          # plytka klejona do sciany bloku (luz 0,3 mm na klej)
+BAR_STUBS = (1, 2)                # zastrzaly przy rurach 2 i 3: tam leza osie cylindrow bloku (sciana bloku plaska tylko na osi, +-6 mm)
 
 
 def sg(side):
@@ -93,6 +100,19 @@ def part_collector(side):
     for x in stub_xs(side):
         out.append(f'  | add(cyl({f(STUB_R)}, {f(STUB_L)}, segs=48, z0={f(GAP)}) | rot({f(ang)}, 0, 0) | move({f(x)}, {f(s * F_Y)}, {f(F_Z)}))')
         out.append(f'  | add({vclip(side, x)})')
+    for i in BAR_STUBS:
+        x = stub_xs(side)[i]
+        # opaska: pol-pierscien pod cylindrem bloku (os cylindra przez (|y|=t, z=46+t)), luz 0,3 mm
+        ri, ro = BLK_R + 0.3, BLK_R + 0.3 + RING_T
+        t = RING_T0
+        cy_, cz_ = t, 46.0 + t
+        out.append(f'  | add((cyl({f(ro)}, {f(RING_W)}, segs=96) | cut(cyl({f(ri)}, {f(RING_W + 2)}, segs=96)) | cut(box(200, 200, 100, at=(0, {f(-100.0 * s)}, 0)))) | rot({f(-45.0 * s)}, 0, 0) | move({f(x)}, {f(s * cy_)}, {f(cz_)}))')
+        # ramie: od dolu opaski poziomo do rury zbiorczej (wysokosc osi rury)
+        yb = cy_ + (ri + RING_T / 2) * DIR
+        zb = cz_ - (ri + RING_T / 2) * DIR
+        zfoot = C_Z - COL_R + 3.5                       # plaszczyzna stopy w druku (rura lezy na stopie)
+        zt = zb + BAR_H / 2
+        out.append(f'  | add(box({f(BAR_W)}, {f(C_Y - yb + 6.0)}, {f(zt - zfoot)}, at=({f(x)}, {f(s * (yb + C_Y + 6.0) / 2)}, {f((zt + zfoot) / 2)})))   # zebro od stopy: bez nawisu pod ramieniem')
     # gniazdo okragle O18 na czop tlumika (14 mm), dalej pelna bryla (wizualnie; kanal wymagalby mostkowania stropu)
     out.append(f'  | cut(cyl({f(COL_RI)}, 15.0, segs=48, axis=x, at=({f(xlo + 6.5)}, {f(cy)}, {f(C_Z)})))')
     out.append(f'  | cut(cyl({f(PINR)}, 30, segs=32, at=({f(xlo + 6.5)}, {f(cy)}, {f(C_Z)})))   # kolek 4x28 przez czop tlumika')
@@ -182,13 +202,14 @@ def scene():
 
 
 def print_parts():
-    flip = '\n  | rot(180, 0, 0) | align_z0(0)\n  | cut(box(600, 600, 3.5, at=(0, 0, 1.75))) | align_z0(0)   # plaska stopa 17 mm: rura lezy bez nawisu'
+    # kolektor drukowany w pozycji montazowej: rura zbiorcza na plaskiej stopie (3,5 mm sciete od dolu), rury 45 st. w gore
+    flip = f'\n  | cut(box(600, 600, 20, at=(0, 0, {f(C_Z - COL_R - 10 + 3.5)}))) | align_z0(0)   # plaska stopa: rura lezy bez nawisu'
     p = {"kolektor_zbiorczy_L": part_collector("L") + flip,
          "kolektor_zbiorczy_P": part_collector("P") + flip,
          "tlumik": part_muffler("tlumik"),
-         "podpora_rury": part_post("podpora_rury", 0.0, 0.0, C_Z, COL_R, "x") + '\n  | align_z0(0)',
-         "podpora_stozek": part_post_cone("podpora_stozek", 0.0, 0.0, C_Z, -CONE_Z[0]) + '\n  | align_z0(0)',
-         "podpora_tlumika": part_post("podpora_tlumika", 0.0, 0.0, C_Z, MUF_R, "x") + '\n  | align_z0(0)'}
+         "podpora_rury": part_post("podpora_rury", 0.0, 0.0, C_Z, COL_R, "x") + '\n  | rot(0, 90, 0) | align_z0(0)',
+         "podpora_stozek": part_post_cone("podpora_stozek", 0.0, 0.0, C_Z, -CONE_Z[0]) + '\n  | rot(0, -90, 0) | align_z0(0)',
+         "podpora_tlumika": part_post("podpora_tlumika", 0.0, 0.0, C_Z, MUF_R, "x") + '\n  | rot(0, 90, 0) | align_z0(0)'}
     return {k: 'units("mm")\n' + v for k, v in p.items()}
 
 

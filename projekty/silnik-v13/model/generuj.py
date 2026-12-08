@@ -23,7 +23,7 @@ DARK = 'mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)'
 PL_X = (XC[0] - 5.0, XC[-1] + 5.0)    # -95 .. 95
 PL_Y, PL_Z = 26.0, (138.0, 156.0)
 RUN_Y = (25.5, 34.0)                  # kanaly od kolektora do glowic (|y|)
-RUN_Z = (140.0, 152.0)
+RUN_Z = (138.0, 152.0)                # spod kanalow licowany z dnem kolektora (PL_Z[0]=138) -> 0 nawisow w druku
 CARB_Z0, CARB_BASE, CARB_H, CARB_R = PL_Z[1], 4.0, 26.0, 23.0
 FILT_R, FILT_H = 50.0, 30.0
 # kolektor wydechowy (uklad pionowego banku, jak glowica; przez place())
@@ -86,6 +86,7 @@ def part_exhaust(side, placed=True):
 def part_distributor():
     return "\n".join([
         f'aparat_zaplonowy = cyl({f(DIST_R)}, 24, segs=64, z0={f(PL_Z[1])})',
+        f'  | add(cone({f(DIST_R)}, {f(DIST_R + 3)}, 3.04, segs=64) | align_z0({f(PL_Z[1] + 20.98)}))',
         f'  | add(cyl({f(DIST_R + 3)}, 14, segs=64, z0={f(PL_Z[1] + 23.99)}))',
         f'  | {DARK}'])
 

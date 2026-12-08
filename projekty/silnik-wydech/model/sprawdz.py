@@ -1,5 +1,5 @@
-"""Kolizje ukladu wydechowego z calym zespolem (silnik v1.3 + skrzynia 4 bieg + podest/dzwon): czesci wydechu kontra wszystkie inne,
-pary dobrane po bbox (margines 3 mm). Katy korby co KROK st. (0-720), sprzeglo zalaczone. Uzycie: python3 sprawdz.py [forma.mjs] [krok]
+"""Kolizje ukladu wydechowego z calym zespolem (silnik v1.5 + skrzynia 4 bieg + podest/dzwon): czesci wydechu kontra wszystkie inne,
+pary dobrane po bbox (margines 3 mm). Katy korby co KROK st. (0-720), sprzeglo zalaczone. Uzycie: python3 sprawdz.py [forma.mjs] [krok, domyslnie 90 = 8 katow]
 """
 import re
 import subprocess
@@ -13,13 +13,13 @@ sys.path.insert(0, str(g.ROOT / "projekty" / "silnik-skrzynia" / "model"))
 import zespol as z
 
 F = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isdigit() else str(g.ROOT / ".narzedzia/forma/package/bin/forma.mjs")
-KROK = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 180
+KROK = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 90
 MARG = 3.0
 NOWE = ("kolek_tlumika_", "kolektor_zbiorczy_", "tlumik_", "podpora_rury_", "podpora_tlumika_", "podpora_stozek_")
 
 
 def scena(theta):
-    return g.m13.assembly(theta, 1) + "\n" + z.gearbox_scene(5, (theta + z.en.PSI[0]) % 360) + "\n" + "\n".join(g.scene())
+    return g.m15.assembly(theta, 1) + "\n" + z.gearbox_scene(5, (theta + z.en.PSI[0]) % 360) + "\n" + "\n".join(g.scene())
 
 
 def forma(sc):

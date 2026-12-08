@@ -29,13 +29,13 @@ XB = XA - DISC_T                     # poczatek tarczy B (jej tyl): -158,25
 STUB_L, HUB_L = 40.0, 14.0
 X_STUB0 = XB - HUB_L - STUB_L        # koniec trzpienia szesciokatnego (zalaczone): -208,25
 TUL_L, TUL_PRESS, TUL_HEX = 43.0, 13.0, 29.0
-X_TUL1 = XB - HUB_L - 24.0           # otwor tulei (strona silnika): -192,25
-X_TUL0 = X_TUL1 - TUL_L              # tyl tulei (strona sciany skrzyni): -235,25
-X_GB0 = X_TUL0 - 8.0                 # x_skrzyni = X_GB0 - x_model  (skrzynia obrocona o 180 st.)
+X_TUL1 = XB - HUB_L - 24.0           # otwor tulei (strona silnika): -196.25
+X_TUL0 = X_TUL1 - TUL_L              # tyl tulei (strona sciany skrzyni): -239.25 (bazowe v1.2; mocowanie.patch -> -243.25)
+X_GB0 = X_TUL0 - 8.0                 # x_skrzyni = X_GB0 - x_model  (bazowe -247.25; mocowanie.patch -> -251.55)
 BELL_X = (-146.0, -205.0)
 BELL_RI, BELL_RO = 36.0, 39.0
 PLATE_Z = (TABLE_Z, TABLE_Z + 8.0)
-X_GB_END = X_GB0 - (-14.0)           # skrajny x podstawy skrzyni od strony silnika: -229,25
+X_GB_END = X_GB0 - (-14.0)           # skrajny x podstawy skrzyni od strony silnika: -233.25 (bazowe; mocowanie.patch -> -237.55)
 X_PIV, Z_PIV = XB - 13.0, AX_Z + 90.0  # os obrotu widelek (nad piasta), x srodka rowka -163,25
 
 
@@ -49,21 +49,44 @@ def dogs(phase, z0, h):
     return "".join(f'\n  | add(extrude2d({pts(sector(phase + 60 * k, DOG_W, DOG_RI, DOG_RO))}, {f(z0)}, {f(z0 + h)}))' for k in range(6))
 
 
+def slider_star(phase=30.0, r_hub=13.5, r_out=DOG_RO, w=DOG_W, n=12):
+    """Jednolity obrys 2D piasty z 6 zabkami (okna miedzy zabkami na wylot -> 0 nawisow pod tarcza)."""
+    poly = []
+    for k in range(6):
+        a0 = phase + 60.0 * k
+        a1 = a0 + w
+        a2 = a0 + 60.0
+        for i in range(n + 1):
+            t = math.radians(a0 + (a1 - a0) * i / n)
+            poly.append((round(r_out * math.cos(t), 4), round(r_out * math.sin(t), 4)))
+        for i in range(n + 1):
+            t = math.radians(a1 + (a2 - a1) * i / n)
+            poly.append((round(r_hub * math.cos(t), 4), round(r_hub * math.sin(t), 4)))
+    return poly
+
+
 def part_disc_a():
-    hole = ", ".join(f'({f(25 * math.cos(math.radians(45 + 90 * k)))}, {f(25 * math.sin(math.radians(45 + 90 * k)))}, {f(DOG_H + DISC_T / 2)})' for k in range(4))
+    pin_xy = [(25 * math.cos(math.radians(45 + 90 * k)), 25 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
+    hole = ", ".join(f'({f(x)}, {f(y)}, {f(DOG_H + (DISC_T + 0.5) / 2)})' for x, y in pin_xy)
+    caps = "".join(
+        f'\n  | cut(cone(0.05, {f(g1.hole_press)}, {f(g1.hole_press + 0.05)}, segs=32) | align_z0({f(DOG_H - g1.hole_press)}) | move({f(x)}, {f(y)}, 0))'
+        for x, y in pin_xy
+    )
     return "\n".join([
         f'tarcza_silnika = extrude2d({pts(g1.circle(0.0, 0.0, DISC_R, 96))}, {f(DOG_H)}, {f(DOG_H + DISC_T)})' + dogs(0.0, DOG_GAP, DOG_H - DOG_GAP + 0.01),
-        f'  | cut(cyl({f(g1.hole_press)}, {f(DISC_T + 1)}, segs=32, at=[{hole}]))',
+        f'  | cut(cyl({f(g1.hole_press)}, {f(DISC_T + 0.5)}, segs=32, at=[{hole}]))' + caps,
         f'  | cut(cyl(13, 2, segs=64, z0={f(DOG_H + DISC_T - 1.0)}))',
+        f'  | cut(cone(5.5, 13.0, 7.52, segs=64) | align_z0({f(DOG_H - 0.5)}))',
         f'  | {g1.PLA2}'])
 
 
 def part_slider():
     return "\n".join([
-        f'suwak_sprzegla = extrude2d({pts(g1.circle(0.0, 0.0, DISC_R, 96))}, 0, {f(DISC_T)})' + dogs(30.0, DISC_T - 0.2, DOG_H - DOG_GAP + 0.2),
-        f'  | add(cyl(9, {f(HUB_L + 0.02)}, segs=64, z0={f(-HUB_L)}))',
-        f'  | cut(cyl(9.5, 8, segs=64, z0=-11) | cut(cyl(6, 10, segs=64, z0=-12)))',
-        f'  | add(cyl({f(HEXR(8.0))}, {f(STUB_L + 0.02)}, segs=6, z0={f(-HUB_L - STUB_L)}))',
+        f'suwak_sprzegla = extrude2d({pts(slider_star())}, 0, {f(DISC_T + DOG_H - DOG_GAP)})',
+        f'  | add(cyl(9, 3.04, segs=64, z0=-3.0))',
+        f'  | add(cyl(6, 8.04, segs=64, z0=-11.02))',
+        f'  | add(cone(9.0, 6.0, 3.04) | align_z0(-14.02))',
+        f'  | add(cyl({f(HEXR(8.0))}, {f(STUB_L + 0.04)}, segs=6, z0={f(-HUB_L - STUB_L)}))',
         f'  | {g1.PLA3}'])
 
 
@@ -76,15 +99,15 @@ def part_sleeve():
 
 
 def part_fork():
-    """plytka w plaszczyznie YZ (grubosc 3,4 w x), os obrotu otwor O4,3 na z=Z_PIV; uklad lokalny: x=0 plaszczyzna widelek"""
+    """plytka w plaszczyznie YZ (Etap 3: grubosc 6,0 mm w x, PETG), os obrotu otwor O4,3 przelotowy na z=Z_PIV; uklad lokalny: x=0 plaszczyzna widelek"""
     ztop, zbot = Z_PIV + 9.0, AX_Z - 9.0
     outline = [(-9.3, zbot), (9.3, zbot), (9.3, ztop), (-9.3, ztop)]
     slot = [(-6.3, zbot - 1), (6.3, zbot - 1), (6.3, AX_Z + 6.3), (-6.3, AX_Z + 6.3)]
     return "\n".join([
-        f'widelki_sprzegla = extrude2d({pts(outline)}, -1.7, 1.7)',
-        f'  | cut(extrude2d({pts(slot)}, -2, 2))',
+        f'widelki_sprzegla = extrude2d({pts(outline)}, -3.0, 3.0)',
+        f'  | cut(extrude2d({pts(slot)}, -3.5, 3.5))',
         f'  {MAPX}',
-        f'  | cut(cyl(2.15, 6, segs=32, axis=y, at=(0, 0, {f(Z_PIV)})))',
+        f'  | cut(cyl(2.15, 22, segs=32, axis=y, at=(0, 0, {f(Z_PIV)})))',
         f'  | {g1.PLA3}'])
 
 

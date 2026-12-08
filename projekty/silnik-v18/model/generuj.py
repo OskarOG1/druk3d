@@ -27,15 +27,25 @@ AX_Z = m13.AX_Z
 
 
 def oil_filter_body():
-    """os z, podstawa (boss) w z=0"""
-    return ("cyl(9, 3.02, segs=48, z0=0)\n  | add(cyl(13, 26, segs=64, z0=3))\n  | add(cyl(13.8, 2.5, segs=64, z0=5))"
-            "\n  | add(cone(13, 9, 4.0) | align_z0(28.98))\n  | add(cyl(3.5, 2.0, segs=6, z0=32.97))")
+    """os z, podstawa (boss) w z=0; przejscia stozkowe 45 st. bez plaskich progow."""
+    return ("cone(9, 13, 4.04, segs=64) | align_z0(0)"
+            "\n  | add(cyl(13, 25.0, segs=64, z0=4.0))"
+            "\n  | add(cone(13, 13.8, 0.84, segs=64) | align_z0(4.18))"
+            "\n  | add(cyl(13.8, 2.5, segs=64, z0=5.0))"
+            "\n  | add(cone(13, 9, 4.0, segs=64) | align_z0(28.98))"
+            "\n  | add(cyl(3.5, 2.0, segs=6, z0=32.97))")
 
 
 def fuel_pump_body():
-    return ("cyl(8, 3.02, segs=48, z0=0)\n  | add(cyl(10, 11, segs=48, z0=3))\n  | add(cyl(11.5, 2.5, segs=48, z0=13.98))"
-            "\n  | add(cyl(8.5, 8, segs=48, z0=16.46))\n  | add(cyl(2.5, 10, segs=24, axis=x, at=[(-6, 0, 22), (6, 0, 22)]))"
-            "\n  | add(box(3, 14, 3, at=(0, 7, 8)))")
+    lever = "extrude2d([(0, 1.0), (8.5, 1.0), (14.0, 6.5), (14.0, 9.5), (0, 9.5)], -1.5, 1.5) | rot(0, 90, 0) | rot(90, 0, 0)"
+    return ("cyl(8, 1.02, segs=48, z0=0)"
+            "\n  | add(cone(8, 10, 2.04, segs=48) | align_z0(1.0))"
+            "\n  | add(cyl(10, 11.0, segs=48, z0=3.0))"
+            "\n  | add(cone(10, 11.5, 1.54, segs=48) | align_z0(12.48))"
+            "\n  | add(cyl(11.5, 2.5, segs=48, z0=13.98))"
+            "\n  | add(cyl(8.5, 8, segs=48, z0=16.46))"
+            "\n  | add(cyl(2.5, 10, segs=24, axis=x, at=[(-6, 0, 22), (6, 0, 22)]))"
+            f"\n  | add({lever})")
 
 
 def side_part(name, body, mat, x, sgn):

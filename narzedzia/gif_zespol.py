@@ -4,6 +4,7 @@
 import re
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -15,8 +16,8 @@ import osprzet as o
 proj, out_gif = sys.argv[1], Path(sys.argv[2])
 przezr = len(sys.argv) > 3
 mod = o.modul(proj)
-TMP = Path("/tmp/gif_" + out_gif.stem)
-TMP.mkdir(exist_ok=True)
+TMP = Path(tempfile.gettempdir()) / f"gif_{out_gif.stem}"
+TMP.mkdir(parents=True, exist_ok=True)
 OBUDOWY = re.compile(r"^(blok_V|glowica|pokrywa|miska|podest|podstawa|plyta|dzwon|sk_sciana|sk_przegroda|sk_podstawa|sk_plyta_zmiany|kolektor|tlumik|podpora|"
                      r"filtr_powietrza|gaznik|chlodnica|oslona|obudowa|waz_|podstawka|lapa|uchwyt|rozrusznik|filtr_oleju|pompa_paliwa|odpowietrzenie|aparat|swieca|przewod|"
                      r"alternator|pompa_wody|plyta_pompy|wentylator|kolo_alternatora|pasek|tarcza_silnika)")

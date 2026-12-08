@@ -1,0 +1,22 @@
+{
+  "wersja": "1.0",
+  "plik_wejsciowy": "projekty\\silnik-v113\\wyjscie\\stl\\korbka.stl",
+  "material": "PETG",
+  "os_druku": "Z",
+  "solver": "scikit-fem",
+  "ccx_dostepny": false,
+  "komunikat": "Brak CalculiX (ccx) na PATH — uzyto wbudowanego solvera scikit-fem.",
+  "siatka": {
+    "wezly": 2707,
+    "elementy": 8427,
+    "rozmiar_mm": 2.5
+  },
+  "max_von_mises_MPa": 7.501,
+  "p99_von_mises_MPa": 3.341,
+  "max_sigma_zz_MPa": 6.7977,
+  "max_ugiecie_mm": 0.23807,
+  "SF_XY": 6.399,
+  "SF_Z": 4.413,
+  "zaliczony": true,
+  "mapa_png": "projekty\\silnik-v113\\wyjscie\\podglad\\fea_korbka_v113.png"
+}
