@@ -1,5 +1,7 @@
 # druk3d: zasady pracy
 
+> **Nowe projekty: proces v2 (7 etapów), zasady w `AGENTS.md`.** Poniżej proces 5-krokowy v1, obowiązuje dla projektów `silnik`, `silnik-v*`, `silnik-skrzynia`, `silnik-wydech` (`status.py` rozpoznaje schemat sam). Wspólne zasady (weryfikacja przez Og przed drukiem, brak zatwierdzeń kroków pośrednich) są takie same.
+
 Repo prowadzi produkty z druku 3D przez 5 kroków. Każdy krok ma własny skill w `.claude/skills/`:
 
 1. `druk3d-opis`: specyfikacja (`1_opis.md`)
