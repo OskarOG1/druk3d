@@ -12,7 +12,8 @@ from narzedzia import ocena
 @pytest.mark.geom
 @pytest.mark.parametrize("project_name", ["silnik", "silnik-wydech"])
 def test_legacy_stl_ocena_analiza_three_bands(project_name: str, repo_root: Path):
-    stl_dir = repo_root / "projekty" / project_name / "wyjscie" / "stl"
+    baza = "archiwum/projekty" if project_name == "silnik" else "projekty"
+    stl_dir = repo_root / baza / project_name / "wyjscie" / "stl"
     stls = sorted(stl_dir.glob("*.stl"))
     assert len(stls) > 0, f"Brak plikow STL w {stl_dir}"
 
@@ -37,8 +38,8 @@ def test_legacy_stl_ocena_analiza_three_bands(project_name: str, repo_root: Path
 @pytest.mark.parametrize(
     "rel_stl",
     [
-        "projekty/silnik/wyjscie/stl/korbka.stl",
-        "projekty/silnik/wyjscie/stl/blok_cylindra.stl",
+        "archiwum/projekty/silnik/wyjscie/stl/korbka.stl",
+        "archiwum/projekty/silnik/wyjscie/stl/blok_cylindra.stl",
         "projekty/silnik-wydech/wyjscie/stl/tlumik.stl",
         "projekty/silnik-wydech/wyjscie/stl/kolektor_zbiorczy_L.stl",
     ],

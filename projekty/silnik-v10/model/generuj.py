@@ -10,7 +10,7 @@ from pathlib import Path
 
 os.environ["SILNIK_TYP"] = "V8"
 _MY = Path(__file__).resolve().parent
-_spec = importlib.util.spec_from_file_location("generuj_v04", _MY.parents[1] / "silnik-v04" / "model" / "generuj.py")
+_spec = importlib.util.spec_from_file_location("generuj_v04", _MY.parents[2] / "archiwum" / "projekty" / "silnik-v04" / "model" / "generuj.py")
 _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)
 globals().update({k: v for k, v in vars(_mod).items() if not k.startswith("__")})

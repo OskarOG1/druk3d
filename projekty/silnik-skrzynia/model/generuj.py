@@ -20,7 +20,7 @@ if str(_REPO_ROOT) not in sys.path:
 from narzedzia.kontrakt import zaladuj_luzy  # noqa: E402
 
 _LUZY = zaladuj_luzy()
-_spec = importlib.util.spec_from_file_location("generuj_v01", HERE.parents[1] / "silnik" / "model" / "generuj.py")
+_spec = importlib.util.spec_from_file_location("generuj_v01", HERE.parents[2] / "archiwum" / "projekty" / "silnik" / "model" / "generuj.py")
 g1 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(g1)
 f, pts, run = g1.f, g1.pts, g1.run

@@ -84,7 +84,8 @@ def test_v2_seven_stage_workflow_and_invalidation(patched_status_root: Path, mon
 def test_v1_backwards_compatibility_without_repo_mutation(
     legacy_project: str, repo_root: Path, tmp_path: Path, monkeypatch, capsys
 ):
-    src = repo_root / "projekty" / legacy_project / "status.md"
+    baza = "archiwum/projekty" if legacy_project == "silnik" else "projekty"
+    src = repo_root / baza / legacy_project / "status.md"
     assert src.exists()
     original_bytes = src.read_bytes()
 

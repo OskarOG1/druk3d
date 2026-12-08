@@ -35,7 +35,17 @@ Potem w Claude Code napisz np. „kontynuuj silnik”. Claude sprawdzi status i 
 - **PrusaSlicer**: czas druku, gramy, 3MF ze stołem. Profil ogólny, więc czasy na drukarkach Hexasphere będą inne.
 - `narzedzia/ocena.py`: kontrola STL i koszt/czas.
 
+## Struktura repo
+```
+projekty/            aktywny łańcuch wersji: silnik-v10 (V8) ... v113, silnik-skrzynia, silnik-wydech, wzorzec-korbka
+archiwum/projekty/   stare prototypy zastąpione przez V8: silnik (v0.1), silnik-v02 (głowica), silnik-v03 (V2), silnik-v04 (V4)
+narzedzia/           status.py, kalibruj.py, ocena.py, fea.py, ...
+tests/               pytest (`python3 -m pytest -q`)
+przeglad/            skrypty i raport przeglądu całości
+wyjscie/             zbiorczy manifest i raporty zespołu
+interfejsy.json, LISTA_CZESCI.md, obciazenia_zespol.json   dane zespołu
+```
+Archiwum nie jest usunięte: generatory V8 (silnik-v10, v11) importują `archiwum/projekty/silnik-v04`, a skrzynia `archiwum/projekty/silnik`. `status.py` szuka projektu w obu katalogach.
+
 ## Projekty
-| Projekt | Stan |
-|---|---|
-| `silnik` | v0.1-test (moduł tłokowy, 1 cylinder) wydane 5.12.2026; czeka na wydruk próbek |
+Aktualny zespół: silnik V8 v1.13 + skrzynia v0.2 + wydech v1.4 (patrz `LISTA_CZESCI.md`). Próbki luzów v0.1–v0.3 leżą w `archiwum/projekty/`.

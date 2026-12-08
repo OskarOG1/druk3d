@@ -9,7 +9,7 @@ from pathlib import Path
 
 os.environ["SILNIK_TYP"] = "V8"
 _MY = Path(__file__).resolve().parent
-_s = importlib.util.spec_from_file_location("generuj_v04", _MY.parents[1] / "silnik-v04" / "model" / "generuj.py")
+_s = importlib.util.spec_from_file_location("generuj_v04", _MY.parents[2] / "archiwum" / "projekty" / "silnik-v04" / "model" / "generuj.py")
 m4 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(m4)
 m3, m2, g1, f, pts = m4.m3, m4.m2, m4.g1, m4.f, m4.pts

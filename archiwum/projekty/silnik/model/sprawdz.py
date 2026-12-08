@@ -13,7 +13,7 @@ from pathlib import Path
 
 import generuj as g
 
-F = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[3] / ".narzedzia/forma/package/bin/forma.mjs")
+F = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parents[4] / ".narzedzia/forma/package/bin/forma.mjs")
 KROK = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 CZESCI = ["podstawa", "blok_cylindra", "wal_A", "wal_B", "korbowod", "tlok", "korbka",
           "sworzen_korbowy", "sworzen_tlokowy", "kolki"]

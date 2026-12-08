@@ -364,7 +364,7 @@ def _wczytaj_cache_4_ocena(root: Path = ROOT) -> dict[tuple[str, str], tuple[flo
     Zwraca mape (folder_projektu, nazwa_stl) -> (vol_cm3, gramy_szt, gestosc_bazowa_g_cm3).
     """
     cache: dict[tuple[str, str], tuple[float, float, float]] = {}
-    for p in sorted(root.glob("projekty/*/4_ocena.md")):
+    for p in sorted([*root.glob("projekty/*/4_ocena.md"), *root.glob("archiwum/projekty/*/4_ocena.md")]):
         proj = p.parent.name
         txt = p.read_text(encoding="utf-8", errors="ignore")
         m_gest = re.search(r"(\d+[.,]\d+)\s*g/cm", txt)
