@@ -137,11 +137,11 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 
 ## Próbki jednorazowe
 - `projekty/silnik/wyjscie/stl/test_tlok_w_cylindrze.stl` — kalibracja `CLR_P` (`0.2 / 0.3 / 0.4 mm`).
-- `projekty/silnik/wyjscie/stl/test_sworznie_4mm.stl` i `test_sworznie_poziome_4mm.stl` — kalibracja `PRESS` / `CLR_PIN` (`-0.1 / 0.0 / +0.2 / +0.3 / +0.4 mm`).
+- `projekty/silnik/wyjscie/stl/test_sworznie_4mm.stl` i `projekty/silnik/wyjscie/stl/test_sworznie_poziome_4mm.stl` — kalibracja `PRESS` / `CLR_PIN` (`-0.1 / 0.0 / +0.2 / +0.3 / +0.4 mm`).
 - `projekty/silnik/wyjscie/stl/test_czop_i_szesciokat.stl` — kalibracja `CLR_J` (`+0.2 / 0.3 / 0.4 mm`) i `CLR_HEX` (`+0.1 / 0.2 / 0.3 mm`).
 - `projekty/silnik-v02/wyjscie/stl/test_walek_8mm.stl` — kalibracja wałka `Ø8 mm` (`PRESS` / `CLR_J`).
-- `projekty/silnik-v03/wyjscie/stl/test_zebatki_plyta.stl`, `test_zebatka_22.stl`, `test_zebatka_44.stl` — kalibracja `BACKLASH` (`0.1 / 0.3 / 0.5 mm`).
-- `projekty/silnik-skrzynia/wydania/v0.2-test/stl/test_tuleja_szesciokat.stl`, `test_piasta_szesciokat.stl`, `test_zabki_kolo.stl`, `test_zabki_tuleja.stl` — kalibracja wariantu skrzyniowego `CLR_HEX` (`0.2 / 0.4 / 0.6 mm` na `AF13`) i zazębienia kłowego.
+- `projekty/silnik-v03/wyjscie/stl/test_zebatki_plyta.stl`, `projekty/silnik-v03/wyjscie/stl/test_zebatka_16.stl`, `projekty/silnik-v03/wyjscie/stl/test_zebatka_32.stl` — kalibracja `BACKLASH` (`0.1 / 0.3 / 0.5 mm`).
+- `projekty/silnik-skrzynia/wyjscie/stl/test_tuleja_szesciokat.stl`, `projekty/silnik-skrzynia/wyjscie/stl/test_piasta_szesciokat.stl`, `projekty/silnik-skrzynia/wyjscie/stl/test_zabki_kolo.stl`, `projekty/silnik-skrzynia/wyjscie/stl/test_zabki_tuleja.stl` — kalibracja wariantu skrzyniowego `CLR_HEX` (`0.2 / 0.4 / 0.6 mm` na `AF13`) i zazębienia kłowego.
 
 ## Uwagi audytu Etapu 1
 - **D4 (korekta sum):** W dokumentacji Obsidian widniało „140 szt. w 50 pozycjach”, jednak po wycofaniu `aparat_zaplonowy` `v1.3` w części silnikowej core pozostaje **49 pozycji = 139 szt.**; dodano brakującą `laczka_podstaw` (`skrzynia v0.2`) oraz wszystkie elementy stalowe `STAL_KOLKI`.
