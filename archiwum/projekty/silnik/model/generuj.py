@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+_REPO_ROOT = Path(__file__).resolve().parents[4]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 from narzedzia.kontrakt import zaladuj_luzy  # noqa: E402
@@ -304,7 +304,7 @@ def run(forma, script, args, cwd):
 
 if __name__ == "__main__":
     tu = Path(__file__).resolve().parent
-    forma = sys.argv[1] if len(sys.argv) > 1 else str(tu.parents[2] / ".narzedzia/forma/package/bin/forma.mjs")
+    forma = sys.argv[1] if len(sys.argv) > 1 else str(tu.parents[3] / ".narzedzia/forma/package/bin/forma.mjs")
     out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else tu.parent / "wyjscie"
     for d in ("stl", "skrypty", "podglad", "zlozenie"):
         (out / d).mkdir(parents=True, exist_ok=True)

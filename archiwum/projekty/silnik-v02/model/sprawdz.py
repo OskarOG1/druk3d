@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generuj as g
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-F = args[0] if args else str(Path(__file__).resolve().parents[3] / ".narzedzia/forma/package/bin/forma.mjs")
+F = args[0] if args else str(Path(__file__).resolve().parents[4] / ".narzedzia/forma/package/bin/forma.mjs")
 KROK = int(args[1]) if len(args) > 1 else 10
 CZESCI = re.findall(r"^(\w+) = ", g.assembly(0), re.M)
 CZESCI = [c for c in CZESCI if not c.startswith("_")]

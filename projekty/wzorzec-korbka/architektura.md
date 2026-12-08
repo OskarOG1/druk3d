@@ -2,7 +2,7 @@
 
 ## Układ współrzędnych złożenia
 - **Oś wału:** `X` (kierunek od wyjścia silnika `x = 0.0` w stronę korbki `x = +98.5 mm`). **[dane]**
-- **Oś pionowa:** `Z`, płaszczyzna podstawy podpory `Z = 0.0 mm`, oś wału `Z = 46.0 mm` (zgodna z `projekty/silnik/model/generuj.py`: `AX_Z = 46.0`). **[dane]**
+- **Oś pionowa:** `Z`, płaszczyzna podstawy podpory `Z = 0.0 mm`, oś wału `Z = 46.0 mm` (zgodna z `archiwum/projekty/silnik/model/generuj.py`: `AX_Z = 46.0`). **[dane]**
 - **Stół drukarki:** `350.0 × 320.0 × 325.0 mm`. **[dane]**
 
 ## Podział na moduły

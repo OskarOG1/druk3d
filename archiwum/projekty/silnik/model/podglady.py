@@ -10,7 +10,7 @@ from pathlib import Path
 import generuj as g
 
 TU = Path(__file__).resolve().parent
-FORMA = str(TU.parents[2] / ".narzedzia/forma/package/bin/forma.mjs")
+FORMA = str(TU.parents[3] / ".narzedzia/forma/package/bin/forma.mjs")
 OUT = TU.parent / "wyjscie" / "podglad"
 
 
@@ -27,7 +27,7 @@ def main():
     render(g.assembly(60), OUT / "zlozenie_quad.png", "quad")
 
     from PIL import Image
-    tmp = TU.parents[2] / ".narzedzia" / "tmp" / "klatki"
+    tmp = TU.parents[3] / ".narzedzia" / "tmp" / "klatki"
     tmp.mkdir(parents=True, exist_ok=True)
     klatki = []
     for th in range(0, 360, 15):

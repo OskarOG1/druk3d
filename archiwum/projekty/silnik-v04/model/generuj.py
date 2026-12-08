@@ -166,7 +166,7 @@ def print_parts():
 
 
 def main(out_dir=None):
-    forma = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[2] / ".narzedzia/forma/package/bin/forma.mjs")
+    forma = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parents[3] / ".narzedzia/forma/package/bin/forma.mjs")
     out = Path(out_dir) if out_dir else (Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE.parent / "wyjscie")
     for d in ("stl", "skrypty", "podglad", "zlozenie"):
         (out / d).mkdir(parents=True, exist_ok=True)

@@ -90,8 +90,8 @@ def load(name, rel):
     spec.loader.exec_module(mod)
     return mod
 
-g1 = load("g1_iso", "projekty/silnik/model/generuj.py")
-g2 = load("g2_iso", "projekty/silnik-v02/model/generuj.py")
+g1 = load("g1_iso", "archiwum/projekty/silnik/model/generuj.py")
+g2 = load("g2_iso", "archiwum/projekty/silnik-v02/model/generuj.py")
 sk = load("sk_iso", "projekty/silnik-skrzynia/model/generuj.py")
 
 print(json.dumps({{

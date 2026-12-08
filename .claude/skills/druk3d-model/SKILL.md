@@ -11,7 +11,7 @@ description: Krok 2 procesu druk3d. Buduje parametryczny model 3D w forma-3d na 
 ## Narzędzia
 - `bash narzedzia/przygotuj.sh` (forma-3d 0.4.5 w `.narzedzia/forma`).
 - Język: `.narzedzia/forma/package/SKILL.md` oraz `node .narzedzia/forma/package/bin/forma.mjs spec`.
-- Wzór generatora: `projekty/silnik/model/generuj.py`.
+- Wzór generatora: `archiwum/projekty/silnik/model/generuj.py`.
 
 ## Procedura
 1. `status.py ustaw <projekt> model "w pracy"`.

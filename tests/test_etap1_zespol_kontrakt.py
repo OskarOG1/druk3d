@@ -166,7 +166,7 @@ def test_bom_sample_stl_paths_exist(repo_root: Path):
     m = re.search(r"^## Próbki jednorazowe\s*(.*?)(?=^## |\Z)", bom_txt, re.M | re.S)
     assert m, "Brak sekcji '## Próbki jednorazowe' w LISTA_CZESCI.md"
     sekcja = m.group(1)
-    sciezki = re.findall(r"`(projekty/[^`]+\.stl)`", sekcja)
+    sciezki = re.findall(r"`((?:archiwum/)?projekty/[^`]+\.stl)`", sekcja)
     assert len(sciezki) >= 10, f"Zbyt malo sciezek probek w sekcji: {sciezki}"
     for rel in sciezki:
         assert (repo_root / rel).is_file(), f"Brak pliku probki STL wskazanego w LISTA_CZESCI.md: {rel}"
@@ -205,7 +205,7 @@ def test_cross_module_geometry_constants_and_gif_portability(repo_root: Path):
     przek = ifc["globalne"]["przekladnie"]
     wyd_geo = ifc["globalne"]["wydech_geometria"]
 
-    m03 = _load_module("test_v03_etap1", repo_root / "projekty" / "silnik-v03" / "model" / "generuj.py")
+    m03 = _load_module("test_v03_etap1", repo_root / "archiwum" / "projekty" / "silnik-v03" / "model" / "generuj.py")
     m12 = _load_module("test_v12_etap1", repo_root / "projekty" / "silnik-v12" / "model" / "generuj.py")
     m13 = _load_module("test_v13_etap1", repo_root / "projekty" / "silnik-v13" / "model" / "generuj.py")
     m113 = _load_module("test_v113_etap1", repo_root / "projekty" / "silnik-v113" / "model" / "generuj.py")

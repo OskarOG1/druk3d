@@ -27,7 +27,13 @@ NAGLOWEK = "| Krok | Stan | Kto | Data | Uwagi |\n|---|---|---|---|---|\n"
 
 
 def plik(projekt: str) -> Path:
-    return Path(__file__).resolve().parent.parent / "projekty" / projekt / "status.md"
+    root = Path(__file__).resolve().parent.parent
+    for baza in ("projekty", "archiwum/projekty"):
+        kand = root / baza / projekt / "status.md"
+        if kand.exists() or baza == "archiwum/projekty":
+            if kand.exists():
+                return kand
+    return root / "projekty" / projekt / "status.md"
 
 
 def wykryj_schemat(projekt: str, wymuszony: str | None = None) -> str:
