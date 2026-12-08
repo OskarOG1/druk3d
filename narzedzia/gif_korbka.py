@@ -1,6 +1,6 @@
 """GIF pelnego obrotu korbki (v1.13): obudowy przezroczyste, zielony walec = korytarz dloni Ø60 od gory, pomaranczowa kula = 40 mm wolnego wokol galki.
   python3 narzedzia/gif_korbka.py <projekt> <wyjscie.gif>"""
-import math, re, subprocess, sys
+import math, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
@@ -12,7 +12,7 @@ mod = o.modul(proj)
 src = Path(__file__).with_name("gif_zespol.py").read_text()
 OB = re.search(r'OBUDOWY = re\.compile\((.*?)\)\n', src, re.S).group(1)
 OBUDOWY = re.compile(eval("(" + OB + ")"))
-TMP = Path("/tmp/gif_" + out_gif.stem); TMP.mkdir(exist_ok=True)
+TMP = Path(tempfile.gettempdir()) / f"gif_{out_gif.stem}"; TMP.mkdir(parents=True, exist_ok=True)
 XB, ARM, ZAX, RK = 236.0, 22.0, 46.0, 8.0
 def glass(sc):
     out = []

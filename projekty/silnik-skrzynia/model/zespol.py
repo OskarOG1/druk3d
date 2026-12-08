@@ -22,6 +22,8 @@ def _load(name, path):
 
 sk = _load("gen_skrzynia", HERE / "generuj.py")
 en = _load("gen_v12", ROOT / "projekty" / "silnik-v12" / "model" / "generuj.py")
+moc = _load("mocowanie", HERE / "mocowanie.py")
+moc.patch(en)
 f = sk.f
 TRANS = f'\n  | rot(0, 0, 180) | move({f(en.X_GB0)}, 0, {f(en.TABLE_Z)})'
 SKIP = {"korbka"}

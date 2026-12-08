@@ -29,13 +29,13 @@ XB = XA - DISC_T                     # poczatek tarczy B (jej tyl): -158,25
 STUB_L, HUB_L = 40.0, 14.0
 X_STUB0 = XB - HUB_L - STUB_L        # koniec trzpienia szesciokatnego (zalaczone): -208,25
 TUL_L, TUL_PRESS, TUL_HEX = 43.0, 13.0, 29.0
-X_TUL1 = XB - HUB_L - 24.0           # otwor tulei (strona silnika): -192,25
-X_TUL0 = X_TUL1 - TUL_L              # tyl tulei (strona sciany skrzyni): -235,25
-X_GB0 = X_TUL0 - 8.0                 # x_skrzyni = X_GB0 - x_model  (skrzynia obrocona o 180 st.)
+X_TUL1 = XB - HUB_L - 24.0           # otwor tulei (strona silnika): -196.25
+X_TUL0 = X_TUL1 - TUL_L              # tyl tulei (strona sciany skrzyni): -239.25 (bazowe v1.2; mocowanie.patch -> -243.25)
+X_GB0 = X_TUL0 - 8.0                 # x_skrzyni = X_GB0 - x_model  (bazowe -247.25; mocowanie.patch -> -251.55)
 BELL_X = (-146.0, -205.0)
 BELL_RI, BELL_RO = 36.0, 39.0
 PLATE_Z = (TABLE_Z, TABLE_Z + 8.0)
-X_GB_END = X_GB0 - (-14.0)           # skrajny x podstawy skrzyni od strony silnika: -229,25
+X_GB_END = X_GB0 - (-14.0)           # skrajny x podstawy skrzyni od strony silnika: -233.25 (bazowe; mocowanie.patch -> -237.55)
 X_PIV, Z_PIV = XB - 13.0, AX_Z + 90.0  # os obrotu widelek (nad piasta), x srodka rowka -163,25
 
 
