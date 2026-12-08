@@ -1,4 +1,5 @@
 """Testy akceptacyjne i regresyjne Etapu 1: scalenie V8 + skrzynia + wydech, kontrakt i BOM."""
+import ast
 import importlib.util
 import json
 import math
@@ -105,7 +106,7 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
     stal = [p for p in pozycje if p["material"] == "STAL_KOLKI"]
 
     assert len(pla) == 98
-    assert sum(p["szt"] for p in pla) == 212
+    assert sum(p["szt"] for p in pla) == 214
     assert len(stal) == 17
     assert sum(p["szt"] for p in stal) == 138
 
@@ -132,7 +133,7 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
 
     assert (len(core_pla), sum(p["szt"] for p in core_pla)) == (49, 139)
     assert (len(osprzet_pla), sum(p["szt"] for p in osprzet_pla)) == (18, 34)
-    assert (len(skrzynia_pla), sum(p["szt"] for p in skrzynia_pla)) == (25, 25)
+    assert (len(skrzynia_pla), sum(p["szt"] for p in skrzynia_pla)) == (25, 27)
     assert (len(wydech_pla), sum(p["szt"] for p in wydech_pla)) == (6, 14)
 
     # Kluczowe czesci ze scalonych galezi + elementy stalowe
@@ -141,6 +142,8 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
     assert mapa["waz_dolny"]["wersja"] == "v1.13" and mapa["waz_dolny"]["szt"] == 1
     assert mapa["waz_gorny"]["wersja"] == "v1.13" and mapa["waz_gorny"]["szt"] == 1
     assert mapa["tuleja_wejsciowa"]["wersja"] == "v1.5" and mapa["tuleja_wejsciowa"]["szt"] == 1
+    assert mapa["plyta_dzwonu"]["wersja"] == "v1.5" and mapa["plyta_dzwonu"]["szt"] == 1
+    assert mapa["sk_pierscien"]["szt"] == 3
     assert mapa["blok_V"]["szt"] == 3 and mapa["blok_V_czolo"]["szt"] == 1
     assert mapa["laczka_podstaw"]["szt"] == 1
     assert mapa["kolektor_zbiorczy_L"]["wersja"] == "wydech v1.4"
@@ -354,3 +357,57 @@ def test_v113_skrzynia_wydech_interface_no_overlap_via_forma(repo_root: Path):
     assert xt == pytest.approx(xw, abs=0.01)
     assert bb["tuleja_wejsciowa"][0][0] - 0.01 <= xt <= bb["tuleja_wejsciowa"][1][0] + 0.01
     assert bb["sk_wal_wejsciowy"][0][0] < xw < bb["sk_wal_wejsciowy"][1][0]
+
+
+# 8. Regresja sk_pierscien: ilosc w LISTA_CZESCI.md musi rownac sie liczbie wywolan part_ring() w assembly() skrzyni
+@pytest.mark.unit
+def test_sk_pierscien_bom_matches_assembly_ring_count(repo_root: Path):
+    gen_path = repo_root / "projekty" / "silnik-skrzynia" / "model" / "generuj.py"
+    tree = ast.parse(gen_path.read_text(encoding="utf-8"), filename=str(gen_path))
+    assembly_fn = next(
+        (node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "assembly"),
+        None,
+    )
+    assert assembly_fn is not None, "Brak funkcji assembly() w projekty/silnik-skrzynia/model/generuj.py"
+
+    ring_names: list[str] = []
+    for node in ast.walk(assembly_fn):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "part_ring":
+            if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+                ring_names.append(node.args[0].value)
+            else:
+                ring_names.append("pierscien")
+
+    assert len(ring_names) == 3, f"Oczekiwano 3 wywolan part_ring() w assembly(), znaleziono: {ring_names}"
+    assert set(ring_names) == {"pierscien_wal_glowny", "pierscien_posr_przod", "pierscien_posr_tyl"}
+
+    bom_res = kontrakt.waliduj_bom(repo_root / "LISTA_CZESCI.md")
+    assert bom_res["ok"] is True
+    mapa = {p["czesc"]: p for p in bom_res["pozycje"]}
+    assert mapa["sk_pierscien"]["szt"] == len(ring_names) == 3
+
+
+# 9. Regresja D5: kanoniczny STL plyta_dzwonu.stl w silnik-v15 ma dlugosc X=93.55 mm, jest szczelny i lezy na z=0
+@pytest.mark.geom
+def test_plyta_dzwonu_v15_stl_dimensions_watertight_and_z0(repo_root: Path):
+    m15 = _load_module("test_v15_plyta_dzwonu", repo_root / "projekty" / "silnik-v15" / "model" / "generuj.py")
+    assert m15.m12.X_GB_END == pytest.approx(-237.55)
+    parts = m15.print_parts()
+    assert "plyta_dzwonu" in parts, "silnik-v15/model/generuj.py:print_parts() musi generowac plyta_dzwonu"
+    assert "box(93.55," in parts["plyta_dzwonu"]
+
+    stl_path = repo_root / "projekty" / "silnik-v15" / "wyjscie" / "stl" / "plyta_dzwonu.stl"
+    assert stl_path.is_file(), f"Brak kanonicznego pliku STL: {stl_path}"
+
+    an = ocena.analiza(stl_path)
+    assert an["szczelny"] is True, f"plyta_dzwonu.stl nie jest szczelny (zle_krawedzie={an['zle_krawedzie']})"
+    assert an["zle_krawedzie"] == 0
+    assert an["vol"] > 0.0
+    assert abs(an["zmin"]) <= 0.01, f"plyta_dzwonu.stl nie lezy na z=0 (zmin={an['zmin']})"
+    assert an["wym"][0] == pytest.approx(93.55, abs=0.1), f"Dlugosc X plyta_dzwonu.stl = {an['wym'][0]} != 93.55 mm"
+    assert an["wym"][1] == pytest.approx(90.0, abs=0.1)
+    assert an["wym"][2] == pytest.approx(8.0, abs=0.1)
+
+    bom_res = kontrakt.waliduj_bom(repo_root / "LISTA_CZESCI.md")
+    mapa = {p["czesc"]: p for p in bom_res["pozycje"]}
+    assert mapa["plyta_dzwonu"]["wersja"] == "v1.5"

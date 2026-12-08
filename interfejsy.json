@@ -373,7 +373,7 @@
       "pasowanie": "wcisk",
       "luz_nominalny": 0.0,
       "luz_osiowy": 0.5,
-      "uwagi": "D5: Styk czolowy przy X_GB_END=-237.55 spiety klejona plytka laczka_podstaw (10x80x3 na Z=-16.0); docelowa dlugosc plyty dzwonu 93.55x90x8 mm (STL v1.2-test ma 89.25 mm)"
+      "uwagi": "D5: Styk czolowy przy X_GB_END=-237.55 spiety klejona plytka laczka_podstaw (10x80x3 na Z=-16.0); kanoniczny STL v1.5 (projekty/silnik-v15/wyjscie/stl/plyta_dzwonu.stl) ma 93.55x90x8 mm"
     },
     {
       "id": "sk_podstawa_styk_in",

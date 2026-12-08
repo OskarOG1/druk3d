@@ -2,10 +2,10 @@
 
 Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2` + `wydech v1.4`), stół `350 × 320 × 325 mm`, gabaryt złożenia `~871 × 305 × 240 mm` (`X: -545.05 .. +326.0 mm`).
 
-- **Podsumowanie części drukowanych (`PLA`):** **98 pozycji, 212 szt.**
+- **Podsumowanie części drukowanych (`PLA`):** **98 pozycji, 214 szt.**
   - Silnik core (`v1.0`–`v1.5` + `v1.13`): **49 pozycji = 139 szt.**
   - Osprzęt (`v1.7`–`v1.11`): **18 pozycji = 34 szt.**
-  - Skrzynia biegów (`v0.2`): **25 pozycji = 25 szt.**
+  - Skrzynia biegów (`v0.2`): **25 pozycji = 27 szt.**
   - Układ wydechowy (`v1.4`): **6 pozycji = 14 szt.**
 - **Części kupne / stalowe (`STAL_KOLKI`):** **17 pozycji, 138 szt.** (zestaw bazowy; bez opcjonalnych wkrętów M3 do łap).
 
@@ -35,7 +35,7 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 | obudowa_termostatu | 1 | v1.4 | silnik_chlodzenie_pompa | PLA | 30.0×30.0×20.8 | 0 h 26 min, 6.3 g/szt. |
 | oslona_wentylatora | 1 | v1.5 | silnik_chlodzenie_pompa | PLA | 100.0×100.0×14.0 | 1 h 15 min, 17.9 g/szt., w v1.13 przesunięta o +71 mm |
 | pasek | 1 | v1.5 | silnik_chlodzenie_pompa | PLA | 99.0×40.0×6.0 | 0 h 16 min, 4.3 g/szt. |
-| plyta_dzwonu | 1 | v1.2 | silnik_sprzeglo_dzwon | PLA | 93.55×90.0×8.0 | D5: docelowo 93.55 mm w v1.5+ (X_GB_END=-237.55); archiwalny STL v1.2-test ma 89.25 mm |
+| plyta_dzwonu | 1 | v1.5 | silnik_sprzeglo_dzwon | PLA | 93.55×90.0×8.0 | D5 zamknięte: kanoniczny STL v1.5 (X_GB_END=-237.55, zastępuje archiwalny STL v1.2 89.25 mm) |
 | plyta_pompy | 1 | v1.5 | silnik_chlodzenie_pompa | PLA | 26.0×44.0×9.0 | 0 h 31 min, 5.4 g/szt. |
 | plyta_stojaka | 1 | v1.13 | silnik_chlodzenie_pompa | PLA | 171.0×140.0×8.0 | 5 h 42 min, 77.5 g/szt., X=155..326 mm |
 | podest_silnika | 1 | v1.2 | silnik_obudowy | PLA | 263.8×87.0×21.6 | 9 h 19 min, 120.3 g/szt. |
@@ -91,7 +91,7 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 | sk_kolo_wejsciowe | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 33.0×33.0×13.0 | 0 h 28 min, 4.4 g/szt. (STL skrzynia: kolo_wejsciowe.stl) |
 | sk_piasta_A | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 15.0×13.0×28.0 | 0 h 38 min, 3.5 g/szt. (STL skrzynia: piasta_A.stl) |
 | sk_piasta_B | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 15.0×13.0×29.0 | 0 h 39 min, 3.6 g/szt. (STL skrzynia: piasta_B.stl) |
-| sk_pierscien | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 16.0×16.0×3.0 | 0 h 5 min, 0.6 g/szt. (STL: pierscien.stl; uwaga audytu: assembly() używa 3 pierścieni) |
+| sk_pierscien | 3 | skrzynia v0.2 | skrzynia_biegow | PLA | 16.0×16.0×3.0 | 0 h 5 min, 0.6 g/szt. (STL: pierscien.stl; 3 szt. wg assembly(): wal_glowny, posr_przod, posr_tyl) |
 | sk_plyta_zmiany | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 159.0×151.0×48.0 | 5 h 29 min, 64.9 g/szt. (STL skrzynia: plyta_zmiany.stl) |
 | sk_podstawa | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 155.0×100.0×8.0 | 4 h 13 min, 52.5 g/szt. (STL skrzynia: podstawa.stl; prefiks sk_ wg zespol.py) |
 | sk_przegroda | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 94.0×88.0×8.0 | 2 h 24 min, 29.4 g/szt. (STL skrzynia: przegroda.stl) |
@@ -132,7 +132,7 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 - `plyta_stojaka` (`v1.4`, `100 mm`), `waz_dolny` (`v1.5`), `waz_gorny` (`v1.4`) — zastąpione wersjami `v1.13` (+71 mm odsunięcia stojaka).
 - `aparat_zaplonowy` (`v1.3`) — zastąpiony przez `aparat_zaplonowy` (`v1.7`, z gniazdami przewodów).
 - `wspornik_pompy` (`v1.4`), `kolo_pompy` (`v1.3`), `pompa_wody` (`v1.3`), `oslona_wentylatora` (`v1.4`), `podstawka_alternatora` (`v1.4`), `pasek` (`v1.3`) — zastąpione w `v1.5`.
-- `tuleja_wejsciowa` (`v1.2`, `43 mm`), `kolo_zamachowe` (`v1.0`), `miska_olejowa` (`v1.1`), `pręt Ø8×238` (`v1.0`).
+- `tuleja_wejsciowa` (`v1.2`, `43 mm`), `plyta_dzwonu` (`v1.2`, `89.25 mm`), `kolo_zamachowe` (`v1.0`), `miska_olejowa` (`v1.1`), `pręt Ø8×238` (`v1.0`).
 - Ze skrzyni biegów w zespole: `korbka` (skrzyni), `raczka` (skrzyni), `kolek_4x40` (korbki skrzyni) oraz `tuleja_sprzegla` (zastąpiona przez `tuleja_wejsciowa` `v1.5` `47 mm`).
 
 ## Próbki jednorazowe
@@ -145,11 +145,11 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 
 ## Uwagi audytu Etapu 1
 - **D4 (korekta sum):** W dokumentacji Obsidian widniało „140 szt. w 50 pozycjach”, jednak po wycofaniu `aparat_zaplonowy` `v1.3` w części silnikowej core pozostaje **49 pozycji = 139 szt.**; dodano brakującą `laczka_podstaw` (`skrzynia v0.2`) oraz wszystkie elementy stalowe `STAL_KOLKI`.
-- **D5 (`plyta_dzwonu.stl`):** W modelu pamięciowym `v1.5+` płyta dzwonu ma `93.55 mm` (`X_GB_END = -237.55`), natomiast archiwalny plik STL w `silnik-v12/wydania/v1.2-test/` ma `89.25 mm` (odłożone do regeneracji w Etapie 2–3).
+- **D5 (`plyta_dzwonu.stl`):** Zamknięte w Etapie 1 — dodano `plyta_dzwonu` do `silnik-v15/model/generuj.py:print_parts()` z `X_GB_END = -237.55` i wygenerowano kanoniczny STL `projekty/silnik-v15/wyjscie/stl/plyta_dzwonu.stl` (`93.55×90.0×8.0 mm`, szczelny, `z=0`); archiwalny plik STL w `silnik-v12/wydania/v1.2-test/` pozostaje nietknięty (`89.25 mm`).
 - **D6 (`przewod_1..4`):** Eksport `v1.7` zawiera geometrię wyłącznie strony `L`; w Etapie 2 należy rozdzielić pliki na `L`/`P` (albo odbić połowę przewodów w slicerze przed drukiem).
 - **D7 (`kolek_walu` `v1.10`):** Zadeklarowane kołki `Ø5.6` nie mają standardowej normy stalowej i mają `0.4 mm` luzu w otworach `Ø6.0` tarczy wyjściowej (do ujednolicenia w Etapie 2–3).
 - **D8 (`v0.2/v0.3` i `v1.13`):** Kanoniczne wymiary z kodu to `CAM_HALF = 50°`, `PUSH_L = 73.286 mm`, `ROCK_L = 24.0 mm`; przyrost masy/czasu `v1.13` z tabel `4_ocena.md` wynosi ok. `+50 g` / `+4 h 03 min`.
 - **D9 (stół i gabaryt):** Kanoniczny stół `350 × 320 × 325 mm` (`v1.4+`); całkowity gabaryt złożenia wynosi `~871 × 305 × 240 mm`.
 - **D10 (Etapy 2–3):** Retencja osiowa bez klejenia, zmiana druku `korbka` `v1.13` (pionowy PLA -> poziomy PETG) oraz redukcja nawisów (`waz_dolny` `252 mm²`, `kolnierz_walu` `1318 mm²`, `suwak_sprzegla` `2055 mm²`) pozostają poza zakresem Etapu 1.
 - **Opcjonalne elementy:** Łapy `v1.11` posiadają po 2 otwory `Ø3.4` pod opcjonalne wkręty `M3` (8 szt., nieliczone w zestawie bazowym — alternatywnie klejone do stołu).
-- **Audyt `sk_pierscien`:** W `silnik-skrzynia/model/generuj.py:assembly()` użyte są 3 pierścienie oporowe (`pierscien_wal_glowny`, `pierscien_posr_przod`, `pierscien_posr_tyl`), natomiast tabela `4_ocena.md` skrzyni i zestawienie bazowe wykazują 1 pozycję `pierscien` (1 szt.); w Etapie 2–3 warto zaktualizować ilość `sk_pierscien` na `3 szt.` jeśli nie zostanie zastąpiona innym zabezpieczeniem osiowym.
+- **Audyt `sk_pierscien`:** Zamknięte w Etapie 1 — w `silnik-skrzynia/model/generuj.py:assembly()` użyte są 3 pierścienie oporowe (`pierscien_wal_glowny`, `pierscien_posr_przod`, `pierscien_posr_tyl`), zaktualizowano ilość `sk_pierscien` w zbiorczym BOM z `1` na `3 szt.`.

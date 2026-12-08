@@ -127,6 +127,7 @@ def print_parts():
         "podstawka_alternatora": 'units("mm")\n' + m14.part_saddle() + '\n  | align_z0(0)',
         "oslona_wentylatora": 'units("mm")\n' + part_shroud_notch(),
         "tuleja_wejsciowa": 'units("mm")\n' + part_sleeve_v2(),
+        "plyta_dzwonu": 'units("mm")\n' + m12.part_plate() + '\n  | align_z0(0)',
         "blok_V_czolo": 'units("mm")\n' + m3.part_block_v() + f'\n  | cut(cyl({f(g1.hole_press)}, 6.52, segs=32, axis=x, at=[({f(m3.X_WO - 3.25 + 0.01)}, {f(-DOW_Y)}, {f(DOW_Z)}), ({f(m3.X_WO - 3.25 + 0.01)}, {f(DOW_Y)}, {f(DOW_Z)})]))\n  | align_z0(0)',
     }
     for nm, r, l in (("pompa_wody", m13.PUMP_R, m13.PUMP_X[1] - m13.PUMP_X[0]), ("kolo_pompy", m13.PUL_R[0], m13.PUL_X[1] - m13.PUL_X[0])):
