@@ -1,0 +1,5 @@
+units("mm")
+waz_gorny = box(181.2, 16, 16, at=(207.4, 0, 153))
+  | add(box(16, 16, 57, at=(306, 0, 132.5)))
+  | mat("osprzet_ciemny", color=(0.18, 0.18, 0.2), roughness=0.6)
+  | rot(90, 0, 0) | align_z0(0)
