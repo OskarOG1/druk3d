@@ -80,7 +80,7 @@ STYKI = m19.STYKI + [("kolnierz_walu", "sk_tarcza_wyjsciowa"), ("kolnierz_walu",
 def print_parts():
     p = m19.print_parts.__globals__  # nieuzywane
     return {
-        "kolnierz_walu": f'units("mm")\nkolnierz_walu = {flange_body()}\n  | rot(180, 0, 0) | align_z0(0) | {SHAFT}',
+        "kolnierz_walu": f'units("mm")\nkolnierz_walu = {flange_body()}\n  | align_z0(0) | {SHAFT}',
         "kolek_walu": f'units("mm")\nkolek_walu = {pin_body()}\n  | {PIN}',
         "rura_walu": f'units("mm")\nrura_walu = {tube_body()}\n  | {SHAFT}',
         "podpora_walu": 'units("mm")\n' + post_scene() + '\n  | rot(0, -90, 0) | align_z0(0)',

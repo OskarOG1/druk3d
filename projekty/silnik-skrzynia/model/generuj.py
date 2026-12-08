@@ -112,8 +112,8 @@ def sector(r0, r1, a0, a1, n=5):
     return o + i_
 
 
-def dogs(z0, z1, phase):
-    return "\n".join(f'  | add(extrude2d({pts(sector(DOG_R0, DOG_R1, phase + 60 * k - DOG_W / 2, phase + 60 * k + DOG_W / 2))}, {f(z0)}, {f(z1)}))'
+def dogs(z0, z1, phase, r0=DOG_R0, r1=DOG_R1):
+    return "\n".join(f'  | add(extrude2d({pts(sector(r0, r1, phase + 60 * k - DOG_W / 2, phase + 60 * k + DOG_W / 2))}, {f(z0)}, {f(z1)}))'
                      for k in range(6))
 
 
@@ -153,11 +153,13 @@ def part_hub(name, L):
 
 
 def part_collar_A(name="tuleja_A"):
-    s = [f'{name} = cyl(13.5, 5.02, segs=64, z0={f(DOG_H - 0.01)})',
+    s = [f'{name} = {cylz(8.7, DOG_H + 0.02, 0)}',
+         f'  | add(cone(8.7, 13.5, 4.82, segs=64) | align_z0({f(DOG_H - 0.01)}))',
+         f'  | add({cylz(13.5, 0.23, DOG_H + 4.79)})',
          f'  | add({cylz(10.5, 5.62, DOG_H + 5 - 0.01)})',
-         f'  | add(cone(10.5, 13.5, 3.0) | align_z0({f(DOG_H + 5 + 5.6 - 0.01)}))',
-         f'  | add({cylz(13.5, 2.02, DOG_H + 5 + 5.6 + 2.0 - 0.01)})',
-         dogs(0, DOG_H + 0.02, 30),
+         f'  | add(cone(10.5, 13.5, 3.02, segs=64) | align_z0({f(DOG_H + 5 + 5.6 - 0.01)}))',
+         f'  | add({cylz(13.5, 2.03, DOG_H + 5 + 5.6 + 3.0 - 0.02)})',
+         dogs(0, DOG_H + 4.2, 30, 8.5, DOG_R1),
          dogs(L_A - DOG_H - 0.02, L_A, 30),
          f'  | cut(cyl({f(RHB)}, 60, segs=6))',
          f'  | {PLA4}']
@@ -166,10 +168,19 @@ def part_collar_A(name="tuleja_A"):
 
 def part_collar_B(name="tuleja_B"):
     z_t = DOG_H
+    roof = (f'((cone(13.34, 11.0, 2.38, segs=64) | align_z0({f(z_t - 0.02)}))'
+            f' | cut(cone(8.66, 11.02, 2.40, segs=64) | align_z0({f(z_t - 0.03)})))')
+    skirt = (f'((cone(14.5, 19.6, {f(z_t + 0.1)}, segs=64) | align_z0(0))'
+             f' | intersect(gear({ZB}, module={f(M)}, h={f(z_t + 0.04)}, z0=0))'
+             f' | cut(cyl(13.3, {f(z_t + 2)}, segs=64, z0=-0.5)))')
     s = [f'{name} = gear({ZB}, module={f(M)}, h={f(GW)}, z0={f(z_t)})',
+         f'  | cut({roof})',
+         f'  | add({cylz(8.7, z_t + 0.04, 0)})',
+         f'  | add({skirt})',
+         dogs(0, z_t + 2.5, 30, 8.5, DOG_R1),
          f'  | add({cylz(12.0, 5.62, z_t + GW - 0.01)})',
-         f'  | add({cylz(13.5, 3.02, z_t + GW + 5.6 - 0.01)})',
-         dogs(0, DOG_H + 0.02, 30),
+         f'  | add(cone(12.0, 13.5, 1.54, segs=64) | align_z0({f(z_t + GW + 5.6 - 0.02)}))',
+         f'  | add({cylz(13.5, 1.54, z_t + GW + 5.6 + 1.5 - 0.02)})',
          dogs(L_B - DOG_H - 0.02, L_B, 30),
          f'  | cut(cyl({f(RHB)}, 60, segs=6))',
          f'  | {PLA4}']

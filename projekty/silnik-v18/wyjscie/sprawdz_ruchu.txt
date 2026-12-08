@@ -1,11 +1,11 @@
 Czesci nowe w scenie: 6, kroki co 90 st. (0-630), caly zespol: silnik + skrzynia (bieg 5) + wydech.
 Najmniejsze luzy (poza zamierzonymi stykami):
-  przewod_L_1                / waz_odpowietrzenia_L        1.500 mm (przy 0 st)
-  przewod_L_2                / waz_odpowietrzenia_L        1.500 mm (przy 0 st)
-  przewod_P_1                / waz_odpowietrzenia_P        1.500 mm (przy 0 st)
-  przewod_P_2                / waz_odpowietrzenia_P        1.500 mm (przy 0 st)
-  filtr_oleju                / podest_silnika              2.400 mm (przy 0 st)
-  podest_silnika             / pompa_paliwa                3.311 mm (przy 0 st)
+  filtr_oleju                / podest_silnika              1.706 mm (przy 0 st)
+  przewod_L_1                / waz_odpowietrzenia_L        1.950 mm (przy 0 st)
+  przewod_L_2                / waz_odpowietrzenia_L        1.950 mm (przy 0 st)
+  przewod_P_1                / waz_odpowietrzenia_P        1.950 mm (przy 0 st)
+  przewod_P_2                / waz_odpowietrzenia_P        1.950 mm (przy 0 st)
+  podest_silnika             / pompa_paliwa                2.758 mm (przy 0 st)
   filtr_oleju                / podstawa                    3.500 mm (przy 0 st)
   podstawa                   / pompa_paliwa                3.500 mm (przy 0 st)
   pokrywa_zaworow_L          / waz_odpowietrzenia_L        7.500 mm (przy 0 st)

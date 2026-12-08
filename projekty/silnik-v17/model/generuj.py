@@ -66,7 +66,8 @@ def wire_path(xp, yc, xt):
 
 def wire_local(name, k, xp):
     p = wire_path(xp, YC[k], XT[k])
-    return f'{name} = tube({pts3(p)}, r={f(PIN_R)}) | {WIRE}'
+    # sciecie grzbietu przewodu o 0,45 mm (z_l <= Z_W + 1,05): plaska stopa na stole (>=45,6 st. wyjscia), czopy pionowe bez zmian
+    return f'{name} = tube({pts3(p)}, r={f(PIN_R)}) | cut(box(500, 500, 10, at=(0, 0, {f(Z_W + 1.05 + 5.0)}))) | {WIRE}'
 
 
 def pts3(p):

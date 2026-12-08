@@ -207,9 +207,9 @@ def print_parts():
     p = {"kolektor_zbiorczy_L": part_collector("L") + flip,
          "kolektor_zbiorczy_P": part_collector("P") + flip,
          "tlumik": part_muffler("tlumik"),
-         "podpora_rury": part_post("podpora_rury", 0.0, 0.0, C_Z, COL_R, "x") + '\n  | align_z0(0)',
-         "podpora_stozek": part_post_cone("podpora_stozek", 0.0, 0.0, C_Z, -CONE_Z[0]) + '\n  | align_z0(0)',
-         "podpora_tlumika": part_post("podpora_tlumika", 0.0, 0.0, C_Z, MUF_R, "x") + '\n  | align_z0(0)'}
+         "podpora_rury": part_post("podpora_rury", 0.0, 0.0, C_Z, COL_R, "x") + '\n  | rot(0, 90, 0) | align_z0(0)',
+         "podpora_stozek": part_post_cone("podpora_stozek", 0.0, 0.0, C_Z, -CONE_Z[0]) + '\n  | rot(0, -90, 0) | align_z0(0)',
+         "podpora_tlumika": part_post("podpora_tlumika", 0.0, 0.0, C_Z, MUF_R, "x") + '\n  | rot(0, 90, 0) | align_z0(0)'}
     return {k: 'units("mm")\n' + v for k, v in p.items()}
 
 

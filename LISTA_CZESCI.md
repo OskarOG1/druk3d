@@ -45,7 +45,7 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 | pokrywa_zaworow | 2 | v1.1 | silnik_obudowy | PLA | 233.0×62.5×29.5 | 5 h 40 min, 77.3 g/szt. |
 | pompa_wody | 1 | v1.5 | silnik_chlodzenie_pompa | PLA | 38.0×38.0×10.5 | 0 h 29 min, 5.8 g/szt., otwór przelotowy Ø9.2 |
 | slupek_widelek | 2 | v1.2 | silnik_sprzeglo_dzwon | PLA | 56.0×7.0×7.0 | 0 h 13 min, 2.3 g/szt. |
-| suwak_sprzegla | 1 | v1.2 | silnik_sprzeglo_dzwon | PLA | 60.0×60.0×68.6 | 1 h 41 min, 18.0 g/szt., D10: nawis 2055 mm² (Etap 2-3) |
+| suwak_sprzegla | 1 | v1.2 | silnik_sprzeglo_dzwon | PLA | 57.9×58.0×68.6 | 1 h 41 min, 18.0 g/szt., Etap 2: nawis 0–1° zredukowany 2055→0 mm² (okna między kłami + stożek 45°) |
 | tarcza_silnika | 1 | v1.2 | silnik_sprzeglo_dzwon | PLA | 60.0×60.0×14.6 | 1 h 14 min, 14.5 g/szt. |
 | tlok | 8 | v1.0 | silnik_korpus | PLA | 29.7×29.7×24.0 | 0 h 49 min, 8.4 g/szt. |
 | tuleja_wejsciowa | 1 | v1.5 | silnik_sprzeglo_dzwon | PLA | 20.0×20.0×47.0 | 0 h 55 min, 8.6 g/szt., z kieszenią Ø9×4 mm (zastępuje tuleja_sprzegla) |
@@ -62,17 +62,17 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 | zawor | 16 | v1.0 | silnik_korpus | PLA | 10.0×10.0×1.5 | 0 h 1 min, 0.1 g/szt., talerzyk zaworu |
 | aparat_zaplonowy | 1 | v1.7 | silnik_zaplon | PLA | 40.0×40.0×46.5 | 1 h 22 min, 16.7 g/szt., zastępuje aparat_zaplonowy v1.3 |
 | swieca | 8 | v1.7 | silnik_zaplon | PLA | 7.6×7.6×24.0 | 0 h 13 min, 1.1 g/szt., klejona do głowicy |
-| przewod_1 | 2 | v1.7 | silnik_zaplon | PLA | 156.0×121.0×26.2 | 0 h 19 min, 2.7 g/szt.; D6: STL v1.7 tylko strona L, dla P odbicie Y w slicerze/Etapie 2 |
-| przewod_2 | 2 | v1.7 | silnik_zaplon | PLA | 103.0×121.0×26.2 | 0 h 16 min, 2.3 g/szt.; D6: STL v1.7 tylko strona L, dla P odbicie Y w slicerze/Etapie 2 |
-| przewod_3 | 2 | v1.7 | silnik_zaplon | PLA | 53.0×121.0×26.2 | 0 h 14 min, 1.8 g/szt.; D6: STL v1.7 tylko strona L, dla P odbicie Y w slicerze/Etapie 2 |
-| przewod_4 | 2 | v1.7 | silnik_zaplon | PLA | 6.0×121.0×26.2 | 0 h 13 min, 1.4 g/szt.; D6: STL v1.7 tylko strona L, dla P odbicie Y w slicerze/Etapie 2 |
+| przewod_1 | 2 | v1.7 | silnik_zaplon | PLA | 156.0×121.0×25.7 | 0 h 19 min, 2.7 g/szt.; Etap 2: płaska stopa 0.45 mm (nawis 1–30° 425→0 mm²); D6: STL L, P odbicie Y |
+| przewod_2 | 2 | v1.7 | silnik_zaplon | PLA | 103.0×121.0×25.7 | 0 h 16 min, 2.3 g/szt.; Etap 2: płaska stopa 0.45 mm (nawis 1–30° 343→0 mm²); D6: STL L, P odbicie Y |
+| przewod_3 | 2 | v1.7 | silnik_zaplon | PLA | 53.0×121.0×25.7 | 0 h 14 min, 1.8 g/szt.; Etap 2: płaska stopa 0.45 mm (nawis 1–30° 265→0 mm²); D6: STL L, P odbicie Y |
+| przewod_4 | 2 | v1.7 | silnik_zaplon | PLA | 6.0×121.0×25.7 | 0 h 13 min, 1.4 g/szt.; Etap 2: płaska stopa 0.45 mm (nawis 1–30° 192→0 mm²); D6: STL L, P odbicie Y |
 | filtr_oleju | 1 | v1.8 | silnik_paliwo_olej | PLA | 27.6×27.6×35.0 | 0 h 29 min, 7.2 g/szt., klejony do miski |
 | pompa_paliwa | 1 | v1.8 | silnik_paliwo_olej | PLA | 23.0×25.5×24.5 | 0 h 17 min, 3.8 g/szt., klejona do miski |
 | odpowietrzenie | 2 | v1.8 | silnik_paliwo_olej | PLA | 16.0×16.0×15.5 | 0 h 11 min, 1.5 g/szt., klejone do pokrywy zaworów |
 | waz_odpowietrzenia | 2 | v1.8 | silnik_paliwo_olej | PLA | 5.0×56.4×5.0 | 0 h 4 min, 0.9 g/szt., klejony |
 | rozrusznik | 1 | v1.9 | silnik_rozrusznik | PLA | 40.5×28.0×51.0 | 0 h 57 min, 14.2 g/szt., klejony do uchwytu |
 | uchwyt_rozrusznika | 1 | v1.9 | silnik_rozrusznik | PLA | 24.0×13.5×30.0 | 0 h 20 min, 4.2 g/szt., klejony do dzwonu |
-| kolnierz_walu | 1 | v1.10 | silnik_wal_napedowy | PLA | 44.0×44.0×14.5 | 0 h 31 min, 6.2 g/szt., D7: otwory Ø5.7 vs Ø6.0 tarczy; D10: nawis 1318 mm² |
+| kolnierz_walu | 1 | v1.10 | silnik_wal_napedowy | PLA | 44.0×44.0×14.5 | 0 h 31 min, 6.2 g/szt., D7: otwory Ø5.7 vs Ø6.0 tarczy; Etap 2: orientacja kołnierzem na stole (nawis 1318→0 mm²) |
 | kolek_walu | 2 | v1.10 | silnik_wal_napedowy | PLA | 5.6×5.6×7.6 | 0 h 3 min, 0.2 g/szt., D7: Ø5.6 (brak normy stalowej, docelowo Ø6.0 w Etapie 2-3) |
 | rura_walu | 1 | v1.10 | silnik_wal_napedowy | PLA | 14.0×14.0×150.0 | 2 h 28 min, 13.9 g/szt., koniec przy X=-545.05 mm |
 | podpora_walu | 1 | v1.10 | silnik_wal_napedowy | PLA | 81.0×40.0×10.0 | 0 h 34 min, 7.8 g/szt., otwór Ø15.2 (luz 1.2 mm) |
@@ -105,9 +105,9 @@ Kanoniczny zbiorczy BOM dla scalonego zespołu (`silnik v1.13` + `skrzynia v0.2`
 | sk_widelki_I | 1 | skrzynia v0.2 | skrzynia_biegow | PLA | 62.5×27.8×17.8 | 0 h 21 min, 3.2 g/szt. (STL skrzynia: widelki_I.stl) |
 | kolektor_zbiorczy_L | 1 | wydech v1.4 | uklad_wydechowy | PLA | 200.0×93.6×43.5 | 5 h 6 min, 59.0 g/szt., z opaskami na cylindry bloku |
 | kolektor_zbiorczy_P | 1 | wydech v1.4 | uklad_wydechowy | PLA | 200.0×93.6×43.5 | 5 h 5 min, 58.9 g/szt., z opaskami na cylindry bloku |
-| podpora_rury | 4 | wydech v1.4 | uklad_wydechowy | PLA | 14.0×46.0×85.6 | 1 h 10 min, 12.2 g/szt. |
-| podpora_stozek | 4 | wydech v1.4 | uklad_wydechowy | PLA | 10.0×70.0×85.6 | 1 h 23 min, 15.9 g/szt. |
-| podpora_tlumika | 2 | wydech v1.4 | uklad_wydechowy | PLA | 14.0×70.0×85.6 | 1 h 37 min, 16.8 g/szt. |
+| podpora_rury | 4 | wydech v1.4 | uklad_wydechowy | PLA | 85.6×46.0×14.0 | 1 h 10 min, 12.2 g/szt., Etap 2: druk na boku (nawis 308→0 mm²) |
+| podpora_stozek | 4 | wydech v1.4 | uklad_wydechowy | PLA | 85.6×70.0×10.0 | 1 h 23 min, 15.9 g/szt., Etap 2: druk na boku (nawis 580→0 mm²) |
+| podpora_tlumika | 2 | wydech v1.4 | uklad_wydechowy | PLA | 85.6×70.0×14.0 | 1 h 37 min, 16.8 g/szt., Etap 2: druk na boku (nawis 812→0 mm²) |
 | tlumik | 2 | wydech v1.4 | uklad_wydechowy | PLA | 60.0×60.0×124.0 | 4 h 14 min, 73.3 g/szt. |
 | kolek_4x16 | 42 | v1.5+skrzynia v0.2 | silnik_korpus | STAL_KOLKI | 4.0×4.0×16.0 | część kupna ISO 8734: 16 podstawa + 16 głowice + 4 tarcza + 2 słupki + 2 pompa + 2 skrzynia |
 | kolek_4x26 | 4 | v1.0 | silnik_korpus | STAL_KOLKI | 4.0×4.0×26.0 | część kupna ISO 8734: czopy korbowe (4 moduły) |

@@ -49,21 +49,44 @@ def dogs(phase, z0, h):
     return "".join(f'\n  | add(extrude2d({pts(sector(phase + 60 * k, DOG_W, DOG_RI, DOG_RO))}, {f(z0)}, {f(z0 + h)}))' for k in range(6))
 
 
+def slider_star(phase=30.0, r_hub=13.5, r_out=DOG_RO, w=DOG_W, n=12):
+    """Jednolity obrys 2D piasty z 6 zabkami (okna miedzy zabkami na wylot -> 0 nawisow pod tarcza)."""
+    poly = []
+    for k in range(6):
+        a0 = phase + 60.0 * k
+        a1 = a0 + w
+        a2 = a0 + 60.0
+        for i in range(n + 1):
+            t = math.radians(a0 + (a1 - a0) * i / n)
+            poly.append((round(r_out * math.cos(t), 4), round(r_out * math.sin(t), 4)))
+        for i in range(n + 1):
+            t = math.radians(a1 + (a2 - a1) * i / n)
+            poly.append((round(r_hub * math.cos(t), 4), round(r_hub * math.sin(t), 4)))
+    return poly
+
+
 def part_disc_a():
-    hole = ", ".join(f'({f(25 * math.cos(math.radians(45 + 90 * k)))}, {f(25 * math.sin(math.radians(45 + 90 * k)))}, {f(DOG_H + DISC_T / 2)})' for k in range(4))
+    pin_xy = [(25 * math.cos(math.radians(45 + 90 * k)), 25 * math.sin(math.radians(45 + 90 * k))) for k in range(4)]
+    hole = ", ".join(f'({f(x)}, {f(y)}, {f(DOG_H + (DISC_T + 0.5) / 2)})' for x, y in pin_xy)
+    caps = "".join(
+        f'\n  | cut(cone(0.05, {f(g1.hole_press)}, {f(g1.hole_press + 0.05)}, segs=32) | align_z0({f(DOG_H - g1.hole_press)}) | move({f(x)}, {f(y)}, 0))'
+        for x, y in pin_xy
+    )
     return "\n".join([
         f'tarcza_silnika = extrude2d({pts(g1.circle(0.0, 0.0, DISC_R, 96))}, {f(DOG_H)}, {f(DOG_H + DISC_T)})' + dogs(0.0, DOG_GAP, DOG_H - DOG_GAP + 0.01),
-        f'  | cut(cyl({f(g1.hole_press)}, {f(DISC_T + 1)}, segs=32, at=[{hole}]))',
+        f'  | cut(cyl({f(g1.hole_press)}, {f(DISC_T + 0.5)}, segs=32, at=[{hole}]))' + caps,
         f'  | cut(cyl(13, 2, segs=64, z0={f(DOG_H + DISC_T - 1.0)}))',
+        f'  | cut(cone(5.5, 13.0, 7.52, segs=64) | align_z0({f(DOG_H - 0.5)}))',
         f'  | {g1.PLA2}'])
 
 
 def part_slider():
     return "\n".join([
-        f'suwak_sprzegla = extrude2d({pts(g1.circle(0.0, 0.0, DISC_R, 96))}, 0, {f(DISC_T)})' + dogs(30.0, DISC_T - 0.2, DOG_H - DOG_GAP + 0.2),
-        f'  | add(cyl(9, {f(HUB_L + 0.02)}, segs=64, z0={f(-HUB_L)}))',
-        f'  | cut(cyl(9.5, 8, segs=64, z0=-11) | cut(cyl(6, 10, segs=64, z0=-12)))',
-        f'  | add(cyl({f(HEXR(8.0))}, {f(STUB_L + 0.02)}, segs=6, z0={f(-HUB_L - STUB_L)}))',
+        f'suwak_sprzegla = extrude2d({pts(slider_star())}, 0, {f(DISC_T + DOG_H - DOG_GAP)})',
+        f'  | add(cyl(9, 3.04, segs=64, z0=-3.0))',
+        f'  | add(cyl(6, 8.04, segs=64, z0=-11.02))',
+        f'  | add(cone(9.0, 6.0, 3.04) | align_z0(-14.02))',
+        f'  | add(cyl({f(HEXR(8.0))}, {f(STUB_L + 0.04)}, segs=6, z0={f(-HUB_L - STUB_L)}))',
         f'  | {g1.PLA3}'])
 
 
