@@ -155,6 +155,19 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
     assert mapa["lapa_P"]["szt"] == 2
 
 
+# 3b. Regresja Gate 2: wszystkie sciezki STL w sekcji "Probki jednorazowe" LISTA_CZESCI.md istnieja na dysku
+@pytest.mark.unit
+def test_bom_sample_stl_paths_exist(repo_root: Path):
+    bom_txt = (repo_root / "LISTA_CZESCI.md").read_text(encoding="utf-8")
+    m = re.search(r"^## Próbki jednorazowe\s*(.*?)(?=^## |\Z)", bom_txt, re.M | re.S)
+    assert m, "Brak sekcji '## Próbki jednorazowe' w LISTA_CZESCI.md"
+    sekcja = m.group(1)
+    sciezki = re.findall(r"`(projekty/[^`]+\.stl)`", sekcja)
+    assert len(sciezki) >= 10, f"Zbyt malo sciezek probek w sekcji: {sciezki}"
+    for rel in sciezki:
+        assert (repo_root / rel).is_file(), f"Brak pliku probki STL wskazanego w LISTA_CZESCI.md: {rel}"
+
+
 # 4. Regresja D1, D2, D3: zespol.py stosuje mocowanie.patch(en) -> X_GB0=-251.55, a silnik-v110 X_FACE=-391.55
 @pytest.mark.unit
 def test_zespol_xgbo_patch_and_silnik_v110_xface_alignment(repo_root: Path):
@@ -318,3 +331,26 @@ def test_v113_skrzynia_wydech_interface_no_overlap_via_forma(repo_root: Path):
     assert bb["sk_podstawa"][1][0] == pytest.approx(-237.55, abs=0.02)
     _st_ply, d_ply = _dist("plyta_dzwonu", "sk_podstawa")
     assert d_ply == pytest.approx(0.0, abs=0.01)
+
+    # Regresja Gate 2: wspolrzedne X portow skrzyni w interfejsy.json mieszcza sie w rzeczywistych bboxach 3D obu czesci
+    ifc = json.loads((repo_root / "interfejsy.json").read_text(encoding="utf-8"))
+    porty = {p["id"]: p for p in ifc["porty"]}
+
+    strict_pairs = [
+        ("sk_wal_wejsciowy_lozysko_out", "sk_sciana_przod_lozysko_in", "sk_wal_wejsciowy", "sk_sciana_przod"),
+        ("sk_wal_glowny_out", "sk_sciana_tyl_lozysko_in", "sk_wal_glowny", "sk_sciana_tyl"),
+        ("sk_piasta_A_hex_out", "sk_tuleja_A_hex_in", "sk_piasta_A", "sk_tuleja_A"),
+    ]
+    for p_a, p_b, part_a, part_b in strict_pairs:
+        xa = porty[p_a]["pozycja"][0]
+        xb = porty[p_b]["pozycja"][0]
+        assert xa == pytest.approx(xb, abs=0.01)
+        assert bb[part_a][0][0] < xa < bb[part_a][1][0], f"{p_a} X={xa} poza bbox {part_a}: {bb[part_a]}"
+        assert bb[part_b][0][0] < xb < bb[part_b][1][0], f"{p_b} X={xb} poza bbox {part_b}: {bb[part_b]}"
+
+    # Tuleja wejsciowa styka sie czolem X=-243.25 z walem wejsciowym (wcisk wewnatrz tulei i walu)
+    xt = porty["tuleja_wejsciowa_pret_in"]["pozycja"][0]
+    xw = porty["sk_wal_wejsciowy_out"]["pozycja"][0]
+    assert xt == pytest.approx(xw, abs=0.01)
+    assert bb["tuleja_wejsciowa"][0][0] - 0.01 <= xt <= bb["tuleja_wejsciowa"][1][0] + 0.01
+    assert bb["sk_wal_wejsciowy"][0][0] < xw < bb["sk_wal_wejsciowy"][1][0]
