@@ -102,13 +102,14 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
     assert wycofane.isdisjoint(set(nazwy)), f"Wycofane czesci w BOM: {wycofane & set(nazwy)}"
 
     mapa = {p["czesc"]: p for p in pozycje}
-    pla = [p for p in pozycje if p["material"] == "PLA"]
+    drukowane_mat = {"PLA", "PETG", "PA12", "TPU-95A"}
+    drukowane = [p for p in pozycje if p["material"] in drukowane_mat]
     stal = [p for p in pozycje if p["material"] == "STAL_KOLKI"]
 
-    assert len(pla) == 98
-    assert sum(p["szt"] for p in pla) == 214
-    assert len(stal) == 17
-    assert sum(p["szt"] for p in stal) == 138
+    assert len(drukowane) == 98
+    assert sum(p["szt"] for p in drukowane) == 214
+    assert len(stal) == 19
+    assert sum(p["szt"] for p in stal) == 142
 
     core_mods = {
         "silnik_korpus",
@@ -126,15 +127,15 @@ def test_unified_bom_consistency_and_no_superseded_duplicates(repo_root: Path):
         "silnik_lapy",
     }
 
-    core_pla = [p for p in pla if p["modul"] in core_mods]
-    osprzet_pla = [p for p in pla if p["modul"] in osprzet_mods]
-    skrzynia_pla = [p for p in pla if p["modul"] == "skrzynia_biegow"]
-    wydech_pla = [p for p in pla if p["modul"] == "uklad_wydechowy"]
+    core_drukowane = [p for p in drukowane if p["modul"] in core_mods]
+    osprzet_drukowane = [p for p in drukowane if p["modul"] in osprzet_mods]
+    skrzynia_drukowane = [p for p in drukowane if p["modul"] == "skrzynia_biegow"]
+    wydech_drukowane = [p for p in drukowane if p["modul"] == "uklad_wydechowy"]
 
-    assert (len(core_pla), sum(p["szt"] for p in core_pla)) == (49, 139)
-    assert (len(osprzet_pla), sum(p["szt"] for p in osprzet_pla)) == (18, 34)
-    assert (len(skrzynia_pla), sum(p["szt"] for p in skrzynia_pla)) == (25, 27)
-    assert (len(wydech_pla), sum(p["szt"] for p in wydech_pla)) == (6, 14)
+    assert (len(core_drukowane), sum(p["szt"] for p in core_drukowane)) == (49, 139)
+    assert (len(osprzet_drukowane), sum(p["szt"] for p in osprzet_drukowane)) == (18, 34)
+    assert (len(skrzynia_drukowane), sum(p["szt"] for p in skrzynia_drukowane)) == (25, 27)
+    assert (len(wydech_drukowane), sum(p["szt"] for p in wydech_drukowane)) == (6, 14)
 
     # Kluczowe czesci ze scalonych galezi + elementy stalowe
     assert mapa["korbka"]["wersja"] == "v1.13" and mapa["korbka"]["szt"] == 1

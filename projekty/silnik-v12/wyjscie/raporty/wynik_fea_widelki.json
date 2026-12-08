@@ -1,0 +1,22 @@
+{
+  "wersja": "1.0",
+  "plik_wejsciowy": "projekty\\silnik-v12\\wyjscie\\stl\\widelki_sprzegla.stl",
+  "material": "PETG",
+  "os_druku": "Z",
+  "solver": "scikit-fem",
+  "ccx_dostepny": false,
+  "komunikat": "Brak CalculiX (ccx) na PATH — uzyto wbudowanego solvera scikit-fem.",
+  "siatka": {
+    "wezly": 2335,
+    "elementy": 8265,
+    "rozmiar_mm": 2.0
+  },
+  "max_von_mises_MPa": 18.1395,
+  "p99_von_mises_MPa": 12.5736,
+  "max_sigma_zz_MPa": 7.6588,
+  "max_ugiecie_mm": 5.24478,
+  "SF_XY": 2.646,
+  "SF_Z": 3.917,
+  "zaliczony": true,
+  "mapa_png": "projekty\\silnik-v12\\wyjscie\\podglad\\fea_widelki_sprzegla.png"
+}

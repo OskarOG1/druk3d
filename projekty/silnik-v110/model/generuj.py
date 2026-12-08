@@ -19,9 +19,10 @@ POST = 'mat("podpora_walu", color=(0.18, 0.18, 0.2), roughness=0.6)'
 DISC_T = 4.7
 FL_R, FL_T = 22.0, 4.5
 HUB_R, HUB_H, SOCK_R, SOCK_D = 10.0, 10.0, 7.2, 12.0
-PIN_R, PIN_X, PIN_Z0, PIN_Z1 = 2.8, 15.0, 0.8, DISC_T + FL_T - 0.8
-HOLE_R = 2.85
-TUBE_RO, TUBE_RI, TUBE_L = 7.0, 5.0, 150.0
+PIN_R, PIN_X, PIN_Z0, PIN_Z1 = 3.0, 15.0, 0.8, DISC_T + FL_T - 0.8
+HOLE_R = 3.0
+TUBE_RO, TUBE_RI, TUBE_L = 7.0, 4.0, 150.0
+POST_HOLE_R, POST_HOLE_Y = 1.6, 14.0
 TUBE_Z0 = DISC_T + FL_T + HUB_H - SOCK_D + 1.0      # wsuniecie 11 mm w gniazdo
 X_FACE = -391.55                                    # zewnetrzna plaszczyzna tarczy w scenie (-251.55 - 140.0)
 POST_X = (-535.0, -525.0)
@@ -61,10 +62,12 @@ def post_scene():
     L, xm = xb - xa, (xa + xb) / 2
     zf0, zf1 = TABLE_Z, TABLE_Z + 6.0
     zc1 = AX_Z - RING_R + 1.0
+    foot_holes = ", ".join(f"({f(xm)}, {f(s * POST_HOLE_Y)}, {f((zf0 + zf1) / 2)})" for s in (-1, 1))
     return (f"podpora_walu = box({f(L)}, 40, 6, at=({f(xm)}, 0, {f((zf0 + zf1) / 2)}))\n"
             f"  | add(box({f(L)}, 14, {f(zc1 - zf1 + 0.02)}, at=({f(xm)}, 0, {f((zf1 - 0.01 + zc1) / 2)})))\n"
             f"  | add(cyl({f(RING_R)}, {f(L)}, segs=64, axis=x, at=({f(xm)}, 0, {f(AX_Z)})))\n"
-            f"  | cut(cyl({f(RING_HOLE)}, {f(L + 2)}, segs=64, axis=x, at=({f(xm)}, 0, {f(AX_Z)})))\n  | {POST}")
+            f"  | cut(cyl({f(RING_HOLE)}, {f(L + 2)}, segs=64, axis=x, at=({f(xm)}, 0, {f(AX_Z)})))\n"
+            f"  | cut(cyl({f(POST_HOLE_R)}, 8, segs=24, at=[{foot_holes}]))\n  | {POST}")
 
 
 def assembly(theta, eng=1):

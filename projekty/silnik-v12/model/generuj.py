@@ -99,15 +99,15 @@ def part_sleeve():
 
 
 def part_fork():
-    """plytka w plaszczyznie YZ (grubosc 3,4 w x), os obrotu otwor O4,3 na z=Z_PIV; uklad lokalny: x=0 plaszczyzna widelek"""
+    """plytka w plaszczyznie YZ (Etap 3: grubosc 6,0 mm w x, PETG), os obrotu otwor O4,3 przelotowy na z=Z_PIV; uklad lokalny: x=0 plaszczyzna widelek"""
     ztop, zbot = Z_PIV + 9.0, AX_Z - 9.0
     outline = [(-9.3, zbot), (9.3, zbot), (9.3, ztop), (-9.3, ztop)]
     slot = [(-6.3, zbot - 1), (6.3, zbot - 1), (6.3, AX_Z + 6.3), (-6.3, AX_Z + 6.3)]
     return "\n".join([
-        f'widelki_sprzegla = extrude2d({pts(outline)}, -1.7, 1.7)',
-        f'  | cut(extrude2d({pts(slot)}, -2, 2))',
+        f'widelki_sprzegla = extrude2d({pts(outline)}, -3.0, 3.0)',
+        f'  | cut(extrude2d({pts(slot)}, -3.5, 3.5))',
         f'  {MAPX}',
-        f'  | cut(cyl(2.15, 6, segs=32, axis=y, at=(0, 0, {f(Z_PIV)})))',
+        f'  | cut(cyl(2.15, 22, segs=32, axis=y, at=(0, 0, {f(Z_PIV)})))',
         f'  | {g1.PLA3}'])
 
 

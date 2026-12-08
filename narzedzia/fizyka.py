@@ -546,6 +546,16 @@ def analizuj_projekt(obciazenia_json: dict[str, Any] | str | Path) -> dict[str, 
                 wcisk_mm=war.get("wcisk_mm", 0.0),
                 orientacja=war.get("orientacja", "XY"),
             )
+        elif typ == "zeby_lewisa":
+            res = zeby_lewisa(
+                moment_Nmm=war["moment_Nmm"],
+                r_podzialowy_mm=war["r_podzialowy_mm"],
+                modul_m_mm=war["modul_m_mm"],
+                szerokosc_b_mm=war["szerokosc_b_mm"],
+                Y_lewis=war["Y_lewis"],
+                material=war["material"],
+                orientacja=war.get("orientacja", "XY"),
+            )
         else:
             if "W_mm3" in war and "I_mm4" in war:
                 W_mm3, I_mm4 = war["W_mm3"], war["I_mm4"]

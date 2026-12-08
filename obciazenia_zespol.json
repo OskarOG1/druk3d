@@ -1,0 +1,240 @@
+{
+  "wersja": "1.0",
+  "projekt": "v8-skrzynia-wydech-etap3",
+  "warianty": [
+    {
+      "nazwa": "korbka_v113_PRZED_PLA_Z",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "Z",
+      "sila_N": 40.0,
+      "L_mm": 113.5,
+      "moment_Nmm": 4540.0,
+      "d_mm": 9.0,
+      "d_wew_mm": 4.2
+    },
+    {
+      "nazwa": "korbka_v113_PRZED_PLA_Z_kompozyt_O4",
+      "typ": "zginanie_kompozyt",
+      "mat_zew": "PLA",
+      "mat_wew": "STAL_KOLKI",
+      "orientacja": "Z",
+      "sila_N": 40.0,
+      "L_mm": 113.5,
+      "moment_Nmm": 4540.0,
+      "d_zew_mm": 9.0,
+      "d_wew_mm": 4.0
+    },
+    {
+      "nazwa": "korbka_v113_PO_PETG_XY_zebro_nasada",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "L_mm": 113.5,
+      "moment_Nmm": 4540.0,
+      "W_mm3": 1050.0,
+      "I_mm4": 7875.0
+    },
+    {
+      "nazwa": "korbka_v113_PO_PETG_Z_zebro_nasada",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "Z",
+      "sila_N": 40.0,
+      "L_mm": 113.5,
+      "moment_Nmm": 4540.0,
+      "W_mm3": 1050.0,
+      "I_mm4": 7875.0
+    },
+    {
+      "nazwa": "korbka_v113_PO_PETG_XY_szyjka_kompozyt_O4",
+      "typ": "zginanie_kompozyt",
+      "mat_zew": "PETG",
+      "mat_wew": "STAL_KOLKI",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "L_mm": 27.5,
+      "moment_Nmm": 1100.0,
+      "d_zew_mm": 11.0,
+      "d_wew_mm": 4.0
+    },
+    {
+      "nazwa": "widelki_sprzegla_PRZED_PLA_3_4mm",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "XY",
+      "sila_N": 20.0,
+      "L_mm": 90.0,
+      "moment_Nmm": 1800.0,
+      "W_mm3": 35.836,
+      "I_mm4": 60.9212
+    },
+    {
+      "nazwa": "widelki_sprzegla_PO_PETG_6_0mm",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sila_N": 20.0,
+      "L_mm": 90.0,
+      "moment_Nmm": 1800.0,
+      "W_mm3": 111.6,
+      "I_mm4": 334.8
+    },
+    {
+      "nazwa": "rura_walu_PRZED_PLA_14_10mm",
+      "typ": "skrecanie",
+      "material": "PLA",
+      "orientacja": "Z",
+      "moment_Nmm": 1800.0,
+      "L_mm": 150.0,
+      "d_mm": 14.0,
+      "d_wew_mm": 10.0
+    },
+    {
+      "nazwa": "rura_walu_PO_PETG_14_8mm",
+      "typ": "skrecanie",
+      "material": "PETG",
+      "orientacja": "Z",
+      "moment_Nmm": 1800.0,
+      "L_mm": 150.0,
+      "d_mm": 14.0,
+      "d_wew_mm": 8.0
+    },
+    {
+      "nazwa": "lacznik_PRZED_PLA_Z",
+      "typ": "skrecanie",
+      "material": "PLA",
+      "orientacja": "Z",
+      "moment_Nmm": 1800.0,
+      "L_mm": 15.0,
+      "d_mm": 14.0,
+      "d_wew_mm": 0.0
+    },
+    {
+      "nazwa": "lacznik_PO_PETG_Z",
+      "typ": "skrecanie",
+      "material": "PETG",
+      "orientacja": "Z",
+      "moment_Nmm": 1800.0,
+      "L_mm": 15.0,
+      "d_mm": 14.0,
+      "d_wew_mm": 0.0
+    },
+    {
+      "nazwa": "dzwignia_PRZED_PLA_XY",
+      "typ": "zginanie",
+      "material": "PLA",
+      "orientacja": "XY",
+      "sila_N": 15.0,
+      "L_mm": 24.0,
+      "moment_Nmm": 360.0,
+      "W_mm3": 36.0,
+      "I_mm4": 108.0
+    },
+    {
+      "nazwa": "dzwignia_PO_PETG_XY",
+      "typ": "zginanie",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sila_N": 15.0,
+      "L_mm": 24.0,
+      "moment_Nmm": 360.0,
+      "W_mm3": 36.0,
+      "I_mm4": 108.0
+    },
+    {
+      "nazwa": "kolo_1_posr_PRZED_PLA_XY",
+      "typ": "zeby_lewisa",
+      "material": "PLA",
+      "orientacja": "XY",
+      "moment_Nmm": 1800.0,
+      "r_podzialowy_mm": 12.75,
+      "modul_m_mm": 1.5,
+      "szerokosc_b_mm": 8.0,
+      "Y_lewis": 0.302
+    },
+    {
+      "nazwa": "kolo_1_posr_PO_PA12_XY",
+      "typ": "zeby_lewisa",
+      "material": "PA12",
+      "orientacja": "XY",
+      "moment_Nmm": 1800.0,
+      "r_podzialowy_mm": 12.75,
+      "modul_m_mm": 1.5,
+      "szerokosc_b_mm": 8.0,
+      "Y_lewis": 0.302
+    },
+    {
+      "nazwa": "gniazdo_kolka_PRZED_PLA_wcisk",
+      "typ": "gniazdo_kolka",
+      "material": "PLA",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "d_mm": 4.0,
+      "t_mm": 8.0,
+      "e_mm": 6.0,
+      "wcisk_mm": 0.05
+    },
+    {
+      "nazwa": "gniazdo_kolka_PO_PETG_wcisk",
+      "typ": "gniazdo_kolka",
+      "material": "PETG",
+      "orientacja": "XY",
+      "sila_N": 40.0,
+      "d_mm": 4.0,
+      "t_mm": 8.0,
+      "e_mm": 6.0,
+      "wcisk_mm": 0.05
+    }
+  ],
+  "zadanie": {
+    "moment_Nmm": 4540.0,
+    "sila_N": 40.0,
+    "W_mm3": 1050.0,
+    "I_mm4": 7875.0,
+    "L_mm": 113.5,
+    "wcisk": 0.05,
+    "temp_C": 30.0,
+    "stale_obciazenie": true,
+    "orientacje": ["XY", "Z"],
+    "krytyczny_geometrycznie": true
+  },
+  "bilans_momentu": {
+    "material": "PETG",
+    "temperatura_C": 30.0,
+    "stale_obciazenie": true,
+    "skladniki": [
+      {"typ": "opory", "sila_N": 15.0, "promien_mm": 24.0, "sprawnosc": 0.85},
+      {"typ": "tarcie", "sila_N": 40.0, "promien_mm": 5.0, "mu": 0.25}
+    ]
+  },
+  "fea": {
+    "korbka": {
+      "geometria": "projekty/silnik-v113/wyjscie/stl/korbka.stl",
+      "material": "PETG",
+      "os_druku": "Z",
+      "rozmiar_siatki_mm": 2.5,
+      "warunki_brzegowe": {
+        "utwierdzenie": [-9.5, -0.5, -0.5, 9.5, 10.5, 15.5],
+        "obciazenie": {
+          "sila_N": [0.0, 0.0, -40.0],
+          "obszar": {"os": "Y", "min": 115.5, "max": 132.0}
+        }
+      }
+    },
+    "widelki_sprzegla": {
+      "geometria": "projekty/silnik-v12/wyjscie/stl/widelki_sprzegla.stl",
+      "material": "PETG",
+      "os_druku": "Z",
+      "rozmiar_siatki_mm": 2.0,
+      "warunki_brzegowe": {
+        "utwierdzenie": "x>=131.0",
+        "obciazenie": {
+          "sila_N": [0.0, 0.0, -20.0],
+          "obszar": "x<=48.0"
+        }
+      }
+    }
+  }
+}

@@ -60,6 +60,11 @@ def _disc(name, r, x0, x1, y, z, mat=m13.GREY, hole=0.0):
         hole = 4.6
     if name == "kolo_pompy":
         hole = ROD_R
+        l = x1 - x0
+        return (f'{name} = cyl({f(r)}, {f(l)}, segs=96, z0=0)'
+                f'\n  | cut(cyl({f(hole)}, {f(l + 2)}, segs=48, z0=-1))'
+                f'\n  | cut(cyl(1.5, {f(r + 1.0)}, segs=24, axis=x, at=({f((r + 1.0) / 2)}, 0, {f(l / 2)})))'
+                f'\n  {MAPX} | move({f(x0)}, {f(y)}, {f(z)})\n  | {mat}')
     return _disc0(name, r, x0, x1, y, z, mat, hole)
 
 
@@ -132,7 +137,8 @@ def print_parts():
     }
     for nm, r, l in (("pompa_wody", m13.PUMP_R, m13.PUMP_X[1] - m13.PUMP_X[0]), ("kolo_pompy", m13.PUL_R[0], m13.PUL_X[1] - m13.PUL_X[0])):
         hole = 4.6 if nm == "pompa_wody" else ROD_R
-        p[nm] = f'units("mm")\n{nm} = cyl({f(r)}, {f(l)}, segs=96, z0=0)\n  | cut(cyl({f(hole)}, {f(l + 2)}, segs=48, z0=-1))\n  | {GREY}'
+        extra = f'\n  | cut(cyl(1.5, {f(r + 1.0)}, segs=24, axis=x, at=({f((r + 1.0) / 2)}, 0, {f(l / 2)})))' if nm == "kolo_pompy" else ""
+        p[nm] = f'units("mm")\n{nm} = cyl({f(r)}, {f(l)}, segs=96, z0=0)\n  | cut(cyl({f(hole)}, {f(l + 2)}, segs=48, z0=-1)){extra}\n  | {GREY}'
     return p
 
 
